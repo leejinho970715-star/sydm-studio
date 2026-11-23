@@ -48,9 +48,10 @@
         </div>
     </section>
     <main class="max-w-6xl mx-auto px-5 sm:px-8 pb-24">
-        <div class="mt-12 border-b border-gray-200 flex gap-8" role="tablist" aria-label="프로젝트 선택">
-            <button id="tab-ggeolmusae" class="tab pb-4 border-b-[3px] text-base sm:text-lg font-bold" role="tab" aria-selected="true" aria-controls="panel-ggeolmusae" tabindex="0">청년 껄무새</button>
-            <button id="tab-unknown" class="tab pb-4 border-b-[3px] text-base sm:text-lg font-bold" role="tab" aria-selected="false" aria-controls="panel-unknown" tabindex="-1">Unknown</button>
+        <div class="mt-12 border-b border-gray-200 flex gap-6 sm:gap-8 overflow-x-auto whitespace-nowrap" role="tablist" aria-label="프로젝트 선택">
+            <button id="tab-ggeolmusae" class="tab shrink-0 pb-4 border-b-[3px] text-base sm:text-lg font-bold" role="tab" aria-selected="true" aria-controls="panel-ggeolmusae" tabindex="0">청년 껄무새</button>
+            <button id="tab-unknown" class="tab shrink-0 pb-4 border-b-[3px] text-base sm:text-lg font-bold" role="tab" aria-selected="false" aria-controls="panel-unknown" tabindex="-1">Unknown</button>
+            <button id="tab-rebirth" class="tab shrink-0 pb-4 border-b-[3px] text-base sm:text-lg font-bold" role="tab" aria-selected="false" aria-controls="panel-rebirth" tabindex="-1">제 2막 환생</button>
         </div>
 
         <section id="panel-ggeolmusae" role="tabpanel" aria-labelledby="tab-ggeolmusae" tabindex="0" class="pt-10">
@@ -83,6 +84,21 @@
                 <button type="button" data-full="/assets/portfolio/unknown/12.jpg" aria-label="Unknown 전시 자료 사진 크게 보기"><img src="/assets/portfolio/unknown/12-square.jpg" alt="자료와 소품을 붉은 실로 연결한 Unknown 전시 테이블" loading="lazy"></button>
             </div>
         </section>
+        <section id="panel-rebirth" role="tabpanel" aria-labelledby="tab-rebirth" tabindex="0" class="pt-10" hidden>
+            <h2 class="text-3xl sm:text-4xl font-black">제 2막 환생</h2>
+            <p class="mt-4 mb-9 text-gray-600 text-base sm:text-lg">제 2막 환생의 배너와 행사 현장을 사진으로 소개합니다.</p>
+            <div class="gallery" aria-label="제 2막 환생 사진 9장">
+                <button type="button" data-full="/assets/portfolio/rebirth-act-two/7.png" aria-label="제 2막 환생 대표 배너 크게 보기"><img src="/assets/portfolio/rebirth-act-two/7-square.jpg" alt="제 2막 환생 대표 배너" loading="lazy"></button>
+                <button type="button" data-full="/assets/portfolio/rebirth-act-two/1.jpg" aria-label="제 2막 환생 사진 1 크게 보기"><img src="/assets/portfolio/rebirth-act-two/1-square.jpg" alt="질문 문구와 꽃이 있는 전시 벽면" loading="lazy"></button>
+                <button type="button" data-full="/assets/portfolio/rebirth-act-two/2.jpg" aria-label="제 2막 환생 사진 2 크게 보기"><img src="/assets/portfolio/rebirth-act-two/2-square.jpg" alt="질문 문구와 꽃이 있는 또 다른 전시 벽면" loading="lazy"></button>
+                <button type="button" data-full="/assets/portfolio/rebirth-act-two/3.jpg" aria-label="제 2막 환생 사진 3 크게 보기"><img src="/assets/portfolio/rebirth-act-two/3-square.jpg" alt="전시 테이블에 놓인 소품 병들" loading="lazy"></button>
+                <button type="button" data-full="/assets/portfolio/rebirth-act-two/4.jpg" aria-label="제 2막 환생 사진 4 크게 보기"><img src="/assets/portfolio/rebirth-act-two/4-square.jpg" alt="꽃차와 행사 활동지가 놓인 테이블" loading="lazy"></button>
+                <button type="button" data-full="/assets/portfolio/rebirth-act-two/5.jpg" aria-label="제 2막 환생 사진 5 크게 보기"><img src="/assets/portfolio/rebirth-act-two/5-square.jpg" alt="참여자가 글을 쓰는 체험 공간" loading="lazy"></button>
+                <button type="button" data-full="/assets/portfolio/rebirth-act-two/6.jpg" aria-label="제 2막 환생 사진 6 크게 보기"><img src="/assets/portfolio/rebirth-act-two/6-square.jpg" alt="참여자가 둘러보는 행사 현장" loading="lazy"></button>
+                <button type="button" data-full="/assets/portfolio/rebirth-act-two/8.png" aria-label="제 2막 환생 사진 8 크게 보기"><img src="/assets/portfolio/rebirth-act-two/8-square.jpg" alt="행사장 입구의 환생 배너" loading="lazy"></button>
+                <button type="button" data-full="/assets/portfolio/rebirth-act-two/9.png" aria-label="제 2막 환생 사진 9 크게 보기"><img src="/assets/portfolio/rebirth-act-two/9-square.jpg" alt="환생 행사 안내문" loading="lazy"></button>
+            </div>
+        </section>
     </main>
     <footer class="border-t border-gray-100 text-sm text-gray-500">
         <div class="max-w-6xl mx-auto px-5 sm:px-8 py-10">
@@ -105,7 +121,7 @@
     </div>
     <script>
         const tabs = [...document.querySelectorAll('[role="tab"]')];
-        const panels = [document.getElementById('panel-ggeolmusae'), document.getElementById('panel-unknown')];
+        const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
         function selectTab(index) {
             tabs.forEach((tab, i) => { tab.setAttribute('aria-selected', String(i === index)); tab.tabIndex = i === index ? 0 : -1; panels[i].hidden = i !== index; });
             tabs[index].focus();
