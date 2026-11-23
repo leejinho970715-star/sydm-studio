@@ -175,12 +175,20 @@
 
         /* 히어로 섹션 텍스트 최적화 */
         .hero-title {
-            line-height: 1.35;
+            line-height: 1.38 !important;
             letter-spacing: -0.01em;
         }
 
         .section-display-title {
-            line-height: 1.4;
+            line-height: 1.38 !important;
+        }
+
+        .display-title-line {
+            display: block;
+        }
+
+        .display-title-line + .display-title-line {
+            margin-top: 0.24em;
         }
 
         .hero-description {
@@ -245,7 +253,8 @@
             <div class="max-w-4xl">
                 <span class="section-title uppercase reveal active">SYDM STUDIO Plan Pop-up, Create Culture</span>
                 <h1 class="text-4xl md:text-6xl font-bold mb-8 md:mb-12 hero-title reveal active delay-100">
-                    청년이 움직이면,<br>하나의 <span class="sydm-text-green">장면</span>이 된다.
+                    <span class="display-title-line">청년이 움직이면,</span>
+                    <span class="display-title-line">하나의 <span class="sydm-text-green">장면</span>이 된다.</span>
                 </h1>
                 <p class="text-xl text-gray-300 mb-14 font-light max-w-2xl hero-description reveal active delay-200">
                     FOR YOUTH, WITH YOUTH. <br>
@@ -279,7 +288,8 @@
                 <div class="reveal-left">
                     <span class="section-title">WHO WE ARE</span>
                     <h2 class="text-3xl md:text-5xl font-bold mb-6 md:mb-8 section-display-title">
-                        청년의 움직임이<br>문화가 되는 <span class="sydm-text-green">'장면'</span>
+                        <span class="display-title-line">청년의 움직임이</span>
+                        <span class="display-title-line">문화가 되는 <span class="sydm-text-green">'장면'</span></span>
                     </h2>
                     <p class="text-gray-600 text-lg mb-6 leading-relaxed">
                         SYDM STUDIO는 청년들의 에너지와 창의성이 세상 밖으로 드러나는 모든 순간을 '장면(Scene)'이라 정의합니다. 우리는 이 장면들이 모여 하나의 지속 가능한 문화가
