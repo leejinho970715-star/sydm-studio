@@ -20,6 +20,17 @@
         .gallery button:focus-visible, .tab:focus-visible, .lightbox-control:focus-visible { outline: 3px solid #4caf50; outline-offset: 3px; }
         .tab[aria-selected="true"] { color: #1d1d1f; border-color: #4caf50; }
         .tab[aria-selected="false"] { color: #6b7280; border-color: transparent; }
+        .detail-trigger { display: inline-flex; align-items: center; justify-content: center; margin-bottom: 2.25rem; padding: .85rem 1.35rem; border-radius: 999px; background: #4caf50; color: #fff; font-weight: 700; }
+        .detail-trigger:hover { background: #388e3c; }
+        .detail-trigger:focus-visible, #detail-close:focus-visible { outline: 3px solid #1d1d1f; outline-offset: 3px; }
+        #detail-modal { width: min(44rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; border: 0; border-radius: 1.25rem; overflow-y: auto; color: #1d1d1f; }
+        #detail-modal::backdrop { background: rgba(0,0,0,.72); }
+        #detail-close { position: sticky; top: 1rem; float: right; z-index: 2; margin: 1rem 1rem -3.75rem 0; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #fff; color: #1d1d1f; font-size: 1.7rem; font-weight: 700; line-height: 1; box-shadow: 0 2px 12px rgba(0,0,0,.16); }
+        .detail-cover { display: block; width: 100%; height: min(20rem, 40vh); object-fit: contain; background: #f3f4f6; }
+        .detail-copy { padding: 1.5rem 1.5rem 2rem; font-size: 1rem; line-height: 1.8; }
+        .detail-copy h2 { margin-bottom: 1.25rem; font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 900; line-height: 1.4; }
+        .detail-copy p + p { margin-top: 1rem; }
+        .detail-copy .credits { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; font-weight: 700; }
         #lightbox[hidden] { display: none; }
         #lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.88); display: flex; align-items: center; justify-content: center; padding: 4rem 1rem 1rem; cursor: zoom-out; }
         #lightbox img { max-width: 100%; max-height: calc(100dvh - 5rem); width: auto; height: auto; object-fit: contain; }
@@ -56,7 +67,8 @@
 
         <section id="panel-ggeolmusae" role="tabpanel" aria-labelledby="tab-ggeolmusae" tabindex="0" class="pt-10">
             <h2 class="text-3xl sm:text-4xl font-black leading-snug">청년 껄무새</h2>
-            <p class="mt-4 mb-9 text-gray-600 leading-relaxed text-base sm:text-lg">SYDM STUDIO가 <a href="https://nineteenstudio.kr/" target="_blank" rel="noopener noreferrer" class="text-green-700 underline underline-offset-4">나인틴 스튜디오</a>와 협업하여 진행한 행사입니다.<br>현장의 공간과 참여 경험을 사진으로 소개합니다.</p>
+            <p class="mt-4 mb-5 text-gray-600 leading-relaxed text-base sm:text-lg">SYDM STUDIO가 <a href="https://nineteenstudio.kr/" target="_blank" rel="noopener noreferrer" class="text-green-700 underline underline-offset-4">나인틴 스튜디오</a>와 협업하여 진행한 행사입니다.<br>현장의 공간과 참여 경험을 사진으로 소개합니다.</p>
+            <button type="button" class="detail-trigger" data-detail="ggeolmusae" aria-haspopup="dialog">행사 자세히 보기</button>
             <div class="gallery" aria-label="청년 껄무새 행사 사진 9장">
                 <button type="button" data-full="/assets/portfolio/young-ggeolmusae/1.jpg" aria-label="청년 껄무새 사진 1 크게 보기"><img src="/assets/portfolio/young-ggeolmusae/1-square.jpg" alt="행사 테이블의 껄무새 캐릭터 안내물과 지폐" loading="lazy"></button>
                 <button type="button" data-full="/assets/portfolio/young-ggeolmusae/2.jpg" aria-label="청년 껄무새 사진 2 크게 보기"><img src="/assets/portfolio/young-ggeolmusae/2-square.jpg" alt="체험 테이블에 놓인 둥지와 활동지" loading="lazy"></button>
@@ -71,7 +83,8 @@
         </section>
         <section id="panel-unknown" role="tabpanel" aria-labelledby="tab-unknown" tabindex="0" class="pt-10" hidden>
             <h2 class="text-3xl sm:text-4xl font-black">Unknown</h2>
-            <p class="mt-4 mb-9 text-gray-600 text-base sm:text-lg">Unknown은 스와디엠 스튜디오(SYDM STUDIO)가 단독으로 기획·진행한 행사입니다.<br>현장의 공간과 참여 경험을 사진으로 소개합니다.</p>
+            <p class="mt-4 mb-5 text-gray-600 text-base sm:text-lg">Unknown은 스와디엠 스튜디오(SYDM STUDIO)가 단독으로 기획·진행한 행사입니다.<br>현장의 공간과 참여 경험을 사진으로 소개합니다.</p>
+            <button type="button" class="detail-trigger" data-detail="unknown" aria-haspopup="dialog">행사 자세히 보기</button>
             <div class="gallery" aria-label="Unknown 프로젝트 사진 9장">
                 <button type="button" data-full="/assets/portfolio/unknown/9.jpg" aria-label="Unknown 사진 9 크게 보기"><img src="/assets/portfolio/unknown/9-square.jpg" alt="전시 자료와 가면이 놓인 테이블" loading="lazy"></button>
                 <button type="button" data-full="/assets/portfolio/unknown/8.jpg" aria-label="Unknown 사진 8 크게 보기"><img src="/assets/portfolio/unknown/8-square.jpg" alt="Unknown 프로젝트 이미지" loading="lazy"></button>
@@ -86,7 +99,8 @@
         </section>
         <section id="panel-rebirth" role="tabpanel" aria-labelledby="tab-rebirth" tabindex="0" class="pt-10" hidden>
             <h2 class="text-3xl sm:text-4xl font-black">제 2막 환생</h2>
-            <p class="mt-4 mb-9 text-gray-600 text-base sm:text-lg">제 2막 환생의 배너와 행사 현장을 사진으로 소개합니다.</p>
+            <p class="mt-4 mb-5 text-gray-600 text-base sm:text-lg">제 2막 환생의 배너와 행사 현장을 사진으로 소개합니다.</p>
+            <button type="button" class="detail-trigger" data-detail="rebirth" aria-haspopup="dialog">행사 자세히 보기</button>
             <div class="gallery" aria-label="제 2막 환생 사진 9장">
                 <button type="button" data-full="/assets/portfolio/rebirth-act-two/7.png" aria-label="제 2막 환생 대표 배너 크게 보기"><img src="/assets/portfolio/rebirth-act-two/7-square.jpg" alt="제 2막 환생 대표 배너" loading="lazy"></button>
                 <button type="button" data-full="/assets/portfolio/rebirth-act-two/1.jpg" aria-label="제 2막 환생 사진 1 크게 보기"><img src="/assets/portfolio/rebirth-act-two/1-square.jpg" alt="질문 문구와 꽃이 있는 전시 벽면" loading="lazy"></button>
@@ -113,6 +127,43 @@
         </div>
     </footer>
 
+    <template id="detail-ggeolmusae">
+        <img class="detail-cover" src="/assets/portfolio/young-ggeolmusae/5-square.jpg" alt="청년 껄무새 투자 거래소 체험 화면">
+        <div class="detail-copy">
+            <h2>청년 껄무새</h2>
+            <p>주식러들의 신조어 ‘껄무새’<br>‘어디어디 투자할껄’ ‘어디어디 투자하지 말껄’</p>
+            <p>이렇게 후회를 반복하는 말들과 어투에서 탄생한 껄무새를 모토로 2030 청년들이 도전하고 싶어 했으나 막상 투자를 못해봤던 것들과 내가 투자해보고 도전해보았으나 실패하고 후회하는 경험들을 체험하고 나의 삶도 돌아보면서 다시는 후회하지 않을 나의 삶을 그려보고 내가 나의 어떤 부분에 투자하면 좋을지 청춘의 레퍼런스를 얻어보는 체험형 팝업스토어입니다.</p>
+            <p>당신은 어떤 껄무새인가요?<br>당신의 껄무새 유형을 찾아보고, 앞으로 내가 내 삶에서 어떤 부분에 투자해야 할지 검증해보세요!</p>
+            <p class="credits">주최: SYDM STUDIO × 나인틴 스튜디오<br>협력: 클라우드랩스</p>
+        </div>
+    </template>
+    <template id="detail-unknown">
+        <img class="detail-cover" src="/assets/portfolio/unknown/8-square.jpg" alt="Unknown 프로젝트 배너">
+        <div class="detail-copy">
+            <h2>Unknown</h2>
+            <p>‘나를 죽인 범인은 누구인가’<br>‘사실은 내가 나를 죽인 것이다’<br>내가 받는 스트레스와 쌓여버린 부정적인 감정들이 내 스스로를 죽였다는 컨셉의 추리형 방탈출 팝업스토어입니다.</p>
+            <p>입장하자마자 나는 사건의 피해자로서 곧 죽은 입장이 됩니다.<br>나는 피해자로서 각 부스마다 있는 사건 단서를 수집하고 단서를 추리해서 나를 죽인 범인을 찾아내야 합니다.</p>
+            <p>하지만 내가 나를 죽인 범인이라는 반전이 있고, 나는 왜 내가 받는 스트레스로 스스로가 죽을 수밖에 없었는지 그 원인을 수사관으로부터 수사를 받고 자기 자신의 내면을 직면해볼 수 있는 유의미한 경험과 추억을 선물합니다.</p>
+            <p>여러분들은 왜 죽으셨나요?<br>지금 나를 갉아먹고 죽이고 있는 것들을 수사를 통해 밝혀보세요!</p>
+            <p class="credits">주최: SYDM STUDIO<br>협력: 클라우드랩스</p>
+        </div>
+    </template>
+    <template id="detail-rebirth">
+        <img class="detail-cover" src="/assets/portfolio/rebirth-act-two/7-square.jpg" alt="제 2막 환생 대표 배너">
+        <div class="detail-copy">
+            <h2>제 2막 환생</h2>
+            <p>인생의 제 2막을 상징하는 환생<br>‘다시 새로운 존재로 태어나다’라는 모토를 갖고 만들어진 체험형 팝업스토어입니다.</p>
+            <p>요즘 MZ들 사이에서 핫하고 힙한 불교틱한 문화(부디즘)를 컨셉으로 자신의 인생을 돌아보고 삶과 죽음에 대해서도 성찰해보는 시간을 제공합니다.</p>
+            <p>여기서는 불교에서 주장하는 고·집·멸·도 4가지의 프로세스로 체험형 부스가 구성되어 있으며, 각 부스를 체험하면서 나의 인생의 고난과 고민이 사실은 근본적으로 집착과 욕심에서 나오게 되고, 이 집착과 욕심을 멸해줄 나만의 길(솔루션)을 스스로 생각해볼 수 있습니다.</p>
+            <p>당신의 인생도 지난날들을 회고해보면서 앞으로 새롭게 다시 태어날 준비가 되셨나요?</p>
+            <p class="credits">주최: SYDM STUDIO<br>협력: 클라우드랩스</p>
+        </div>
+    </template>
+    <dialog id="detail-modal" aria-label="행사 자세히 보기">
+        <button id="detail-close" type="button" aria-label="소개 닫기">&times;</button>
+        <div id="detail-content"></div>
+    </dialog>
+
     <div id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden>
         <button id="modal-close" class="lightbox-control" type="button" aria-label="사진 닫기">&times;</button>
         <button id="modal-prev" class="lightbox-control" type="button" aria-label="이전 사진">&#8249;</button>
@@ -129,6 +180,26 @@
         tabs.forEach((tab, index) => {
             tab.addEventListener('click', () => selectTab(index));
             tab.addEventListener('keydown', event => { if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); selectTab((index + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length); } });
+        });
+        const detailModal = document.getElementById('detail-modal');
+        const detailContent = document.getElementById('detail-content');
+        let detailOpener;
+        document.querySelectorAll('[data-detail]').forEach(button => button.addEventListener('click', () => {
+            detailOpener = button;
+            const template = document.getElementById(`detail-${button.dataset.detail}`);
+            detailContent.replaceChildren(template.content.cloneNode(true));
+            detailModal.scrollTop = 0;
+            detailModal.showModal();
+            document.getElementById('detail-close').focus();
+        }));
+        document.getElementById('detail-close').addEventListener('click', () => detailModal.close());
+        detailModal.addEventListener('click', event => {
+            const bounds = detailModal.getBoundingClientRect();
+            if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) detailModal.close();
+        });
+        detailModal.addEventListener('close', () => {
+            detailContent.replaceChildren();
+            detailOpener?.focus();
         });
         const lightbox = document.getElementById('lightbox');
         const lightboxImage = document.getElementById('lightbox-image');
