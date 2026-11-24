@@ -11,11 +11,11 @@
         @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Montserrat:wght@700;900&display=swap');
         :root { color-scheme: light; --green:#4caf50; --dark:#141715; --pale:#f1f5f0; }
         * { box-sizing:border-box; }
-        body { margin:0; background:#171a18; color:#1d1d1f; font-family:'Noto Sans KR',sans-serif; }
+        body { min-height:100dvh; display:flex; flex-direction:column; margin:0; background:#171a18; color:#1d1d1f; font-family:'Noto Sans KR',sans-serif; }
         button, a { font:inherit; }
         button { cursor:pointer; }
         a { color:inherit; }
-        .deck-header, .deck-footer { width:min(1280px,calc(100% - 3rem)); margin:auto; display:flex; align-items:center; justify-content:space-between; color:#fff; }
+        .deck-header, .deck-footer { width:min(1280px,calc(100% - 3rem)); margin:0 auto; display:flex; align-items:center; justify-content:space-between; color:#fff; }
         .deck-header { height:68px; }
         .brand img { display:block; width:172px; height:auto; filter:brightness(0) invert(1); }
         .exit { font-size:.9rem; font-weight:700; text-decoration:none; border-bottom:1px solid rgba(255,255,255,.55); padding-bottom:3px; }
@@ -42,7 +42,8 @@
         .cover .photo-frame::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg,var(--dark),transparent 45%); }
         .mission { background:linear-gradient(90deg,rgba(250,250,247,.91),rgba(250,250,247,.82) 58%,rgba(250,250,247,.16)),url('/assets/about/company-intro-bg.png') center/cover; }
         .mission .statement { max-width:70%; font-size:clamp(1.9rem,3.2vw,3.6rem); line-height:1.3; font-weight:900; letter-spacing:-.05em; }
-        .mission .support { max-width:70%; padding-top:1.5rem; border-top:2px solid var(--green); }
+        .mission .support { max-width:70%; padding-top:1.5rem; border-top:2px solid var(--green); word-break:keep-all; }
+        .mobile-break { display:none; }
         .business { background:linear-gradient(90deg,rgba(255,255,255,.82),rgba(255,255,255,.74) 72%,rgba(255,255,255,.22)),url('/assets/about/business-bg.png') center/cover; }
         .business-list { display:grid; grid-template-columns:1fr 1fr; column-gap:2.5rem; row-gap:1.2rem; margin-top:1.5rem; }
         .business-item { display:grid; grid-template-columns:78px minmax(0,1fr); gap:.8rem; align-items:center; border-top:2px solid #1d1d1f; padding-top:.6rem; min-width:0; }
@@ -107,8 +108,9 @@
             .cover .photo-frame::after { background:linear-gradient(180deg,var(--dark),transparent 40%); }
             .photo-frame { min-height:0; height:220px; }
             .mission { background:linear-gradient(rgba(250,250,247,.9),rgba(250,250,247,.84)),url('/assets/about/company-intro-bg.png') 60% center/cover; }
-            .mission .statement { max-width:100%; font-size:clamp(1.8rem,7vw,2.6rem); }
+            .mission .statement { max-width:100%; font-size:clamp(1.6rem,6.5vw,2.6rem); }
             .mission .support { max-width:100%; }
+            .mobile-break { display:inline; }
             .business-list, .digital .columns { grid-template-columns:1fr; gap:1rem; }
             .business-item { grid-template-columns:64px minmax(0,1fr); gap:.7rem; }
             .business-item img { width:64px; height:68px; }
@@ -152,7 +154,7 @@
                 <div class="copy">
                     <p class="eyebrow">SYDM STUDIO COMPANY PROFILE</p>
                     <h1>청년의 움직임이<br><span class="green">문화가 되는</span> 장면</h1>
-                    <p>공간과 콘텐츠로 경험을 기획하는 스튜디오</p>
+                    <p>공간과 콘텐츠로 경험을 기획하는<br class="mobile-break"> 스튜디오</p>
                 </div>
                 <div class="photo-frame"><img class="full-photo" src="/assets/about/company-cover.png" alt="연두색 빛과 검은색이 어우러진 전시 공간 이미지" loading="eager"></div>
             </div>
@@ -160,7 +162,7 @@
 
         <section class="slide mission" data-slide aria-label="2 / 9: 회사 소개" hidden>
             <p class="eyebrow">ABOUT SYDM STUDIO</p>
-            <p class="statement">청년의 아이디어가<br><span class="green">실제로 만나는 공간</span>을 만듭니다.</p>
+            <p class="statement">청년의 아이디어가<br><span class="green">실제로 만나는 공간</span>을<br class="mobile-break"> 만듭니다.</p>
             <p class="support">SYDM STUDIO는 청년들의 에너지와 창의성이 세상 밖으로 드러나는 순간을 ‘장면’이라 부릅니다.<br>브랜드와 사람이 직접 만나고 참여할 수 있는 경험을 기획합니다.</p>
         </section>
 
