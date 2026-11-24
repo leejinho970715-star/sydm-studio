@@ -50,11 +50,11 @@
         .business-item h3 { margin-bottom:.5rem; }
         .business-item p { color:#59615c; }
         .offline { background:#f7faf6; }
-        .offline .photo-frame { border-radius:2px; }
-        .service-lines { display:grid; gap:1.5rem; margin-top:2rem; }
-        .service-lines div { border-left:4px solid var(--green); padding-left:1.15rem; }
-        .service-lines h3 { margin-bottom:.4rem; }
-        .service-lines p { margin-bottom:0; }
+        .offline h2 { margin-bottom:0; }
+        .experience-gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)); gap:.65rem; height:clamp(235px,38vh,350px); margin-top:1.5rem; }
+        .experience-gallery figure { position:relative; margin:0; min-width:0; overflow:hidden; background:#e7ede6; }
+        .experience-gallery img { display:block; width:100%; height:100%; object-fit:cover; }
+        .experience-gallery figcaption { position:absolute; left:0; right:0; bottom:0; padding:.3rem .55rem; background:rgba(0,0,0,.72); color:#fff; font-size:.75rem; font-weight:700; }
         .digital { background:var(--green); color:#fff; }
         .digital .eyebrow, .digital .muted { color:#efffee; }
         .digital .columns { display:grid; grid-template-columns:1fr 1fr; gap:3rem; margin-top:3rem; }
@@ -62,7 +62,7 @@
         .projects { background:#fff; }
         .project-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin-top:2rem; }
         .project-list figure { margin:0; min-width:0; }
-        .project-list img { display:block; width:100%; height:clamp(150px,25vh,280px); object-fit:cover; }
+        .project-list img { display:block; width:100%; height:clamp(150px,25vh,280px); object-fit:contain; background:#f1f3ef; }
         .project-list figcaption { padding-top:.7rem; font-size:clamp(1rem,1.5vw,1.25rem); font-weight:900; }
         .project-list small { display:block; margin-top:.25rem; font-size:.85rem; font-weight:400; color:#59615c; }
         .closing { background:var(--dark); color:#fff; }
@@ -91,7 +91,9 @@
             .photo-frame { min-height:0; height:220px; }
             .mission .statement { font-size:clamp(2.1rem,8vw,3rem); }
             .business-list, .digital .columns { grid-template-columns:1fr; gap:1rem; }
-            .business-item p, .service-lines p { font-size:1rem; }
+            .business-item p { font-size:1rem; }
+            .experience-gallery { height:clamp(240px,46vh,390px); gap:.35rem; }
+            .experience-gallery figcaption { padding:.2rem .25rem; font-size:.6rem; }
             .project-list { grid-template-columns:1fr; gap:.75rem; }
             .project-list figure { display:grid; grid-template-columns:92px 1fr; align-items:center; gap:.8rem; }
             .project-list img { width:92px; height:92px; }
@@ -118,7 +120,7 @@
                     <h1>청년의 움직임이<br><span class="green">문화가 되는</span> 장면</h1>
                     <p>공간과 콘텐츠로 경험을 기획하는 스튜디오</p>
                 </div>
-                <div class="photo-frame"><img class="full-photo" src="/assets/portfolio/rebirth-act-two/8.png" alt="제 2막 환생 행사장 입구" loading="eager"></div>
+                <div class="photo-frame"><img class="full-photo" src="/assets/about/company-cover.png" alt="연두색 빛과 검은색이 어우러진 전시 공간 이미지" loading="eager"></div>
             </div>
         </section>
 
@@ -141,16 +143,15 @@
         </section>
 
         <section class="slide offline" data-slide aria-label="4 / 7: 오프라인 체험" hidden>
-            <div class="slide-grid reverse">
-                <div class="photo-frame"><img class="full-photo" src="/assets/portfolio/young-ggeolmusae/8.jpg" alt="청년 껄무새 행사에 참여하는 사람들" loading="lazy"></div>
-                <div>
-                    <p class="eyebrow">OFFLINE EXPERIENCE</p>
-                    <h2>직접 참여하는<br>현장 경험</h2>
-                    <div class="service-lines">
-                        <div><h3>팝업스토어</h3><p>테마와 참여 동선을 설계하고 현장 운영까지 이어갑니다.</p></div>
-                        <div><h3>방탈출</h3><p>이야기 속 단서를 찾고 선택하는 체험을 공간에 구현합니다.</p></div>
-                    </div>
-                </div>
+            <p class="eyebrow">OFFLINE EXPERIENCE</p>
+            <h2>직접 참여하는 현장 경험</h2>
+            <div class="experience-gallery" aria-label="청년 껄무새와 Unknown 행사 현장 사진">
+                <figure><img src="/assets/portfolio/young-ggeolmusae/8.jpg" alt="청년 껄무새 행사 참여 현장" loading="lazy"><figcaption>청년 껄무새</figcaption></figure>
+                <figure><img src="/assets/portfolio/young-ggeolmusae/4.jpg" alt="청년 껄무새 전시 공간" loading="lazy"><figcaption>청년 껄무새</figcaption></figure>
+                <figure><img src="/assets/portfolio/young-ggeolmusae/3.jpg" alt="청년 껄무새 체험 부스" loading="lazy"><figcaption>청년 껄무새</figcaption></figure>
+                <figure><img src="/assets/portfolio/unknown/14.jpg" alt="Unknown 방탈출 행사 공간" loading="lazy"><figcaption>Unknown</figcaption></figure>
+                <figure><img src="/assets/portfolio/unknown/9.jpg" alt="Unknown 사건 단서 테이블" loading="lazy"><figcaption>Unknown</figcaption></figure>
+                <figure><img src="/assets/portfolio/unknown/2.jpg" alt="Unknown 가면 전시와 체험 부스" loading="lazy"><figcaption>Unknown</figcaption></figure>
             </div>
         </section>
 
