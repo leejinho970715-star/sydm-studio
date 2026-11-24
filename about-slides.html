@@ -22,6 +22,10 @@
         .stage { position:relative; width:min(1280px,calc(100% - 3rem)); aspect-ratio:16/9; min-height:520px; max-height:calc(100dvh - 148px); margin:auto auto 0; overflow:hidden; background:#fff; box-shadow:0 18px 70px rgba(0,0,0,.3); }
         .slide { position:absolute; inset:0; padding:clamp(2.25rem,5vw,5rem); overflow-y:auto; background:#fff; }
         .slide[hidden] { display:none; }
+        .slide:not([hidden]) { animation:slide-enter-next .32s ease-out; }
+        .stage[data-direction="prev"] .slide:not([hidden]) { animation-name:slide-enter-prev; }
+        @keyframes slide-enter-next { from { opacity:.5; transform:translateX(2rem); } to { opacity:1; transform:translateX(0); } }
+        @keyframes slide-enter-prev { from { opacity:.5; transform:translateX(-2rem); } to { opacity:1; transform:translateX(0); } }
         .eyebrow { margin:0 0 1.5rem; color:#237a28; font-size:.82rem; font-weight:900; letter-spacing:.18em; }
         .slide h1, .slide h2, .slide h3, .slide p { margin-top:0; }
         .slide h1 { font-size:clamp(2rem,3.5vw,4rem); line-height:1.12; letter-spacing:-.055em; }
@@ -97,6 +101,7 @@
         .nav-buttons button:hover:not(:disabled) { background:var(--green); border-color:var(--green); }
         .nav-buttons button:disabled { opacity:.3; cursor:default; }
         button:focus-visible, a:focus-visible { outline:3px solid var(--green); outline-offset:4px; }
+        @media (min-width:701px) and (max-width:1100px) and (orientation:portrait) { .stage { min-height:min(620px,calc(100dvh - 148px)); } }
         @media (max-width:700px) {
             .deck-header, .deck-footer { width:calc(100% - 1.5rem); }
             .deck-header { height:58px; }
@@ -144,7 +149,7 @@
             .deck-footer { min-height:72px; }
             .progress { max-width:none; }
         }
-        @media (prefers-reduced-motion:reduce) { .progress span { transition:none; } .digital:not([hidden]) .virtual-stage img { animation:none; } }
+        @media (prefers-reduced-motion:reduce) { .progress span { transition:none; } .slide:not([hidden]), .digital:not([hidden]) .virtual-stage img { animation:none; } }
     </style>
 </head>
 <body>
@@ -267,6 +272,7 @@
         const stage = document.getElementById('stage');
         let current = Math.min(Math.max(Number(location.hash.match(/^#slide-(\d+)$/)?.[1] || 1) - 1, 0), slides.length - 1);
         function showSlide(index) {
+            stage.dataset.direction = index < current ? 'prev' : 'next';
             current = Math.min(Math.max(index, 0), slides.length - 1);
             slides.forEach((slide, i) => { slide.hidden = i !== current; if (i === current) slide.scrollTop = 0; });
             counter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
@@ -277,6 +283,22 @@
         }
         previous.addEventListener('click', () => showSlide(current - 1));
         next.addEventListener('click', () => showSlide(current + 1));
+        let wheelDelta = 0;
+        let wheelLocked = false;
+        let wheelIdle;
+        window.addEventListener('wheel', event => {
+            if (event.ctrlKey) return;
+            event.preventDefault();
+            clearTimeout(wheelIdle);
+            wheelIdle = setTimeout(() => { wheelDelta = 0; wheelLocked = false; }, 240);
+            if (wheelLocked) return;
+            const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
+            wheelDelta += delta;
+            if (Math.abs(wheelDelta) < 40) return;
+            showSlide(current + Math.sign(wheelDelta));
+            wheelDelta = 0;
+            wheelLocked = true;
+        }, { passive:false });
         document.addEventListener('keydown', event => {
             if (['ArrowRight', 'PageDown'].includes(event.key)) { event.preventDefault(); showSlide(current + 1); }
             if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); showSlide(current - 1); }
