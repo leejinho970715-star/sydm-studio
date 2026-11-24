@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SYDM STUDIO 회사소개와 주요 사업을 소개하는 웹 슬라이드">
+    <link rel="canonical" href="https://sydmstudio.vercel.app/about-slides.html">
+    <link rel="icon" href="/favicon.png" type="image/png">
+    <title>회사소개 | SYDM STUDIO</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Montserrat:wght@700;900&display=swap');
+        :root { color-scheme: light; --green:#4caf50; --dark:#141715; --pale:#f1f5f0; }
+        * { box-sizing:border-box; }
+        body { margin:0; background:#171a18; color:#1d1d1f; font-family:'Noto Sans KR',sans-serif; }
+        button, a { font:inherit; }
+        button { cursor:pointer; }
+        a { color:inherit; }
+        .deck-header, .deck-footer { width:min(1280px,calc(100% - 3rem)); margin:auto; display:flex; align-items:center; justify-content:space-between; color:#fff; }
+        .deck-header { height:68px; }
+        .brand { font-family:Montserrat,sans-serif; font-size:1.25rem; font-weight:900; text-decoration:none; letter-spacing:-.05em; }
+        .brand span { color:var(--green); }
+        .exit { font-size:.9rem; font-weight:700; text-decoration:none; border-bottom:1px solid rgba(255,255,255,.55); padding-bottom:3px; }
+        .stage { position:relative; width:min(1280px,calc(100% - 3rem)); aspect-ratio:16/9; min-height:520px; max-height:calc(100dvh - 148px); margin:auto; overflow:hidden; background:#fff; box-shadow:0 18px 70px rgba(0,0,0,.3); }
+        .slide { position:absolute; inset:0; padding:clamp(2.25rem,5vw,5rem); overflow-y:auto; background:#fff; }
+        .slide[hidden] { display:none; }
+        .eyebrow { margin:0 0 1.5rem; color:#237a28; font-size:.82rem; font-weight:900; letter-spacing:.18em; }
+        .slide h1, .slide h2, .slide h3, .slide p { margin-top:0; }
+        .slide h1 { font-size:clamp(3rem,6.2vw,6rem); line-height:1.12; letter-spacing:-.055em; }
+        .slide h2 { font-size:clamp(2.2rem,4.2vw,4.2rem); line-height:1.18; letter-spacing:-.045em; }
+        .slide h3 { font-size:clamp(1.35rem,2vw,2rem); line-height:1.35; }
+        .slide p { font-size:clamp(1rem,1.45vw,1.25rem); line-height:1.75; }
+        .muted { color:#5b635d; }
+        .green { color:var(--green); }
+        .slide-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(2rem,5vw,5rem); height:100%; align-items:center; }
+        .slide-grid.reverse { grid-template-columns:.9fr 1.1fr; }
+        .full-photo { width:100%; height:100%; object-fit:cover; display:block; }
+        .photo-frame { height:100%; min-height:300px; overflow:hidden; }
+        .cover { background:var(--dark); color:#fff; padding:0; }
+        .cover .copy { padding:clamp(2.25rem,5vw,5rem); align-self:center; }
+        .cover .eyebrow, .closing .eyebrow { color:#a9e7ad; }
+        .cover .photo-frame { position:relative; }
+        .cover .photo-frame::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg,var(--dark),transparent 45%); }
+        .mission { background:#f7faf6; }
+        .mission .statement { max-width:950px; font-size:clamp(2.3rem,4.5vw,4.7rem); line-height:1.3; font-weight:900; letter-spacing:-.05em; }
+        .mission .support { max-width:750px; padding-top:1.5rem; border-top:2px solid var(--green); }
+        .business { background:#fff; }
+        .business-list { display:grid; grid-template-columns:1fr 1fr; column-gap:4rem; row-gap:1.4rem; margin-top:2rem; }
+        .business-item { border-top:2px solid #1d1d1f; padding-top:1rem; }
+        .business-item h3 { margin-bottom:.5rem; }
+        .business-item p { color:#59615c; }
+        .offline { background:#f7faf6; }
+        .offline .photo-frame { border-radius:2px; }
+        .service-lines { display:grid; gap:1.5rem; margin-top:2rem; }
+        .service-lines div { border-left:4px solid var(--green); padding-left:1.15rem; }
+        .service-lines h3 { margin-bottom:.4rem; }
+        .service-lines p { margin-bottom:0; }
+        .digital { background:var(--green); color:#fff; }
+        .digital .eyebrow, .digital .muted { color:#efffee; }
+        .digital .columns { display:grid; grid-template-columns:1fr 1fr; gap:3rem; margin-top:3rem; }
+        .digital .columns > div { border-top:2px solid rgba(255,255,255,.85); padding-top:1.1rem; }
+        .projects { background:#fff; }
+        .project-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin-top:2rem; }
+        .project-list figure { margin:0; min-width:0; }
+        .project-list img { display:block; width:100%; height:clamp(150px,25vh,280px); object-fit:cover; }
+        .project-list figcaption { padding-top:.7rem; font-size:clamp(1rem,1.5vw,1.25rem); font-weight:900; }
+        .project-list small { display:block; margin-top:.25rem; font-size:.85rem; font-weight:400; color:#59615c; }
+        .closing { background:var(--dark); color:#fff; }
+        .closing .contact { margin-top:3rem; padding-top:1rem; border-top:2px solid var(--green); }
+        .closing .contact a { display:inline-block; margin:0 2rem 1rem 0; color:#fff; font-size:clamp(1rem,1.8vw,1.35rem); font-weight:700; text-underline-offset:5px; }
+        .deck-footer { min-height:80px; gap:1rem; }
+        .counter { font-family:Montserrat,sans-serif; font-size:.9rem; font-weight:700; white-space:nowrap; }
+        .progress { flex:1; max-width:380px; height:3px; background:rgba(255,255,255,.25); }
+        .progress span { display:block; height:100%; width:14.285%; background:var(--green); transition:width .25s ease; }
+        .nav-buttons { display:flex; gap:.6rem; }
+        .nav-buttons button { width:2.8rem; height:2.8rem; border:1px solid rgba(255,255,255,.55); border-radius:50%; background:transparent; color:#fff; font-size:1.5rem; line-height:1; }
+        .nav-buttons button:hover:not(:disabled) { background:var(--green); border-color:var(--green); }
+        .nav-buttons button:disabled { opacity:.3; cursor:default; }
+        button:focus-visible, a:focus-visible { outline:3px solid var(--green); outline-offset:4px; }
+        @media (max-width:700px) {
+            .deck-header, .deck-footer { width:calc(100% - 1.5rem); }
+            .deck-header { height:58px; }
+            .stage { width:calc(100% - 1rem); aspect-ratio:auto; height:calc(100dvh - 132px); max-height:none; min-height:480px; }
+            .slide { padding:2rem 1.5rem; }
+            .slide-grid, .slide-grid.reverse { display:flex; flex-direction:column; gap:1.5rem; height:auto; align-items:stretch; }
+            .cover .slide-grid { height:100%; }
+            .cover .copy { padding:2rem 1.5rem 0; }
+            .cover .photo-frame { min-height:0; height:42%; }
+            .cover .photo-frame::after { background:linear-gradient(180deg,var(--dark),transparent 40%); }
+            .photo-frame { min-height:0; height:220px; }
+            .mission .statement { font-size:clamp(2.1rem,8vw,3rem); }
+            .business-list, .digital .columns { grid-template-columns:1fr; gap:1rem; }
+            .business-item p, .service-lines p { font-size:1rem; }
+            .project-list { grid-template-columns:1fr; gap:.75rem; }
+            .project-list figure { display:grid; grid-template-columns:92px 1fr; align-items:center; gap:.8rem; }
+            .project-list img { width:92px; height:92px; }
+            .project-list figcaption { font-size:1rem; }
+            .project-list small { font-size:.75rem; }
+            .closing .contact { margin-top:2rem; }
+            .deck-footer { min-height:72px; }
+            .progress { max-width:none; }
+        }
+        @media (prefers-reduced-motion:reduce) { .progress span { transition:none; } }
+    </style>
+</head>
+<body>
+    <header class="deck-header">
+        <a class="brand" href="/" aria-label="SYDM STUDIO 홈">SY<span>D</span>M STUDIO</a>
+        <a class="exit" href="/#about">사이트로 돌아가기</a>
+    </header>
+
+    <main id="stage" class="stage" aria-label="SYDM STUDIO 회사소개 슬라이드">
+        <section class="slide cover" data-slide aria-label="1 / 7: 회사소개">
+            <div class="slide-grid">
+                <div class="copy">
+                    <p class="eyebrow">SYDM STUDIO COMPANY PROFILE</p>
+                    <h1>청년의 움직임이<br><span class="green">문화가 되는</span> 장면</h1>
+                    <p>공간과 콘텐츠로 경험을 기획하는 스튜디오</p>
+                </div>
+                <div class="photo-frame"><img class="full-photo" src="/assets/portfolio/rebirth-act-two/8.png" alt="제 2막 환생 행사장 입구" loading="eager"></div>
+            </div>
+        </section>
+
+        <section class="slide mission" data-slide aria-label="2 / 7: 회사 소개" hidden>
+            <p class="eyebrow">ABOUT SYDM STUDIO</p>
+            <h2>회사 소개</h2>
+            <p class="statement">청년의 아이디어가<br><span class="green">실제로 만나는 공간</span>을 만듭니다.</p>
+            <p class="support">SYDM STUDIO는 청년들의 에너지와 창의성이 세상 밖으로 드러나는 순간을 ‘장면’이라 부릅니다.<br>브랜드와 사람이 직접 만나고 참여할 수 있는 경험을 기획합니다.</p>
+        </section>
+
+        <section class="slide business" data-slide aria-label="3 / 7: 주요 사업" hidden>
+            <p class="eyebrow">OUR BUSINESS</p>
+            <h2>주요 사업</h2>
+            <div class="business-list">
+                <div class="business-item"><h3>체험형 팝업스토어</h3><p>2030 세대가 참여하는 팝업스토어 행사를 기획하고 운영합니다.</p></div>
+                <div class="business-item"><h3>체험형 방탈출</h3><p>스토리와 현장 체험을 결합한 방탈출을 기획하고 운영합니다.</p></div>
+                <div class="business-item"><h3>버추얼 캐릭터와 온라인 콘텐츠</h3><p>캐릭터를 제작하고 온라인에서 이어지는 콘텐츠를 만듭니다.</p></div>
+                <div class="business-item"><h3>공간·전시 기획</h3><p>행사의 목적에 맞는 공간과 전시 경험을 기획합니다.</p></div>
+            </div>
+        </section>
+
+        <section class="slide offline" data-slide aria-label="4 / 7: 오프라인 체험" hidden>
+            <div class="slide-grid reverse">
+                <div class="photo-frame"><img class="full-photo" src="/assets/portfolio/young-ggeolmusae/8.jpg" alt="청년 껄무새 행사에 참여하는 사람들" loading="lazy"></div>
+                <div>
+                    <p class="eyebrow">OFFLINE EXPERIENCE</p>
+                    <h2>직접 참여하는<br>현장 경험</h2>
+                    <div class="service-lines">
+                        <div><h3>팝업스토어</h3><p>테마와 참여 동선을 설계하고 현장 운영까지 이어갑니다.</p></div>
+                        <div><h3>방탈출</h3><p>이야기 속 단서를 찾고 선택하는 체험을 공간에 구현합니다.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide digital" data-slide aria-label="5 / 7: 콘텐츠와 공간" hidden>
+            <p class="eyebrow">CONTENT & SPACE</p>
+            <h2>현장의 경험을<br>콘텐츠와 공간으로 확장합니다</h2>
+            <div class="columns">
+                <div><h3>버추얼 캐릭터·온라인 콘텐츠</h3><p>행사 밖에서도 브랜드와 만날 수 있도록 캐릭터와 디지털 콘텐츠를 제작합니다.</p></div>
+                <div><h3>공간·전시·기획</h3><p>주제에 맞는 공간 구성과 전시 방식으로 메시지를 전달합니다.</p></div>
+            </div>
+        </section>
+
+        <section class="slide projects" data-slide aria-label="6 / 7: 프로젝트" hidden>
+            <p class="eyebrow">SELECTED PROJECTS</p>
+            <h2>프로젝트</h2>
+            <div class="project-list">
+                <figure><img src="/assets/portfolio/young-ggeolmusae/4.jpg" alt="청년 껄무새 행사 전시 공간" loading="lazy"><figcaption>청년 껄무새<small>나인틴 스튜디오와 협업한 체험형 팝업스토어</small></figcaption></figure>
+                <figure><img src="/assets/portfolio/unknown/14.jpg" alt="Unknown 행사 공간" loading="lazy"><figcaption>Unknown<small>SYDM STUDIO 단독 추리형 방탈출 팝업스토어</small></figcaption></figure>
+                <figure><img src="/assets/portfolio/rebirth-act-two/7.png" alt="제 2막 환생 행사 대표 배너" loading="lazy"><figcaption>제 2막 환생<small>삶을 돌아보는 체험형 팝업스토어</small></figcaption></figure>
+            </div>
+        </section>
+
+        <section class="slide closing" data-slide aria-label="7 / 7: 문의" hidden>
+            <p class="eyebrow">WORK WITH SYDM STUDIO</p>
+            <h2>다음 장면을<br><span class="green">함께 기획합니다</span></h2>
+            <p>체험형 행사, 공간과 전시, 온라인 콘텐츠에 관한 이야기를 나눠보세요.</p>
+            <div class="contact">
+                <a href="mailto:hello@sydmstudio.com">hello@sydmstudio.com</a>
+                <a href="/portfolio.html">포트폴리오 보기</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="deck-footer">
+        <span id="counter" class="counter" aria-live="polite">01 / 07</span>
+        <div class="progress" aria-hidden="true"><span id="progress-fill"></span></div>
+        <nav class="nav-buttons" aria-label="슬라이드 이동">
+            <button id="prev-slide" type="button" aria-label="이전 슬라이드" disabled>&lsaquo;</button>
+            <button id="next-slide" type="button" aria-label="다음 슬라이드">&rsaquo;</button>
+        </nav>
+    </footer>
+
+    <script>
+        const slides = [...document.querySelectorAll('[data-slide]')];
+        const previous = document.getElementById('prev-slide');
+        const next = document.getElementById('next-slide');
+        const counter = document.getElementById('counter');
+        const progress = document.getElementById('progress-fill');
+        const stage = document.getElementById('stage');
+        let current = Math.min(Math.max(Number(location.hash.match(/^#slide-(\d+)$/)?.[1] || 1) - 1, 0), slides.length - 1);
+        function showSlide(index) {
+            current = Math.min(Math.max(index, 0), slides.length - 1);
+            slides.forEach((slide, i) => { slide.hidden = i !== current; if (i === current) slide.scrollTop = 0; });
+            counter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+            progress.style.width = `${((current + 1) / slides.length) * 100}%`;
+            previous.disabled = current === 0;
+            next.disabled = current === slides.length - 1;
+            history.replaceState(null, '', `#slide-${current + 1}`);
+        }
+        previous.addEventListener('click', () => showSlide(current - 1));
+        next.addEventListener('click', () => showSlide(current + 1));
+        document.addEventListener('keydown', event => {
+            if (['ArrowRight', 'PageDown'].includes(event.key)) { event.preventDefault(); showSlide(current + 1); }
+            if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); showSlide(current - 1); }
+            if (event.key === 'Home') { event.preventDefault(); showSlide(0); }
+            if (event.key === 'End') { event.preventDefault(); showSlide(slides.length - 1); }
+        });
+        let touchStartX = null;
+        stage.addEventListener('touchstart', event => { touchStartX = event.changedTouches[0].screenX; }, { passive:true });
+        stage.addEventListener('touchend', event => {
+            if (touchStartX === null) return;
+            const distance = event.changedTouches[0].screenX - touchStartX;
+            if (Math.abs(distance) > 60) showSlide(current + (distance < 0 ? 1 : -1));
+            touchStartX = null;
+        }, { passive:true });
+        window.addEventListener('hashchange', () => {
+            const requested = Number(location.hash.match(/^#slide-(\d+)$/)?.[1]);
+            if (requested >= 1 && requested <= slides.length) showSlide(requested - 1);
+        });
+        showSlide(current);
+    </script>
+</body>
+</html>
