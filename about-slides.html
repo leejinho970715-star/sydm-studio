@@ -50,9 +50,10 @@
         .business-item h3 { margin-bottom:.5rem; }
         .business-item p { color:#59615c; }
         .offline { background:#f7faf6; }
-        .offline h2 { margin-bottom:0; }
-        .offline .project-name { margin:0 0 1.5rem; color:#397c3a; font-size:clamp(1.1rem,1.8vw,1.5rem); font-weight:900; }
-        .experience-triptych { display:flex; gap:1rem; align-items:start; width:100%; }
+        .offline-heading { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; }
+        .offline h2 { margin-bottom:0; white-space:nowrap; }
+        .offline .project-name { margin:0; color:#397c3a; font-size:clamp(1.1rem,1.8vw,1.5rem); font-weight:900; text-align:right; white-space:nowrap; }
+        .experience-triptych { display:flex; gap:1rem; align-items:start; width:100%; margin-top:1.5rem; }
         .experience-triptych figure { flex:var(--ratio) 1 0; min-width:0; margin:0; }
         .experience-triptych img { display:block; width:100%; height:auto; border-radius:10px; }
         .experience-triptych figcaption { padding-top:.55rem; font-size:.85rem; font-weight:700; }
@@ -108,6 +109,10 @@
             .mission .statement { font-size:clamp(1.8rem,7vw,2.6rem); }
             .business-list, .digital .columns { grid-template-columns:1fr; gap:1rem; }
             .business-item p { font-size:1rem; }
+            .offline-heading { display:block; }
+            .offline h2 { font-size:clamp(1.25rem,5vw,1.45rem); }
+            .offline .project-name { margin-top:.5rem; font-size:.95rem; }
+            .experience-triptych { margin-top:1rem; }
             .experience-triptych { overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; padding-bottom:1rem; }
             .experience-triptych figure { flex:0 0 84%; scroll-snap-align:start; }
             .experience-triptych img { width:100%; }
@@ -169,8 +174,7 @@
 
         <section class="slide offline" data-slide aria-label="4 / 9: 청년 껄무새 현장 경험" hidden>
             <p class="eyebrow">OFFLINE EXPERIENCE</p>
-            <h2>직접 참여하는<br>현장 경험</h2>
-            <p class="project-name">01 — 청년 껄무새</p>
+            <div class="offline-heading"><h2>직접 참여하는 현장 경험</h2><p class="project-name">01 — 청년 껄무새</p></div>
             <div class="experience-triptych" aria-label="청년 껄무새 행사 현장 사진 3장">
                 <figure style="--ratio:1.333"><img src="/assets/portfolio/young-ggeolmusae/8.jpg" alt="청년 껄무새 행사 참여 현장" loading="lazy"><figcaption>참여 현장</figcaption></figure>
                 <figure style="--ratio:1.333"><img src="/assets/portfolio/young-ggeolmusae/4.jpg" alt="청년 껄무새 전시 공간" loading="lazy"><figcaption>전시 공간</figcaption></figure>
@@ -180,8 +184,7 @@
 
         <section class="slide offline" data-slide aria-label="5 / 9: Unknown 현장 경험" hidden>
             <p class="eyebrow">OFFLINE EXPERIENCE</p>
-            <h2>직접 참여하는<br>현장 경험</h2>
-            <p class="project-name">02 — Unknown</p>
+            <div class="offline-heading"><h2>직접 참여하는 현장 경험</h2><p class="project-name">02 — Unknown</p></div>
             <div class="experience-triptych" aria-label="Unknown 행사 현장 사진 3장">
                 <figure style="--ratio:1.778"><img src="/assets/portfolio/unknown/14.jpg" alt="Unknown 방탈출 행사 공간" loading="lazy"><figcaption>방탈출 공간</figcaption></figure>
                 <figure style="--ratio:.75"><img src="/assets/portfolio/unknown/9.jpg" alt="Unknown 사건 단서 테이블" loading="lazy"><figcaption>사건 단서</figcaption></figure>
@@ -191,8 +194,7 @@
 
         <section class="slide offline" data-slide aria-label="6 / 9: 제 2막 환생 현장 경험" hidden>
             <p class="eyebrow">OFFLINE EXPERIENCE</p>
-            <h2>직접 참여하는<br>현장 경험</h2>
-            <p class="project-name">03 — 제 2막 환생</p>
+            <div class="offline-heading"><h2>직접 참여하는 현장 경험</h2><p class="project-name">03 — 제 2막 환생</p></div>
             <div class="experience-triptych" aria-label="제 2막 환생 행사 현장 사진 3장">
                 <figure style="--ratio:.75"><img src="/assets/portfolio/rebirth-act-two/8.png" alt="제 2막 환생 행사 배너" loading="lazy"><figcaption>행사 배너</figcaption></figure>
                 <figure style="--ratio:1.333"><img src="/assets/portfolio/rebirth-act-two/6.jpg" alt="제 2막 환생 행사 참여 현장" loading="lazy"><figcaption>참여 현장</figcaption></figure>
