@@ -11,7 +11,7 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Montserrat:wght@700;900&display=swap');
         body { font-family: 'Noto Sans KR', sans-serif; color: #1d1d1f; }
-        .brand { font-family: 'Montserrat', sans-serif; font-weight: 900; letter-spacing: -.05em; }
+        .brand img { display:block; width:172px; height:auto; }
         .portfolio-hero { background: #4caf50; color: #fff; }
         .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
         .gallery button { display: block; width: 100%; aspect-ratio: 1; overflow: hidden; border-radius: 1rem; background: #f3f4f6; }
@@ -45,7 +45,7 @@
 <body class="bg-white">
     <header class="sticky top-0 z-30 border-b border-gray-100 bg-white/95 backdrop-blur-md">
         <div class="max-w-6xl mx-auto px-5 sm:px-8 py-5 flex items-center justify-between gap-4">
-            <a href="/" class="brand text-2xl sm:text-3xl" aria-label="SYDM STUDIO 홈">SY<span class="text-green-600">D</span>M</a>
+            <a href="/" class="brand" aria-label="SYDM STUDIO 홈"><img src="/assets/brand/sydm-logo.png" alt="SYDM STUDIO"></a>
             <nav aria-label="주 메뉴" class="flex items-center gap-5 sm:gap-8 text-sm font-bold">
                 <a href="/">HOME</a><a href="/portfolio.html" class="text-green-700" aria-current="page">PORTFOLIO</a>
             </nav>

@@ -65,31 +65,8 @@
             background-color: var(--sydm-gray);
         }
 
-        /* 커스텀 텍스트 로고 스타일 */
-        .sydm-logo-container {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            line-height: 1;
-            font-family: 'Montserrat', sans-serif;
-        }
-
-        .sydm-logo-main {
-            font-size: 2.2rem;
-            font-weight: 900;
-            letter-spacing: -0.05em;
-            display: flex;
-            align-items: baseline;
-        }
-
-        .sydm-logo-sub {
-            font-size: 0.45rem;
-            letter-spacing: 0.15em;
-            font-weight: 700;
-            margin-top: 2px;
-            color: #666;
-            white-space: nowrap;
-        }
+        .brand-logo { display: block; width: 172px; height: auto; }
+        .brand-logo-large { width: min(72vw, 360px); }
 
         /* --- 스크롤 애니메이션 관련 CSS --- */
         .reveal {
@@ -218,12 +195,7 @@
     <!-- Header -->
     <header class="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b border-gray-100">
         <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="/" class="sydm-logo-container" aria-label="SYDM STUDIO 홈">
-                <div class="sydm-logo-main text-black">
-                    <span>SY</span><span class="sydm-text-green">D</span><span>M</span>
-                </div>
-                <div class="sydm-logo-sub uppercase">Plan Pop-up, Create Culture.</div>
-            </a>
+            <a href="/" aria-label="SYDM STUDIO 홈"><img class="brand-logo" src="/assets/brand/sydm-logo.png" alt="SYDM STUDIO"></a>
             <nav class="hidden md:flex space-x-12 font-medium text-sm tracking-tighter">
                 <a href="#about" class="nav-link">ABOUT</a>
                 <a href="#philosophy" class="nav-link">PHILOSOPHY</a>
@@ -271,14 +243,7 @@
             </div>
         </div>
 
-        <!-- Background Decor (SVG Logo) -->
-        <div class="absolute right-[-5%] top-[20%] opacity-5 animate-float pointer-events-none hidden lg:block">
-            <div class="sydm-logo-container dark-mode-logo" style="transform: scale(12);">
-                <div class="sydm-logo-main text-white">
-                    <span>SY</span><span class="sydm-text-green">D</span><span>M</span>
-                </div>
-            </div>
-        </div>
+        <img src="/favicon.png" alt="" aria-hidden="true" class="absolute right-[-4%] top-[15%] w-[32rem] opacity-10 animate-float pointer-events-none hidden lg:block">
     </section>
 
     <!-- About Section -->
@@ -298,7 +263,7 @@
                     <p class="text-gray-600 text-lg leading-relaxed border-l-4 border-green-500 pl-6">
                         "우리는 브랜드가 청년 세대와 진정으로 호흡할 수 있는 무대를 만듭니다."
                     </p>
-                    <a href="/about-slides.html" class="inline-flex items-center mt-8 px-7 py-4 rounded-full sydm-bg-green text-white font-bold hover:bg-green-600 transition-colors">회사소개 슬라이드 보기</a>
+                    <a href="/about-slides.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center mt-8 px-7 py-4 rounded-full sydm-bg-green text-white font-bold hover:bg-green-600 transition-colors">회사소개 슬라이드 보기</a>
                 </div>
                 <div class="grid grid-cols-2 gap-3 md:gap-4">
                     <div
@@ -428,11 +393,7 @@
                 </div>
                 <div class="w-full lg:w-1/2 order-1 lg:order-2 reveal">
                     <div class="bg-gray-50 rounded-[3rem] md:rounded-[4rem] p-10 md:p-20 flex flex-col items-center justify-center shadow-inner">
-                        <div class="sydm-logo-container scale-[1.8] md:scale-[2.5] transform">
-                            <div class="sydm-logo-main text-black">
-                                <span>SY</span><span class="sydm-text-green">D</span><span>M</span>
-                            </div>
-                        </div>
+                        <img class="brand-logo brand-logo-large" src="/assets/brand/sydm-logo.png" alt="SYDM STUDIO">
                         <div class="mt-12 md:mt-20 text-center">
                             <h2 class="text-2xl md:text-4xl font-black mb-4 uppercase tracking-tighter">우리는 장면을 만든다</h2>
                             <div class="h-1.5 w-24 sydm-bg-green mx-auto rounded-full"></div>
@@ -471,12 +432,7 @@
         <div class="container mx-auto px-6">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-20">
                 <div class="col-span-1 md:col-span-2 lg:col-span-1">
-                    <div class="sydm-logo-container mb-8">
-                        <div class="sydm-logo-main text-black">
-                            <span>SY</span><span class="sydm-text-green">D</span><span>M</span>
-                        </div>
-                        <div class="sydm-logo-sub uppercase">Plan Pop-up, Create Culture.</div>
-                    </div>
+                    <img class="brand-logo mb-8" src="/assets/brand/sydm-logo.png" alt="SYDM STUDIO">
                     <p class="text-sm text-gray-400 leading-relaxed uppercase tracking-widest font-bold">
                         FOR YOUTH, WITH YOUTH.
                     </p>

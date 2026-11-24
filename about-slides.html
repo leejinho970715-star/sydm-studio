@@ -17,8 +17,7 @@
         a { color:inherit; }
         .deck-header, .deck-footer { width:min(1280px,calc(100% - 3rem)); margin:auto; display:flex; align-items:center; justify-content:space-between; color:#fff; }
         .deck-header { height:68px; }
-        .brand { font-family:Montserrat,sans-serif; font-size:1.25rem; font-weight:900; text-decoration:none; letter-spacing:-.05em; }
-        .brand span { color:var(--green); }
+        .brand img { display:block; width:172px; height:auto; filter:brightness(0) invert(1); }
         .exit { font-size:.9rem; font-weight:700; text-decoration:none; border-bottom:1px solid rgba(255,255,255,.55); padding-bottom:3px; }
         .stage { position:relative; width:min(1280px,calc(100% - 3rem)); aspect-ratio:16/9; min-height:520px; max-height:calc(100dvh - 148px); margin:auto; overflow:hidden; background:#fff; box-shadow:0 18px 70px rgba(0,0,0,.3); }
         .slide { position:absolute; inset:0; padding:clamp(2.25rem,5vw,5rem); overflow-y:auto; background:#fff; }
@@ -41,14 +40,15 @@
         .cover .eyebrow, .closing .eyebrow { color:#a9e7ad; }
         .cover .photo-frame { position:relative; }
         .cover .photo-frame::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg,var(--dark),transparent 45%); }
-        .mission { background:#f7faf6; }
-        .mission .statement { max-width:950px; font-size:clamp(1.9rem,3.2vw,3.6rem); line-height:1.3; font-weight:900; letter-spacing:-.05em; }
-        .mission .support { max-width:750px; padding-top:1.5rem; border-top:2px solid var(--green); }
-        .business { background:#fff; }
-        .business-list { display:grid; grid-template-columns:1fr 1fr; column-gap:4rem; row-gap:1.4rem; margin-top:2rem; }
-        .business-item { border-top:2px solid #1d1d1f; padding-top:1rem; }
-        .business-item h3 { margin-bottom:.5rem; }
-        .business-item p { color:#59615c; }
+        .mission { background:linear-gradient(90deg,rgba(250,250,247,.91),rgba(250,250,247,.82) 58%,rgba(250,250,247,.16)),url('/assets/about/company-intro-bg.png') center/cover; }
+        .mission .statement { max-width:70%; font-size:clamp(1.9rem,3.2vw,3.6rem); line-height:1.3; font-weight:900; letter-spacing:-.05em; }
+        .mission .support { max-width:70%; padding-top:1.5rem; border-top:2px solid var(--green); }
+        .business { background:linear-gradient(90deg,rgba(255,255,255,.82),rgba(255,255,255,.74) 72%,rgba(255,255,255,.22)),url('/assets/about/business-bg.png') center/cover; }
+        .business-list { display:grid; grid-template-columns:1fr 1fr; column-gap:2.5rem; row-gap:1.2rem; margin-top:1.5rem; }
+        .business-item { display:grid; grid-template-columns:78px minmax(0,1fr); gap:.8rem; align-items:center; border-top:2px solid #1d1d1f; padding-top:.6rem; min-width:0; }
+        .business-item img { display:block; width:78px; height:92px; object-fit:contain; }
+        .business-item h3 { margin-bottom:.25rem; font-size:clamp(1.05rem,1.5vw,1.35rem); }
+        .business-item p { margin-bottom:0; color:#4b5550; font-size:clamp(.85rem,1vw,1rem); line-height:1.5; }
         .offline { background:#f7faf6; }
         .offline-heading { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; }
         .offline h2 { margin-bottom:0; white-space:nowrap; }
@@ -106,9 +106,13 @@
             .cover .photo-frame { min-height:0; height:42%; }
             .cover .photo-frame::after { background:linear-gradient(180deg,var(--dark),transparent 40%); }
             .photo-frame { min-height:0; height:220px; }
-            .mission .statement { font-size:clamp(1.8rem,7vw,2.6rem); }
+            .mission { background:linear-gradient(rgba(250,250,247,.9),rgba(250,250,247,.84)),url('/assets/about/company-intro-bg.png') 60% center/cover; }
+            .mission .statement { max-width:100%; font-size:clamp(1.8rem,7vw,2.6rem); }
+            .mission .support { max-width:100%; }
             .business-list, .digital .columns { grid-template-columns:1fr; gap:1rem; }
-            .business-item p { font-size:1rem; }
+            .business-item { grid-template-columns:64px minmax(0,1fr); gap:.7rem; }
+            .business-item img { width:64px; height:68px; }
+            .business-item p { font-size:.85rem; }
             .offline-heading { display:block; }
             .offline h2 { font-size:clamp(1.25rem,5vw,1.45rem); }
             .offline .project-name { margin-top:.5rem; font-size:.95rem; }
@@ -138,7 +142,7 @@
 </head>
 <body>
     <header class="deck-header">
-        <a class="brand" href="/" aria-label="SYDM STUDIO 홈">SY<span>D</span>M STUDIO</a>
+        <a class="brand" href="/" aria-label="SYDM STUDIO 홈"><img src="/assets/brand/sydm-logo.png" alt="SYDM STUDIO"></a>
         <a class="exit" href="/#about">사이트로 돌아가기</a>
     </header>
 
@@ -156,7 +160,6 @@
 
         <section class="slide mission" data-slide aria-label="2 / 9: 회사 소개" hidden>
             <p class="eyebrow">ABOUT SYDM STUDIO</p>
-            <h2>회사 소개</h2>
             <p class="statement">청년의 아이디어가<br><span class="green">실제로 만나는 공간</span>을 만듭니다.</p>
             <p class="support">SYDM STUDIO는 청년들의 에너지와 창의성이 세상 밖으로 드러나는 순간을 ‘장면’이라 부릅니다.<br>브랜드와 사람이 직접 만나고 참여할 수 있는 경험을 기획합니다.</p>
         </section>
@@ -165,10 +168,10 @@
             <p class="eyebrow">OUR BUSINESS</p>
             <h2>주요 사업</h2>
             <div class="business-list">
-                <div class="business-item"><h3>체험형 팝업스토어</h3><p>2030 세대가 참여하는 팝업스토어 행사를 기획하고 운영합니다.</p></div>
-                <div class="business-item"><h3>체험형 방탈출</h3><p>스토리와 현장 체험을 결합한 방탈출을 기획하고 운영합니다.</p></div>
-                <div class="business-item"><h3>버추얼 캐릭터와 온라인 콘텐츠</h3><p>캐릭터를 제작하고 온라인에서 이어지는 콘텐츠를 만듭니다.</p></div>
-                <div class="business-item"><h3>공간·전시 기획</h3><p>행사의 목적에 맞는 공간과 전시 경험을 기획합니다.</p></div>
+                <div class="business-item"><img src="/assets/about/business-popup.png" alt="" loading="lazy"><div><h3>체험형 팝업스토어</h3><p>2030 세대가 참여하는 팝업스토어 행사를 기획하고 운영합니다.</p></div></div>
+                <div class="business-item"><img src="/assets/about/business-escape.png" alt="" loading="lazy"><div><h3>체험형 방탈출</h3><p>스토리와 현장 체험을 결합한 방탈출을 기획하고 운영합니다.</p></div></div>
+                <div class="business-item"><img src="/assets/about/business-virtual.png" alt="" loading="lazy"><div><h3>버추얼 캐릭터와 온라인 콘텐츠</h3><p>캐릭터를 제작하고 온라인에서 이어지는 콘텐츠를 만듭니다.</p></div></div>
+                <div class="business-item"><img src="/assets/about/business-space.png" alt="" loading="lazy"><div><h3>공간·전시 기획</h3><p>행사의 목적에 맞는 공간과 전시 경험을 기획합니다.</p></div></div>
             </div>
         </section>
 
