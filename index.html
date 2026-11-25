@@ -68,6 +68,10 @@
         .brand-logo { display: block; width: 172px; height: auto; }
         .brand-logo-large { width: min(72vw, 360px); }
 
+        .hero-cta a { width: min(100%, 210px); min-height: 58px; justify-content: center; }
+        .journey-cta a { width: min(100%, 320px); min-height: 84px; justify-content: center; }
+        @media (max-width: 767px) { .journey-cta a { min-height: 68px; } }
+
         /* --- 스크롤 애니메이션 관련 CSS --- */
         .reveal {
             opacity: 0;
@@ -233,7 +237,7 @@
                     우리는 단순한 기획을 넘어 브랜드의 본질을 청년의 언어로 재해석하며,<br>
                     세상에 없던 가장 역동적인 순간을 디자인합니다.
                 </p>
-                <div class="flex flex-wrap gap-4 reveal active delay-300">
+                <div class="hero-cta flex flex-wrap gap-4 reveal active delay-300">
                     <a href="https://www.instagram.com/sydm_studio?igsh=MXh6cTJkbnlxM3MzNQ==" target="_blank"
                         class="sydm-bg-green text-white px-8 py-4 rounded-full font-bold hover:bg-green-600 transition-all transform hover:scale-105 flex items-center shadow-lg shadow-green-500/20">
                         <i class="fa-brands fa-instagram mr-2"></i> 인스타그램 보기
@@ -417,7 +421,7 @@
             <h2 class="text-3xl md:text-5xl font-black mb-6 md:mb-8 uppercase tracking-tighter">Follow Our Journey</h2>
             <p class="text-xl mb-12 opacity-90 font-light max-w-2xl mx-auto leading-relaxed">SYDM STUDIO가 만드는 매일의 장면들을
                 인스타그램에서 확인하세요.<br>청년의 움직임이 어떻게 문화가 되는지 보여드립니다.</p>
-            <div class="flex flex-wrap justify-center gap-4">
+            <div class="journey-cta flex flex-wrap justify-center gap-4">
                 <a href="https://www.instagram.com/sydm_studio?igsh=MXh6cTJkbnlxM3MzNQ==" target="_blank"
                     class="inline-flex items-center sydm-bg-dark text-white px-8 py-4 md:px-10 md:py-6 rounded-full font-bold text-lg md:text-xl hover:scale-105 transition-transform shadow-2xl">
                     <i class="fa-brands fa-instagram mr-4 text-3xl"></i> @SYDM_STUDIO
