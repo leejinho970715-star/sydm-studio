@@ -28,12 +28,12 @@
         .tab[aria-selected="true"] { color: #1d1d1f; border-color: #4caf50; }
         .tab[aria-selected="false"] { color: #6b7280; border-color: transparent; }
         .info-actions { display:flex; flex-wrap:wrap; gap:.75rem; margin-bottom:2.25rem; }
-        .detail-trigger, .booth-trigger { display: inline-flex; align-items: center; justify-content: center; padding: .85rem 1.35rem; border-radius: 999px; font-weight: 700; }
+        .detail-trigger, .booth-trigger, .character-trigger { display: inline-flex; align-items: center; justify-content: center; padding: .85rem 1.35rem; border-radius: 999px; font-weight: 700; }
         .detail-trigger { background: #4caf50; color: #fff; transition:transform .25s ease, background .25s ease, box-shadow .25s ease; }
         .detail-trigger:hover { background: #388e3c; transform:scale(1.05); box-shadow:0 16px 30px rgba(0,0,0,.16); }
-        .booth-trigger { color:#fff; background:#121212; box-shadow:0 12px 24px rgba(0,0,0,.16); transition:transform .25s ease, background .25s ease, box-shadow .25s ease; }
-        .booth-trigger:hover { background:#1e231f; transform:scale(1.05); box-shadow:0 16px 30px rgba(0,0,0,.22); }
-        .detail-trigger:focus-visible, .booth-trigger:focus-visible, #detail-close:focus-visible, #booth-modal button:focus-visible { outline: 3px solid #1d1d1f; outline-offset: 3px; }
+        .booth-trigger, .character-trigger { color:#fff; background:#121212; box-shadow:0 12px 24px rgba(0,0,0,.16); transition:transform .25s ease, background .25s ease, box-shadow .25s ease; }
+        .booth-trigger:hover, .character-trigger:hover { background:#1e231f; transform:scale(1.05); box-shadow:0 16px 30px rgba(0,0,0,.22); }
+        .detail-trigger:focus-visible, .booth-trigger:focus-visible, .character-trigger:focus-visible, #detail-close:focus-visible, #booth-modal button:focus-visible, #character-close:focus-visible { outline: 3px solid #1d1d1f; outline-offset: 3px; }
         #detail-modal { width: min(44rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; border: 0; border-radius: 1.25rem; overflow-y: auto; color: #1d1d1f; }
         #detail-modal.portrait-cover { width: min(32rem, calc(100% - 2rem)); }
         #detail-modal::backdrop { background: rgba(0,0,0,.72); }
@@ -64,6 +64,19 @@
         .booth-footer button:hover:not(:disabled) { transform:scale(1.05); }
         .booth-footer button:disabled { background:#e5e7eb; color:#6b7280; cursor:default; }
         #booth-count { color:#4b5563; font-size:.9rem; font-weight:700; white-space:nowrap; }
+        #character-modal { width:min(72rem,calc(100% - 2rem)); max-height:calc(100dvh - 2rem); padding:0; border:0; border-radius:1.25rem; color:#1d1d1f; overflow:hidden; }
+        #character-modal[open] { display:flex; flex-direction:column; }
+        #character-modal::backdrop { background:rgba(0,0,0,.72); }
+        .character-header { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1.25rem 1.5rem; border-bottom:1px solid #e5e7eb; }
+        .character-header h2 { font-size:1.5rem; font-weight:900; line-height:1.4; }
+        #character-close { flex:none; width:2.75rem; height:2.75rem; border-radius:50%; background:#f3f4f6; color:#1d1d1f; font-size:1.7rem; line-height:1; transition:transform .25s ease; }
+        #character-close:hover { transform:scale(1.05); }
+        .character-scroll { overflow-y:auto; padding:1.5rem; }
+        .character-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+        .character-card { display:grid; grid-template-columns:9rem minmax(0,1fr); align-items:center; gap:1rem; padding:1rem; border:1px solid #e5e7eb; border-radius:10px; background:#f8faf8; }
+        .character-card img { display:block; width:100%; aspect-ratio:1; object-fit:cover; border-radius:10px; }
+        .character-card h3 { font-size:1.2rem; font-weight:900; line-height:1.4; }
+        .character-card p { margin-top:.6rem; color:#4b5563; font-size:1rem; line-height:1.65; word-break:keep-all; }
         #lightbox[hidden] { display: none; }
         #lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.88); display: flex; align-items: center; justify-content: center; padding: 4rem 1rem 1rem; cursor: zoom-out; }
         #lightbox img { max-width: 100%; max-height: calc(100dvh - 5rem); width: auto; height: auto; object-fit: contain; }
@@ -71,7 +84,8 @@
         #modal-close { top: 1rem; right: 1rem; }
         #modal-prev { left: 1rem; top: 50%; transform: translateY(-50%); }
         #modal-next { right: 1rem; top: 50%; transform: translateY(-50%); }
-        @media (max-width: 640px) { .gallery { gap: .5rem; } .gallery button { border-radius: .55rem; } .content-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem .75rem; } #lightbox { padding-left: .5rem; padding-right: .5rem; } #modal-prev { left: .5rem; } #modal-next { right: .5rem; } .booth-layout { grid-template-columns:1fr; } .booth-scroll { padding:1rem; } .booth-header, .booth-footer { padding:.75rem 1rem; } .booth-footer button { min-width:5.5rem; } }
+        @media (max-width: 800px) { .character-grid { grid-template-columns:1fr; } }
+        @media (max-width: 640px) { .gallery { gap: .5rem; } .gallery button { border-radius: .55rem; } .content-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem .75rem; } #lightbox { padding-left: .5rem; padding-right: .5rem; } #modal-prev { left: .5rem; } #modal-next { right: .5rem; } .booth-layout { grid-template-columns:1fr; } .booth-scroll { padding:1rem; } .booth-header, .booth-footer { padding:.75rem 1rem; } .booth-footer button { min-width:5.5rem; } .character-header, .character-scroll { padding:1rem; } .character-card { grid-template-columns:6.5rem minmax(0,1fr); gap:.75rem; padding:.75rem; } .character-card h3 { font-size:1.05rem; } }
     </style>
 </head>
 <body class="bg-white">
@@ -149,7 +163,7 @@
         </section>
         <section id="panel-online" role="tabpanel" aria-labelledby="tab-online" tabindex="0" class="pt-10" hidden>
             <h2 class="text-3xl sm:text-4xl font-black">온라인 콘텐츠</h2>
-            <div class="info-actions mt-6"><button type="button" class="detail-trigger" data-detail="online" aria-haspopup="dialog">온라인 콘텐츠 소개</button></div>
+            <div class="info-actions mt-6"><button type="button" class="detail-trigger" data-detail="online" aria-haspopup="dialog">온라인 콘텐츠 소개</button><button id="character-trigger" type="button" class="character-trigger" aria-haspopup="dialog" aria-controls="character-modal">캐릭터 타입 소개</button></div>
             <div class="gallery content-gallery" aria-label="온라인 콘텐츠 콘셉트 작품 9편">
                 <article><button type="button" data-full="/assets/portfolio/online-content/01-neon-runner.jpg" aria-label="막차의 추격자 썸네일 크게 보기"><img src="/assets/portfolio/online-content/01-neon-runner.jpg" alt="네온빛 도시 옥상을 달리는 버츄얼 캐릭터" loading="lazy"></button><p class="content-type">버츄얼 캐릭터 · 액션</p><h3>막차의 추격자</h3><p>퇴근 후 막차를 놓치지 않으려는 청년의 밤을 도시 추격전으로 그립니다.</p></article>
                 <article><button type="button" data-full="/assets/portfolio/online-content/02-echo-city-virtual.jpg" aria-label="스물아홉의 갈림길 썸네일 크게 보기"><img src="/assets/portfolio/online-content/02-echo-city-virtual.jpg" alt="진로의 갈림길에 선 버츄얼 캐릭터" loading="lazy"></button><p class="content-type">AI 드라마 · 평행세계</p><h3>스물아홉의 갈림길</h3><p>이직과 안정 사이에서 흔들리는 스물아홉의 선택이 평행세계로 펼쳐집니다.</p></article>
@@ -230,6 +244,19 @@
             </div>
         </div>
         <div class="booth-footer"><button id="booth-prev" type="button">이전 부스</button><span id="booth-count" aria-live="polite"></span><button id="booth-next" type="button">다음 부스</button></div>
+    </dialog>
+
+    <dialog id="character-modal" aria-labelledby="character-modal-title">
+        <div class="character-header"><h2 id="character-modal-title">캐릭터 타입 소개</h2><button id="character-close" type="button" aria-label="캐릭터 타입 소개 닫기">&times;</button></div>
+        <div class="character-scroll">
+            <div class="character-grid">
+                <article class="character-card"><img src="/assets/portfolio/online-content/character-types/character-type-2d.jpg" alt="평면 그림으로 표현한 2D 버츄얼 캐릭터" loading="lazy"><div><h3>2D 버츄얼</h3><p>평면 드로잉의 선과 색으로 표정과 움직임을 표현하는 유형입니다. 웹툰, 애니메이션, 숏폼에 어울립니다.</p></div></article>
+                <article class="character-card"><img src="/assets/portfolio/online-content/character-types/character-type-3d.jpg" alt="입체 모델링으로 표현한 3D 버츄얼 캐릭터" loading="lazy"><div><h3>3D 버츄얼</h3><p>입체 모델링으로 표정, 동작, 공간감을 구현하는 유형입니다. 영상, 라이브, 게임형 콘텐츠에 활용할 수 있습니다.</p></div></article>
+                <article class="character-card"><img src="/assets/portfolio/online-content/character-types/character-type-realistic.jpg" alt="실제 인물처럼 정교하게 표현한 실사화 버츄얼 캐릭터" loading="lazy"><div><h3>실사화 버츄얼</h3><p>실제 인물처럼 보이도록 피부, 머리카락, 조명을 정교하게 구현한 디지털 휴먼형 캐릭터입니다.</p></div></article>
+                <article class="character-card"><img src="/assets/portfolio/online-content/character-types/character-type-cartoon.jpg" alt="고유한 애니메이션풍으로 표현한 사람형 캐릭터" loading="lazy"><div><h3>캐릭터형 버츄얼</h3><p>사람의 형태를 바탕으로 고유한 애니메이션풍 얼굴과 비율, 과장된 표정을 살린 유형입니다.</p></div></article>
+                <article class="character-card"><img src="/assets/portfolio/online-content/character-types/character-type-anthro.jpg" alt="새, 화분, 스탠드를 의인화한 버츄얼 캐릭터" loading="lazy"><div><h3>의인화 버츄얼</h3><p>동물, 식물, 사물에 표정과 성격, 행동을 부여한 비인간형 캐릭터입니다.</p></div></article>
+            </div>
+        </div>
     </dialog>
 
     <div id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden>
@@ -338,6 +365,15 @@
             if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) boothModal.close();
         });
         boothModal.addEventListener('close', () => { boothImage.removeAttribute('src'); boothOpener?.focus(); });
+        const characterModal = document.getElementById('character-modal');
+        const characterTrigger = document.getElementById('character-trigger');
+        characterTrigger.addEventListener('click', () => { characterModal.showModal(); document.getElementById('character-close').focus(); });
+        document.getElementById('character-close').addEventListener('click', () => characterModal.close());
+        characterModal.addEventListener('click', event => {
+            const bounds = characterModal.getBoundingClientRect();
+            if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) characterModal.close();
+        });
+        characterModal.addEventListener('close', () => characterTrigger.focus());
         document.addEventListener('keydown', event => {
             if (!boothModal.open) return;
             if (event.key === 'ArrowLeft' && boothIndex > 0) { event.preventDefault(); showBooth(boothIndex - 1); }
