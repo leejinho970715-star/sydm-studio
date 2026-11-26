@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="SYDM STUDIO 포트폴리오. 나인틴 스튜디오와 협업한 청년 껄무새와 스와디엠 스튜디오 단독 행사 Unknown을 만나보세요.">
+    <meta name="description" content="SYDM STUDIO 포트폴리오. 청년 껄무새, Unknown, 제 2막 환생과 2030 한국 청년의 삶을 액션·판타지로 풀어낸 온라인 콘텐츠를 만나보세요.">
     <link rel="canonical" href="https://sydmstudio.vercel.app/portfolio.html">
     <link rel="icon" href="/favicon.png" type="image/png">
     <title>PORTFOLIO | SYDM STUDIO</title>
@@ -17,6 +17,11 @@
         .gallery button { display: block; width: 100%; aspect-ratio: 1; overflow: hidden; border-radius: 1rem; background: #f3f4f6; }
         .gallery img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
         .gallery button:hover img { transform: scale(1.05); }
+        .content-gallery article { min-width: 0; }
+        .content-gallery button { border-radius: 1rem; }
+        .content-gallery .content-type { margin-top: .9rem; color: #28752d; font-size: .875rem; font-weight: 900; letter-spacing: .08em; }
+        .content-gallery h3 { margin-top: .3rem; font-size: clamp(1.1rem, 2vw, 1.45rem); font-weight: 900; line-height: 1.4; }
+        .content-gallery p:last-child { margin-top: .45rem; color: #4b5563; font-size: 1rem; line-height: 1.65; word-break: keep-all; }
         .gallery button:focus-visible, .tab:focus-visible, .lightbox-control:focus-visible { outline: 3px solid #4caf50; outline-offset: 3px; }
         .tab { transition:transform .25s ease, color .25s ease; transform-origin:center bottom; }
         .tab:hover { transform:scale(1.05); }
@@ -66,7 +71,7 @@
         #modal-close { top: 1rem; right: 1rem; }
         #modal-prev { left: 1rem; top: 50%; transform: translateY(-50%); }
         #modal-next { right: 1rem; top: 50%; transform: translateY(-50%); }
-        @media (max-width: 640px) { .gallery { gap: .5rem; } .gallery button { border-radius: .55rem; } #lightbox { padding-left: .5rem; padding-right: .5rem; } #modal-prev { left: .5rem; } #modal-next { right: .5rem; } .booth-layout { grid-template-columns:1fr; } .booth-scroll { padding:1rem; } .booth-header, .booth-footer { padding:.75rem 1rem; } .booth-footer button { min-width:5.5rem; } }
+        @media (max-width: 640px) { .gallery { gap: .5rem; } .gallery button { border-radius: .55rem; } .content-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem .75rem; } #lightbox { padding-left: .5rem; padding-right: .5rem; } #modal-prev { left: .5rem; } #modal-next { right: .5rem; } .booth-layout { grid-template-columns:1fr; } .booth-scroll { padding:1rem; } .booth-header, .booth-footer { padding:.75rem 1rem; } .booth-footer button { min-width:5.5rem; } }
     </style>
 </head>
 <body class="bg-white">
@@ -91,6 +96,7 @@
             <button id="tab-ggeolmusae" class="tab shrink-0 pb-4 border-b-[3px] text-base sm:text-lg font-bold" role="tab" aria-selected="true" aria-controls="panel-ggeolmusae" tabindex="0">청년 껄무새</button>
             <button id="tab-unknown" class="tab shrink-0 pb-4 border-b-[3px] text-base sm:text-lg font-bold" role="tab" aria-selected="false" aria-controls="panel-unknown" tabindex="-1">Unknown</button>
             <button id="tab-rebirth" class="tab shrink-0 pb-4 border-b-[3px] text-base sm:text-lg font-bold" role="tab" aria-selected="false" aria-controls="panel-rebirth" tabindex="-1">제 2막 환생</button>
+            <button id="tab-online" class="tab shrink-0 pb-4 border-b-[3px] text-base sm:text-lg font-bold" role="tab" aria-selected="false" aria-controls="panel-online" tabindex="-1">온라인 콘텐츠</button>
         </div>
 
         <section id="panel-ggeolmusae" role="tabpanel" aria-labelledby="tab-ggeolmusae" tabindex="0" class="pt-10">
@@ -139,6 +145,21 @@
                 <button type="button" data-full="/assets/portfolio/rebirth-act-two/6.jpg" aria-label="제 2막 환생 사진 6 크게 보기"><img src="/assets/portfolio/rebirth-act-two/6-square.jpg" alt="참여자가 둘러보는 행사 현장" loading="lazy"></button>
                 <button type="button" data-full="/assets/portfolio/rebirth-act-two/8.png" aria-label="제 2막 환생 사진 8 크게 보기"><img src="/assets/portfolio/rebirth-act-two/8-square.jpg" alt="행사장 입구의 환생 배너" loading="lazy"></button>
                 <button type="button" data-full="/assets/portfolio/rebirth-act-two/9.png" aria-label="제 2막 환생 사진 9 크게 보기"><img src="/assets/portfolio/rebirth-act-two/9-square.jpg" alt="환생 행사 안내문" loading="lazy"></button>
+            </div>
+        </section>
+        <section id="panel-online" role="tabpanel" aria-labelledby="tab-online" tabindex="0" class="pt-10" hidden>
+            <h2 class="text-3xl sm:text-4xl font-black">온라인 콘텐츠</h2>
+            <p class="mt-4 mb-10 text-gray-600 leading-relaxed text-base sm:text-lg">취업, 월세, 번아웃, 관계처럼 2030 한국 청년이 마주하는 현실을 가상의 액션·전투·판타지 이야기로 재구성한 온라인 콘텐츠 콘셉트입니다.<br>버츄얼 캐릭터 콘텐츠와 AI 영화·드라마의 장면을 만나보세요.</p>
+            <div class="gallery content-gallery" aria-label="온라인 콘텐츠 콘셉트 작품 9편">
+                <article><button type="button" data-full="/assets/portfolio/online-content/01-neon-runner.jpg" aria-label="막차의 추격자 썸네일 크게 보기"><img src="/assets/portfolio/online-content/01-neon-runner.jpg" alt="네온빛 도시 옥상을 달리는 버츄얼 캐릭터" loading="lazy"></button><p class="content-type">버츄얼 캐릭터 · 액션</p><h3>막차의 추격자</h3><p>퇴근 후 막차를 놓치지 않으려는 청년의 밤을 도시 추격전으로 그립니다.</p></article>
+                <article><button type="button" data-full="/assets/portfolio/online-content/02-echo-city.jpg" aria-label="스물아홉의 갈림길 썸네일 크게 보기"><img src="/assets/portfolio/online-content/02-echo-city.jpg" alt="여러 갈래의 도시 길 앞에 선 주인공" loading="lazy"></button><p class="content-type">AI 드라마 · 평행세계</p><h3>스물아홉의 갈림길</h3><p>이직과 안정 사이에서 흔들리는 스물아홉의 선택이 평행세계로 펼쳐집니다.</p></article>
+                <article><button type="button" data-full="/assets/portfolio/online-content/03-pulse-avatar.jpg" aria-label="퇴근 후 히어로 썸네일 크게 보기"><img src="/assets/portfolio/online-content/03-pulse-avatar.jpg" alt="빛나는 무대에서 움직이는 버츄얼 캐릭터" loading="lazy"></button><p class="content-type">버츄얼 캐릭터 · 퍼포먼스</p><h3>퇴근 후 히어로</h3><p>회사에서는 조용했던 청년이 밤마다 자신의 무대에서 새로운 힘을 찾습니다.</p></article>
+                <article><button type="button" data-full="/assets/portfolio/online-content/04-afterimage.jpg" aria-label="삭제되지 않은 면접 썸네일 크게 보기"><img src="/assets/portfolio/online-content/04-afterimage.jpg" alt="떠다니는 기억 화면 앞에 선 인물" loading="lazy"></button><p class="content-type">AI 영화 · 미스터리</p><h3>삭제되지 않은 면접</h3><p>반복된 불합격의 기억이 실체가 된 세계에서 주인공은 자신을 다시 만납니다.</p></article>
+                <article><button type="button" data-full="/assets/portfolio/online-content/05-moss-planet.jpg" aria-label="월세 행성 탈출기 썸네일 크게 보기"><img src="/assets/portfolio/online-content/05-moss-planet.jpg" alt="초록빛 판타지 숲을 달리는 두 버츄얼 캐릭터" loading="lazy"></button><p class="content-type">버츄얼 캐릭터 · 판타지</p><h3>월세 행성 탈출기</h3><p>주거비에 쫓기는 두 청년이 자신만의 공간을 찾아 낯선 행성을 탐험합니다.</p></article>
+                <article><button type="button" data-full="/assets/portfolio/online-content/06-zero-hour.jpg" aria-label="월요일 제로아워 썸네일 크게 보기"><img src="/assets/portfolio/online-content/06-zero-hour.jpg" alt="시간이 멈춘 지하철역에 선 청년" loading="lazy"></button><p class="content-type">AI 드라마 · 액션</p><h3>월요일 제로아워</h3><p>번아웃으로 멈춰 버린 월요일, 청년은 사라진 시간을 되찾기 위해 싸웁니다.</p></article>
+                <article><button type="button" data-full="/assets/portfolio/online-content/07-lumen-signal.jpg" aria-label="서울행 신호 썸네일 크게 보기"><img src="/assets/portfolio/online-content/07-lumen-signal.jpg" alt="거대한 빛의 신호를 마주한 인물" loading="lazy"></button><p class="content-type">AI 영화 · 판타지</p><h3>서울행 신호</h3><p>고향을 떠날지 고민하는 청년에게 미래의 자신이 보내는 신호가 도착합니다.</p></article>
+                <article><button type="button" data-full="/assets/portfolio/online-content/08-dream-shift.jpg" aria-label="두 번째 출근 썸네일 크게 보기"><img src="/assets/portfolio/online-content/08-dream-shift.jpg" alt="뒤집힌 도시 사이를 뛰어넘는 버츄얼 캐릭터" loading="lazy"></button><p class="content-type">버츄얼 캐릭터 · 액션</p><h3>두 번째 출근</h3><p>낮에는 직장인, 밤에는 부업 전사인 청년이 뒤집힌 도시를 누빕니다.</p></article>
+                <article><button type="button" data-full="/assets/portfolio/online-content/09-last-scene.jpg" aria-label="우리가 남긴 장면 썸네일 크게 보기"><img src="/assets/portfolio/online-content/09-last-scene.jpg" alt="추억의 장면이 비치는 영화관에 앉은 인물" loading="lazy"></button><p class="content-type">AI 드라마 · 판타지</p><h3>우리가 남긴 장면</h3><p>멀어진 친구와의 마지막 기억 속으로 돌아가 관계의 다음 장면을 선택합니다.</p></article>
             </div>
         </section>
     </main>
