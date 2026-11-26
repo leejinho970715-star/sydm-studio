@@ -74,19 +74,22 @@
         .digital .columns h3 { margin-bottom:.6rem; font-size:clamp(1rem,1.5vw,1.35rem); }
         .digital .columns p { margin-bottom:0; font-size:clamp(.85rem,1.1vw,1rem); line-height:1.55; }
         .digital .collection-link { display:inline-block; margin-top:1.75rem; color:#73c678; font-size:.9rem; font-weight:700; text-underline-offset:4px; }
-        .online-worlds { background:#f7faf6; }
-        .online-worlds .intro { max-width:900px; margin-bottom:1.25rem; color:#4b5550; }
-        .online-examples { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
-        .online-examples article { display:grid; grid-template-columns:100px minmax(0,1fr); gap:.85rem; align-items:center; min-width:0; padding:.65rem; border-radius:10px; background:#fff; box-shadow:0 8px 24px rgba(0,0,0,.06); }
-        .online-examples img { width:100px; height:100px; border-radius:8px; object-fit:contain; background:#121a14; }
-        .online-examples h3 { margin:0 0 .25rem; font-size:1rem; }
-        .online-examples p { margin:0; color:#4b5550; font-size:.875rem; line-height:1.5; }
-        .online-worlds h2 { margin-bottom:.75rem; }
-        .online-worlds .type-heading { margin:1.5rem 0 .6rem; color:#2e7d32; font-size:1.05rem; }
-        .virtual-types { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.6rem 1rem; list-style:none; padding:0; margin:0; }
-        .virtual-types li { padding:.5rem .7rem; border-left:3px solid #4caf50; background:#fff; font-size:.875rem; line-height:1.45; }
-        .virtual-types strong { display:block; color:#1d1d1f; }
-        .virtual-types span { color:#4b5550; }
+        .online-worlds { padding:2rem 3rem; background:#f7faf6; }
+        .online-worlds .eyebrow { margin-bottom:.6rem; }
+        .online-worlds h2 { margin-bottom:.4rem; }
+        .online-worlds .intro { max-width:100%; margin-bottom:.85rem; color:#4b5550; font-size:1rem; line-height:1.5; }
+        .online-examples { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75rem; }
+        .online-examples article { display:grid; grid-template-columns:88px minmax(0,1fr); grid-template-rows:88px auto; gap:.4rem .75rem; align-items:center; min-width:0; padding:.55rem; border-radius:10px; background:#fff; box-shadow:0 8px 24px rgba(0,0,0,.06); }
+        .online-examples article > div { display:contents; }
+        .online-examples img { grid-column:1; grid-row:1; width:88px; height:88px; border-radius:8px; object-fit:contain; background:#121a14; }
+        .online-examples h3 { grid-column:2; grid-row:1; margin:0; font-size:1rem; word-break:keep-all; }
+        .online-examples p { grid-column:1 / -1; grid-row:2; margin:0; color:#4b5550; font-size:.875rem; line-height:1.45; word-break:keep-all; }
+        .online-worlds .type-heading { margin:.85rem 0 .45rem; color:#2e7d32; font-size:1.05rem; }
+        .virtual-types { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.45rem .75rem; list-style:none; padding:0; margin:0; }
+        .virtual-types li { display:grid; grid-template-columns:42px minmax(0,1fr); gap:.5rem; align-items:center; min-width:0; padding:.35rem .5rem; border-radius:8px; background:#fff; font-size:.875rem; line-height:1.35; }
+        .virtual-types img { display:block; width:42px; height:42px; border-radius:7px; object-fit:cover; }
+        .virtual-types strong { display:block; color:#1d1d1f; word-break:keep-all; }
+        .virtual-types span { color:#4b5550; word-break:keep-all; }
         .virtual-stage { position:absolute; right:0; bottom:0; width:49%; height:96%; overflow:hidden; pointer-events:none; }
         .virtual-stage::before { content:''; position:absolute; right:4%; bottom:7%; width:80%; height:67%; border:1px solid rgba(160,230,127,.58); transform:skewY(-14deg); box-shadow:0 0 60px rgba(124,236,81,.22),inset 0 0 60px rgba(124,236,81,.13); }
         .virtual-stage img { position:absolute; bottom:-3%; width:auto; object-fit:contain; filter:drop-shadow(0 16px 20px rgba(0,0,0,.5)); }
@@ -155,14 +158,17 @@
             .digital .columns h3 { margin-bottom:.4rem; }
             .digital .collection-link { margin-top:1.25rem; }
             .digital .columns p { font-size:.8rem; }
-            .online-worlds .intro { margin-bottom:1rem; }
+            .online-worlds { padding:1.25rem 1.25rem; }
+            .online-worlds .intro { margin-bottom:.75rem; font-size:.875rem; }
             .online-examples { grid-template-columns:1fr; gap:.5rem; }
-            .online-examples article { grid-template-columns:68px minmax(0,1fr); padding:.4rem; }
-            .online-examples img { width:68px; height:68px; }
+            .online-examples article { grid-template-columns:60px minmax(0,1fr); grid-template-rows:auto; gap:.45rem; padding:.4rem; }
+            .online-examples article > div { display:block; }
+            .online-examples img { width:60px; height:60px; }
             .online-examples h3 { font-size:.9rem; }
             .online-examples p { font-size:.875rem; }
             .virtual-types { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.4rem; }
-            .virtual-types li { font-size:.875rem; padding:.4rem .5rem; }
+            .virtual-types li { grid-template-columns:32px minmax(0,1fr); gap:.35rem; font-size:.875rem; padding:.3rem .4rem; }
+            .virtual-types img { width:32px; height:32px; }
             .virtual-stage { width:100%; height:36%; opacity:1; }
             .virtual-stage .harin { right:55%; height:76%; }
             .virtual-stage .minseo { right:32%; height:100%; }
@@ -275,12 +281,12 @@
             </div>
             <h3 class="type-heading">이야기에 맞춰 선택하는 캐릭터 표현</h3>
             <ul class="virtual-types">
-                <li><strong>2D 버츄얼</strong><span>평면 그림의 선과 색</span></li>
-                <li><strong>3D 버츄얼</strong><span>사람을 귀엽게 입체화</span></li>
-                <li><strong>실사화 버츄얼</strong><span>실제 인물 같은 디지털 휴먼</span></li>
-                <li><strong>애니형 버츄얼</strong><span>고유한 애니메이션풍 인물</span></li>
-                <li><strong>의인화 버츄얼</strong><span>동물·식물·사물에 성격 부여</span></li>
-                <li><strong>점선형 버츄얼</strong><span>점과 선으로 표현한 움직임</span></li>
+                <li><img src="/assets/portfolio/online-content/character-types/character-type-2d.jpg" alt="" loading="lazy"><div><strong>2D 버츄얼</strong><span>평면 드로잉</span></div></li>
+                <li><img src="/assets/portfolio/online-content/character-types/character-type-3d-cute.jpg" alt="" loading="lazy"><div><strong>3D 버츄얼</strong><span>귀여운 3D 인물</span></div></li>
+                <li><img src="/assets/portfolio/online-content/character-types/character-type-realistic.jpg" alt="" loading="lazy"><div><strong>실사화 버츄얼</strong><span>디지털 휴먼</span></div></li>
+                <li><img src="/assets/portfolio/online-content/character-types/character-type-cartoon.jpg" alt="" loading="lazy"><div><strong>애니형 버츄얼</strong><span>애니메이션풍</span></div></li>
+                <li><img src="/assets/portfolio/online-content/character-types/character-type-anthro.jpg" alt="" loading="lazy"><div><strong>의인화 버츄얼</strong><span>동물·식물·사물</span></div></li>
+                <li><img src="/assets/portfolio/online-content/character-types/character-type-dots-lines.jpg" alt="" loading="lazy"><div><strong>점선형 버츄얼</strong><span>점과 선의 움직임</span></div></li>
             </ul>
         </section>
 
