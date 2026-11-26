@@ -74,6 +74,19 @@
         .digital .columns h3 { margin-bottom:.6rem; font-size:clamp(1rem,1.5vw,1.35rem); }
         .digital .columns p { margin-bottom:0; font-size:clamp(.85rem,1.1vw,1rem); line-height:1.55; }
         .digital .collection-link { display:inline-block; margin-top:1.75rem; color:#73c678; font-size:.9rem; font-weight:700; text-underline-offset:4px; }
+        .online-worlds { background:#f7faf6; }
+        .online-worlds .intro { max-width:900px; margin-bottom:1.25rem; color:#4b5550; }
+        .online-examples { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+        .online-examples article { display:grid; grid-template-columns:100px minmax(0,1fr); gap:.85rem; align-items:center; min-width:0; padding:.65rem; border-radius:10px; background:#fff; box-shadow:0 8px 24px rgba(0,0,0,.06); }
+        .online-examples img { width:100px; height:100px; border-radius:8px; object-fit:contain; background:#121a14; }
+        .online-examples h3 { margin:0 0 .25rem; font-size:1rem; }
+        .online-examples p { margin:0; color:#4b5550; font-size:.875rem; line-height:1.5; }
+        .online-worlds h2 { margin-bottom:.75rem; }
+        .online-worlds .type-heading { margin:1.5rem 0 .6rem; color:#2e7d32; font-size:1.05rem; }
+        .virtual-types { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.6rem 1rem; list-style:none; padding:0; margin:0; }
+        .virtual-types li { padding:.5rem .7rem; border-left:3px solid #4caf50; background:#fff; font-size:.875rem; line-height:1.45; }
+        .virtual-types strong { display:block; color:#1d1d1f; }
+        .virtual-types span { color:#4b5550; }
         .virtual-stage { position:absolute; right:0; bottom:0; width:49%; height:96%; overflow:hidden; pointer-events:none; }
         .virtual-stage::before { content:''; position:absolute; right:4%; bottom:7%; width:80%; height:67%; border:1px solid rgba(160,230,127,.58); transform:skewY(-14deg); box-shadow:0 0 60px rgba(124,236,81,.22),inset 0 0 60px rgba(124,236,81,.13); }
         .virtual-stage img { position:absolute; bottom:-3%; width:auto; object-fit:contain; filter:drop-shadow(0 16px 20px rgba(0,0,0,.5)); }
@@ -96,7 +109,7 @@
         .deck-footer { min-height:80px; gap:1rem; margin-bottom:auto; }
         .counter { font-family:Montserrat,sans-serif; font-size:.9rem; font-weight:700; white-space:nowrap; }
         .progress { flex:1; max-width:380px; height:3px; background:rgba(255,255,255,.25); }
-        .progress span { display:block; height:100%; width:11.111%; background:var(--green); transition:width .25s ease; }
+        .progress span { display:block; height:100%; width:10%; background:var(--green); transition:width .25s ease; }
         .nav-buttons { display:flex; gap:.6rem; }
         .nav-buttons button { width:2.8rem; height:2.8rem; border:1px solid rgba(255,255,255,.55); border-radius:50%; background:transparent; color:#fff; font-size:1.5rem; line-height:1; }
         .nav-buttons button:hover:not(:disabled) { background:var(--green); border-color:var(--green); }
@@ -142,6 +155,14 @@
             .digital .columns h3 { margin-bottom:.4rem; }
             .digital .collection-link { margin-top:1.25rem; }
             .digital .columns p { font-size:.8rem; }
+            .online-worlds .intro { margin-bottom:1rem; }
+            .online-examples { grid-template-columns:1fr; gap:.5rem; }
+            .online-examples article { grid-template-columns:68px minmax(0,1fr); padding:.4rem; }
+            .online-examples img { width:68px; height:68px; }
+            .online-examples h3 { font-size:.9rem; }
+            .online-examples p { font-size:.875rem; }
+            .virtual-types { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.4rem; }
+            .virtual-types li { font-size:.875rem; padding:.4rem .5rem; }
             .virtual-stage { width:100%; height:36%; opacity:1; }
             .virtual-stage .harin { right:55%; height:76%; }
             .virtual-stage .minseo { right:32%; height:100%; }
@@ -165,7 +186,7 @@
     </header>
 
     <main id="stage" class="stage" aria-label="SYDM STUDIO 회사소개 슬라이드">
-        <section class="slide cover" data-slide aria-label="1 / 9: 회사소개">
+        <section class="slide cover" data-slide aria-label="1 / 10: 회사소개">
             <div class="slide-grid">
                 <div class="copy">
                     <p class="eyebrow">SYDM STUDIO COMPANY PROFILE</p>
@@ -176,24 +197,24 @@
             </div>
         </section>
 
-        <section class="slide mission" data-slide aria-label="2 / 9: 회사 소개" hidden>
+        <section class="slide mission" data-slide aria-label="2 / 10: 회사 소개" hidden>
             <p class="eyebrow">ABOUT SYDM STUDIO</p>
             <p class="statement">청년의 아이디어가<br><span class="green">실제로 만나는 공간</span>을<br class="mobile-break"> 만듭니다.</p>
             <p class="support">SYDM STUDIO는 청년들의 에너지와 창의성이 세상 밖으로 드러나는 순간을 ‘장면’이라 부릅니다.<br>브랜드와 사람이 직접 만나고 참여할 수 있는 경험을 기획합니다.</p>
         </section>
 
-        <section class="slide business" data-slide aria-label="3 / 9: 주요 사업" hidden>
+        <section class="slide business" data-slide aria-label="3 / 10: 주요 사업" hidden>
             <p class="eyebrow">OUR BUSINESS</p>
             <h2>주요 사업</h2>
             <div class="business-list">
                 <div class="business-item"><img src="/assets/about/business-popup.png" alt="" loading="lazy"><div><h3>체험형 팝업스토어</h3><p>2030 세대가 참여하는 팝업스토어 행사를 기획하고 운영합니다.</p></div></div>
                 <div class="business-item"><img src="/assets/about/business-escape.png" alt="" loading="lazy"><div><h3>체험형 방탈출</h3><p>스토리와 현장 체험을 결합한 방탈출을 기획하고 운영합니다.</p></div></div>
-                <div class="business-item"><img src="/assets/about/business-virtual.png" alt="" loading="lazy"><div><h3>버추얼 캐릭터와 온라인 콘텐츠</h3><p>버추얼 캐릭터를 제작하고 AI를 활용한 웹드라마·영화·애니메이션 등 온라인 콘텐츠를 기획·제작합니다.</p></div></div>
+                <div class="business-item"><img src="/assets/about/business-virtual.png" alt="" loading="lazy"><div><h3>버추얼 캐릭터와 온라인 콘텐츠</h3><p>2030 청년의 취업·생계·관계 이야기를 버추얼 캐릭터와 AI 영화·드라마의 액션·판타지 서사로 풀어냅니다.</p></div></div>
                 <div class="business-item"><img src="/assets/about/business-space.png" alt="" loading="lazy"><div><h3>공간·전시 기획</h3><p>행사의 목적에 맞는 공간과 전시 경험을 기획합니다.</p></div></div>
             </div>
         </section>
 
-        <section class="slide offline" data-slide aria-label="4 / 9: 청년 껄무새 현장 경험" hidden>
+        <section class="slide offline" data-slide aria-label="4 / 10: 청년 껄무새 현장 경험" hidden>
             <p class="eyebrow">OFFLINE EXPERIENCE</p>
             <div class="offline-heading"><h2>직접 참여하는 현장 경험</h2><p class="project-name">01 — 청년 껄무새</p></div>
             <div class="experience-triptych" aria-label="청년 껄무새 행사 현장 사진 3장">
@@ -204,7 +225,7 @@
             <div class="experience-controls" aria-label="청년 껄무새 사진 이동"><button type="button" data-photo-prev aria-label="이전 사진">&lsaquo;</button><span data-photo-count aria-live="polite">1 / 3</span><button type="button" data-photo-next aria-label="다음 사진">&rsaquo;</button></div>
         </section>
 
-        <section class="slide offline" data-slide aria-label="5 / 9: Unknown 현장 경험" hidden>
+        <section class="slide offline" data-slide aria-label="5 / 10: Unknown 현장 경험" hidden>
             <p class="eyebrow">OFFLINE EXPERIENCE</p>
             <div class="offline-heading"><h2>직접 참여하는 현장 경험</h2><p class="project-name">02 — Unknown</p></div>
             <div class="experience-triptych" aria-label="Unknown 행사 현장 사진 3장">
@@ -215,7 +236,7 @@
             <div class="experience-controls" aria-label="Unknown 사진 이동"><button type="button" data-photo-prev aria-label="이전 사진">&lsaquo;</button><span data-photo-count aria-live="polite">1 / 3</span><button type="button" data-photo-next aria-label="다음 사진">&rsaquo;</button></div>
         </section>
 
-        <section class="slide offline" data-slide aria-label="6 / 9: 제 2막 환생 현장 경험" hidden>
+        <section class="slide offline" data-slide aria-label="6 / 10: 제 2막 환생 현장 경험" hidden>
             <p class="eyebrow">OFFLINE EXPERIENCE</p>
             <div class="offline-heading"><h2>직접 참여하는 현장 경험</h2><p class="project-name">03 — 제 2막 환생</p></div>
             <div class="experience-triptych" aria-label="제 2막 환생 행사 현장 사진 3장">
@@ -226,12 +247,12 @@
             <div class="experience-controls" aria-label="제 2막 환생 사진 이동"><button type="button" data-photo-prev aria-label="이전 사진">&lsaquo;</button><span data-photo-count aria-live="polite">1 / 3</span><button type="button" data-photo-next aria-label="다음 사진">&rsaquo;</button></div>
         </section>
 
-        <section class="slide digital" data-slide aria-label="7 / 9: 콘텐츠와 공간" hidden>
+        <section class="slide digital" data-slide aria-label="7 / 10: 콘텐츠와 공간" hidden>
             <div class="digital-copy">
                 <p class="eyebrow">CONTENT & SPACE</p>
                 <h2>현장의 경험을<br>콘텐츠와 공간으로<br>확장합니다</h2>
                 <div class="columns">
-                    <div><h3>버추얼 캐릭터·온라인 콘텐츠</h3><p>AI를 활용한 웹드라마·영화·애니메이션과 버추얼 캐릭터를 제작해 현장의 이야기를 온라인으로 확장합니다.</p></div>
+                    <div><h3>버추얼 캐릭터·온라인 콘텐츠</h3><p>청년의 현실적인 고민을 추격전·평행세계·판타지 같은 이야기로 바꿉니다. 다양한 유형의 버추얼 캐릭터와 AI 영화·드라마로 표현합니다.</p></div>
                     <div><h3>공간·전시·기획</h3><p>주제에 맞는 공간 구성과 전시 방식으로 메시지를 전달합니다.</p></div>
                 </div>
                 <a class="collection-link" href="https://3-d-virtual-character.vercel.app/" target="_blank" rel="noopener noreferrer">버추얼 캐릭터 컬렉션 보기 ↗</a>
@@ -243,7 +264,27 @@
             </div>
         </section>
 
-        <section class="slide projects" data-slide aria-label="8 / 9: 프로젝트" hidden>
+        <section class="slide online-worlds" data-slide aria-label="8 / 10: 온라인 콘텐츠와 캐릭터" hidden>
+            <p class="eyebrow">ONLINE CONTENT</p>
+            <h2>청년의 현실을 새로운 이야기로</h2>
+            <p class="intro">취업·생계·관계에서 마주하는 고민을 추격전, 평행세계, 판타지와 역동적인 전투로 풀어내는 행위 예술형 온라인 콘텐츠를 구상합니다.</p>
+            <div class="online-examples" aria-label="온라인 콘텐츠 콘셉트 작품 예시">
+                <article><img src="/assets/portfolio/online-content/01-neon-runner.jpg" alt="막차의 추격자 작품 이미지" loading="lazy"><div><h3>막차의 추격자</h3><p>퇴근 후 막차를 향한 밤을 도시 추격전으로 그립니다.</p></div></article>
+                <article><img src="/assets/portfolio/online-content/02-echo-city-virtual.jpg" alt="스물아홉의 갈림길 작품 이미지" loading="lazy"><div><h3>스물아홉의 갈림길</h3><p>이직과 안정 사이의 선택이 평행세계로 펼쳐집니다.</p></div></article>
+                <article><img src="/assets/portfolio/online-content/09-last-scene-virtual.jpg" alt="우리가 남긴 장면 작품 이미지" loading="lazy"><div><h3>우리가 남긴 장면</h3><p>멀어진 친구와의 기억 속에서 관계의 다음 장면을 선택합니다.</p></div></article>
+            </div>
+            <h3 class="type-heading">이야기에 맞춰 선택하는 캐릭터 표현</h3>
+            <ul class="virtual-types">
+                <li><strong>2D 버츄얼</strong><span>평면 그림의 선과 색</span></li>
+                <li><strong>3D 버츄얼</strong><span>사람을 귀엽게 입체화</span></li>
+                <li><strong>실사화 버츄얼</strong><span>실제 인물 같은 디지털 휴먼</span></li>
+                <li><strong>애니형 버츄얼</strong><span>고유한 애니메이션풍 인물</span></li>
+                <li><strong>의인화 버츄얼</strong><span>동물·식물·사물에 성격 부여</span></li>
+                <li><strong>점선형 버츄얼</strong><span>점과 선으로 표현한 움직임</span></li>
+            </ul>
+        </section>
+
+        <section class="slide projects" data-slide aria-label="9 / 10: 프로젝트" hidden>
             <p class="eyebrow">SELECTED PROJECTS</p>
             <h2>프로젝트</h2>
             <div class="project-list">
@@ -253,7 +294,7 @@
             </div>
         </section>
 
-        <section class="slide closing" data-slide aria-label="9 / 9: 문의" hidden>
+        <section class="slide closing" data-slide aria-label="10 / 10: 문의" hidden>
             <p class="eyebrow">WORK WITH SYDM STUDIO</p>
             <h2>다음 장면을<br><span class="green">함께 기획합니다</span></h2>
             <p>체험형 행사, 공간과 전시, 온라인 콘텐츠에 관한 이야기를 나눠보세요.</p>
@@ -264,7 +305,7 @@
     </main>
 
     <footer class="deck-footer">
-        <span id="counter" class="counter" aria-live="polite">01 / 09</span>
+        <span id="counter" class="counter" aria-live="polite">01 / 10</span>
         <div class="progress" aria-hidden="true"><span id="progress-fill"></span></div>
         <nav class="nav-buttons" aria-label="슬라이드 이동">
             <button id="prev-slide" type="button" aria-label="이전 슬라이드" disabled>&lsaquo;</button>
