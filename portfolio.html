@@ -20,9 +20,13 @@
         .gallery button:focus-visible, .tab:focus-visible, .lightbox-control:focus-visible { outline: 3px solid #4caf50; outline-offset: 3px; }
         .tab[aria-selected="true"] { color: #1d1d1f; border-color: #4caf50; }
         .tab[aria-selected="false"] { color: #6b7280; border-color: transparent; }
-        .detail-trigger { display: inline-flex; align-items: center; justify-content: center; margin-bottom: 2.25rem; padding: .85rem 1.35rem; border-radius: 999px; background: #4caf50; color: #fff; font-weight: 700; }
+        .info-actions { display:flex; flex-wrap:wrap; gap:.75rem; margin-bottom:2.25rem; }
+        .detail-trigger, .booth-trigger { display: inline-flex; align-items: center; justify-content: center; padding: .85rem 1.35rem; border-radius: 999px; font-weight: 700; }
+        .detail-trigger { background: #4caf50; color: #fff; }
         .detail-trigger:hover { background: #388e3c; }
-        .detail-trigger:focus-visible, #detail-close:focus-visible { outline: 3px solid #1d1d1f; outline-offset: 3px; }
+        .booth-trigger { border:2px solid #4caf50; color:#28752d; background:#fff; }
+        .booth-trigger:hover { background:#edf7ed; }
+        .detail-trigger:focus-visible, .booth-trigger:focus-visible, #detail-close:focus-visible, #booth-modal button:focus-visible { outline: 3px solid #1d1d1f; outline-offset: 3px; }
         #detail-modal { width: min(44rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; border: 0; border-radius: 1.25rem; overflow-y: auto; color: #1d1d1f; }
         #detail-modal.portrait-cover { width: min(32rem, calc(100% - 2rem)); }
         #detail-modal::backdrop { background: rgba(0,0,0,.72); }
@@ -32,6 +36,25 @@
         .detail-copy h2 { margin-bottom: 1.25rem; font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 900; line-height: 1.4; }
         .detail-copy p + p { margin-top: 1rem; }
         .detail-copy .credits { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; font-weight: 700; }
+        #booth-modal { width:min(68rem,calc(100% - 2rem)); max-height:calc(100dvh - 2rem); padding:0; border:0; border-radius:1.25rem; color:#1d1d1f; overflow:hidden; }
+        #booth-modal[open] { display:flex; flex-direction:column; }
+        #booth-modal::backdrop { background:rgba(0,0,0,.72); }
+        .booth-header, .booth-footer { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem 1.5rem; background:#fff; }
+        .booth-header { border-bottom:1px solid #e5e7eb; }
+        .booth-header p { margin:0; font-size:.9rem; font-weight:900; color:#28752d; }
+        #booth-close { flex:none; width:2.75rem; height:2.75rem; border-radius:50%; background:#f3f4f6; color:#1d1d1f; font-size:1.7rem; line-height:1; }
+        .booth-scroll { min-height:0; overflow-y:auto; padding:1.5rem; }
+        .booth-layout { display:grid; grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr); align-items:start; gap:clamp(1.25rem,3vw,2.5rem); }
+        .booth-figure { margin:0; }
+        #booth-image { display:block; width:100%; aspect-ratio:1; object-fit:cover; border-radius:10px; background:#f3f4f6; }
+        .booth-figure figcaption { margin-top:.6rem; color:#68716a; font-size:.8rem; line-height:1.5; }
+        .booth-step { display:block; margin-bottom:.6rem; color:#28752d; font-size:.95rem; font-weight:900; letter-spacing:.08em; }
+        #booth-title { margin:0 0 1.25rem; font-size:clamp(1.5rem,3vw,2.25rem); font-weight:900; line-height:1.35; }
+        #booth-description p { margin:0 0 1rem; font-size:1rem; line-height:1.8; word-break:keep-all; }
+        .booth-footer { border-top:1px solid #e5e7eb; }
+        .booth-footer button { min-width:6.5rem; padding:.7rem 1rem; border-radius:999px; background:#4caf50; color:#fff; font-weight:700; }
+        .booth-footer button:disabled { background:#e5e7eb; color:#6b7280; cursor:default; }
+        #booth-count { color:#4b5563; font-size:.9rem; font-weight:700; white-space:nowrap; }
         #lightbox[hidden] { display: none; }
         #lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.88); display: flex; align-items: center; justify-content: center; padding: 4rem 1rem 1rem; cursor: zoom-out; }
         #lightbox img { max-width: 100%; max-height: calc(100dvh - 5rem); width: auto; height: auto; object-fit: contain; }
@@ -39,7 +62,7 @@
         #modal-close { top: 1rem; right: 1rem; }
         #modal-prev { left: 1rem; top: 50%; transform: translateY(-50%); }
         #modal-next { right: 1rem; top: 50%; transform: translateY(-50%); }
-        @media (max-width: 640px) { .gallery { gap: .5rem; } .gallery button { border-radius: .55rem; } #lightbox { padding-left: .5rem; padding-right: .5rem; } #modal-prev { left: .5rem; } #modal-next { right: .5rem; } }
+        @media (max-width: 640px) { .gallery { gap: .5rem; } .gallery button { border-radius: .55rem; } #lightbox { padding-left: .5rem; padding-right: .5rem; } #modal-prev { left: .5rem; } #modal-next { right: .5rem; } .booth-layout { grid-template-columns:1fr; } .booth-scroll { padding:1rem; } .booth-header, .booth-footer { padding:.75rem 1rem; } .booth-footer button { min-width:5.5rem; } }
     </style>
 </head>
 <body class="bg-white">
@@ -69,7 +92,7 @@
         <section id="panel-ggeolmusae" role="tabpanel" aria-labelledby="tab-ggeolmusae" tabindex="0" class="pt-10">
             <h2 class="text-3xl sm:text-4xl font-black leading-snug">청년 껄무새</h2>
             <p class="mt-4 mb-5 text-gray-600 leading-relaxed text-base sm:text-lg">SYDM STUDIO가 <a href="https://nineteenstudio.kr/" target="_blank" rel="noopener noreferrer" class="text-green-700 underline underline-offset-4">나인틴 스튜디오</a>와 협업하여 진행한 행사입니다.<br>현장의 공간과 참여 경험을 사진으로 소개합니다.</p>
-            <button type="button" class="detail-trigger" data-detail="ggeolmusae" aria-haspopup="dialog">행사 자세히 보기</button>
+            <div class="info-actions"><button type="button" class="detail-trigger" data-detail="ggeolmusae" aria-haspopup="dialog">행사 자세히 보기</button><button type="button" class="booth-trigger" data-booth="ggeolmusae" aria-haspopup="dialog">부스 구성 소개</button></div>
             <div class="gallery" aria-label="청년 껄무새 행사 사진 9장">
                 <button type="button" data-full="/assets/portfolio/young-ggeolmusae/1.jpg" aria-label="청년 껄무새 사진 1 크게 보기"><img src="/assets/portfolio/young-ggeolmusae/1-square.jpg" alt="행사 테이블의 껄무새 캐릭터 안내물과 지폐" loading="lazy"></button>
                 <button type="button" data-full="/assets/portfolio/young-ggeolmusae/2.jpg" aria-label="청년 껄무새 사진 2 크게 보기"><img src="/assets/portfolio/young-ggeolmusae/2-square.jpg" alt="체험 테이블에 놓인 둥지와 활동지" loading="lazy"></button>
@@ -85,7 +108,7 @@
         <section id="panel-unknown" role="tabpanel" aria-labelledby="tab-unknown" tabindex="0" class="pt-10" hidden>
             <h2 class="text-3xl sm:text-4xl font-black">Unknown</h2>
             <p class="mt-4 mb-5 text-gray-600 text-base sm:text-lg">Unknown은 스와디엠 스튜디오(SYDM STUDIO)가 단독으로 기획·진행한 행사입니다.<br>현장의 공간과 참여 경험을 사진으로 소개합니다.</p>
-            <button type="button" class="detail-trigger" data-detail="unknown" aria-haspopup="dialog">행사 자세히 보기</button>
+            <div class="info-actions"><button type="button" class="detail-trigger" data-detail="unknown" aria-haspopup="dialog">행사 자세히 보기</button><button type="button" class="booth-trigger" data-booth="unknown" aria-haspopup="dialog">부스 구성 소개</button></div>
             <div class="gallery" aria-label="Unknown 프로젝트 사진 9장">
                 <button type="button" data-full="/assets/portfolio/unknown/9.jpg" aria-label="Unknown 사진 9 크게 보기"><img src="/assets/portfolio/unknown/9-square.jpg" alt="전시 자료와 가면이 놓인 테이블" loading="lazy"></button>
                 <button type="button" data-full="/assets/portfolio/unknown/8.jpg" aria-label="Unknown 사진 8 크게 보기"><img src="/assets/portfolio/unknown/8-square.jpg" alt="Unknown 프로젝트 이미지" loading="lazy"></button>
@@ -101,7 +124,7 @@
         <section id="panel-rebirth" role="tabpanel" aria-labelledby="tab-rebirth" tabindex="0" class="pt-10" hidden>
             <h2 class="text-3xl sm:text-4xl font-black">제 2막 환생</h2>
             <p class="mt-4 mb-5 text-gray-600 text-base sm:text-lg">제 2막 환생의 배너와 행사 현장을 사진으로 소개합니다.</p>
-            <button type="button" class="detail-trigger" data-detail="rebirth" aria-haspopup="dialog">행사 자세히 보기</button>
+            <div class="info-actions"><button type="button" class="detail-trigger" data-detail="rebirth" aria-haspopup="dialog">행사 자세히 보기</button><button type="button" class="booth-trigger" data-booth="rebirth" aria-haspopup="dialog">부스 구성 소개</button></div>
             <div class="gallery" aria-label="제 2막 환생 사진 9장">
                 <button type="button" data-full="/assets/portfolio/rebirth-act-two/7.png" aria-label="제 2막 환생 대표 배너 크게 보기"><img src="/assets/portfolio/rebirth-act-two/7-square.jpg" alt="제 2막 환생 대표 배너" loading="lazy"></button>
                 <button type="button" data-full="/assets/portfolio/rebirth-act-two/1.jpg" aria-label="제 2막 환생 사진 1 크게 보기"><img src="/assets/portfolio/rebirth-act-two/1-square.jpg" alt="질문 문구와 꽃이 있는 전시 벽면" loading="lazy"></button>
@@ -165,6 +188,17 @@
         <div id="detail-content"></div>
     </dialog>
 
+    <dialog id="booth-modal" aria-label="부스 구성 소개">
+        <div class="booth-header"><p id="booth-project"></p><button id="booth-close" type="button" aria-label="부스 소개 닫기">&times;</button></div>
+        <div class="booth-scroll" id="booth-scroll">
+            <div class="booth-layout">
+                <figure class="booth-figure"><img id="booth-image" src="" alt=""><figcaption>이해를 돕기 위해 생성형 AI로 제작된 이미지입니다.</figcaption></figure>
+                <div><span class="booth-step" id="booth-step"></span><h2 id="booth-title" tabindex="-1"></h2><div id="booth-description"></div></div>
+            </div>
+        </div>
+        <div class="booth-footer"><button id="booth-prev" type="button">이전 부스</button><span id="booth-count" aria-live="polite"></span><button id="booth-next" type="button">다음 부스</button></div>
+    </dialog>
+
     <div id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden>
         <button id="modal-close" class="lightbox-control" type="button" aria-label="사진 닫기">&times;</button>
         <button id="modal-prev" class="lightbox-control" type="button" aria-label="이전 사진">&#8249;</button>
@@ -202,6 +236,131 @@
         detailModal.addEventListener('close', () => {
             detailContent.replaceChildren();
             detailOpener?.focus();
+        });
+        const boothGuides = {
+            ggeolmusae: {
+                title: '청년 껄무새', asset: 'ggeol', steps: [
+                    { number: 1, title: '입장 및 커스텀 부스', alt: '정글 콘셉트 행사장에서 자신만의 껄무새 캐릭터 카드를 꾸미는 장면', paragraphs: [
+                        '입장과 동시에 껄무새들이 살아가는 정글의 탐험가가 됩니다.',
+                        '내가 어떤 유형의 껄무새인지 알아보고, 나만의 껄무새를 커스텀하는 시간을 가집니다.'
+                    ] },
+                    { number: 2, title: '게임 부스', alt: '참가자들이 게임에 참여하며 투자에 사용할 코인을 모으는 장면', paragraphs: [
+                        '탐험가는 투자를 위한 금액을 모으기 위해 여러 게임에 참여합니다.',
+                        '게임 결과에 따라 벌어들이는 금액이 달라집니다.'
+                    ] },
+                    { number: 3, title: '투자 부스 · 껄무새 투자거래소', alt: '참가자들이 여섯 가지 삶의 가치 카드에 코인을 투자하는 장면', paragraphs: [
+                        '게임 부스에서 번 수익을 코인으로 환전해 직접 투자합니다.',
+                        '셀프컴퍼니(나 자신), 트래블항공(여행·여가), 패밀리홀딩스(가족), 헬스바이움(운동·건강), 공부전자(학업·스펙), 관계엔터(대인관계) 가운데 중요하게 생각하는 가치와 우선순위에 따라 분산 투자합니다.',
+                        '다음 날의 변동에 따라 이득을 볼 수도, 손해를 볼 수도 있습니다. 당신의 선택은 옳았을까요? 여기서 껄무새가 될지 아닐지가 결정됩니다.'
+                    ] },
+                    { number: 5, title: '컨설팅 부스', alt: '참가자가 전문가와 함께 투자 결과를 살펴보고 미래를 계획하는 장면', paragraphs: [
+                        '투자 결과를 바탕으로 전문가와 함께 나의 선택을 돌아봅니다.',
+                        '다시는 후회만 반복하는 껄무새가 되지 않도록 미래를 그려 나갈 방향과 솔루션을 찾습니다.'
+                    ] },
+                    { number: 6, title: '럭키드로우', alt: '남은 코인으로 럭키드로우에 참여하고 경품을 뽑는 장면', paragraphs: [
+                        '투자로 얻은 수익이나 남은 코인을 사용해 럭키드로우에 참여합니다.',
+                        '추첨 결과에 따라 서로 다른 경품을 받습니다.'
+                    ] },
+                    { number: 7, title: '퇴장', alt: '껄무새 체험을 마치고 정글 콘셉트 공간을 나서는 참가자들', paragraphs: [
+                        '나의 선택과 앞으로 투자하고 싶은 삶의 가치를 떠올리며 탐험을 마칩니다.'
+                    ] }
+                ]
+            },
+            unknown: {
+                title: 'Unknown', asset: 'unknown', steps: [
+                    { number: 1, title: '입장 및 사건 부스', alt: '저승사자 역할의 스태프가 참가자를 사건 현장으로 안내하는 장면', paragraphs: [
+                        '입장과 동시에 사건의 피해자가 됩니다. 입구에서는 저승사자 역할의 스태프가 여러분을 맞이합니다.',
+                        '이대로 죽기에는 억울한 당신. 나를 죽인 범인을 찾아야 방을 탈출할 수 있습니다. 사건의 이야기를 듣고 현장에 남은 흔적을 확인합니다.'
+                    ] },
+                    { number: 2, title: '추리 부스', alt: '참가자가 사건 자료와 현장 소품을 살피며 단서를 추리하는 장면', paragraphs: [
+                        '사건 현장의 이야기와 흔적을 토대로 단서를 모읍니다.',
+                        '현장에 놓인 여러 소품을 직접 살펴보고 연결하며 범인을 추리합니다.'
+                    ] },
+                    { number: 3, title: '감정 부스', alt: '참가자가 감정 카드를 살피며 자신의 스트레스를 돌아보는 장면', paragraphs: [
+                        '범인은 나를 괴롭히는 스트레스와 나를 갉아먹는 부정적인 감정이었다는 사실이 드러납니다.',
+                        '학업, 취업·창업, 진로, 관계, 금전, 생활 등 무엇이 나를 힘들게 하는지 살펴봅니다. 어떤 상황에서 감정이 올라오고 내게 어떤 영향을 주는지도 돌아봅니다.',
+                        '왜 내가 나를 죽일 수밖에 없었는지 차분히 생각해보는 시간입니다.'
+                    ] },
+                    { number: 4, title: '수사 부스', alt: '수사반장 역할의 진행자와 참가자가 사건의 원인을 이야기하는 장면', paragraphs: [
+                        '수사반장과 함께 내가 겪는 스트레스와 부정적인 감정의 근본 원인을 파헤칩니다.',
+                        '문제의 원인을 밝혀 피해자로서의 억울함을 풀고, 다시 살아서 방을 탈출합니다.'
+                    ] },
+                    { number: 5, title: '퇴장', alt: '추리 체험을 마치고 밝은 공간으로 나오는 참가자', paragraphs: [
+                        '나를 괴롭히던 감정을 마주한 뒤 사건 현장을 떠납니다.'
+                    ] }
+                ]
+            },
+            rebirth: {
+                title: '제 2막 환생', asset: 'rebirth', steps: [
+                    { number: 1, title: '고(苦) 부스', alt: '참가자가 자신을 괴롭히는 고민과 고통을 활동지에 적는 장면', paragraphs: [
+                        '입장과 동시에 나를 괴롭히는 고민, 고통, 고난을 마주합니다.',
+                        '이후 태워 보내고 싶은 것들을 미리 활동지에 적어봅니다.'
+                    ] },
+                    { number: 2, title: '집(集) 부스', alt: '참가자가 집착과 욕심의 근원을 상징하는 전시를 살펴보는 장면', paragraphs: [
+                        '고통의 근원이 집착과 욕심에서 비롯될 수 있음을 성찰합니다.',
+                        '나의 고통은 정말 어디에서 시작됐는지 질문해봅니다.'
+                    ] },
+                    { number: 3, title: '멸(滅) 부스', alt: '참가자가 작성한 고민 카드를 상징적인 불꽃에 태워 보내는 장면', paragraphs: [
+                        '나를 괴롭히던 속세의 아픔을 상징적으로 태워 보냅니다.',
+                        '죽음과 삶이 내게 어떤 의미인지 돌아보는 시간도 가집니다.'
+                    ] },
+                    { number: 4, title: '도(道) 부스', alt: '참가자가 자신의 새로운 길을 활동지에 적고 진행자와 이야기하는 장면', paragraphs: [
+                        '진정한 멸을 이루려면 나를 올바른 방향으로 이끄는 길, 곧 도가 필요합니다.',
+                        '내게 길이 될 수 있는 솔루션을 스스로 찾아봅니다.'
+                    ] },
+                    { number: 5, title: '퇴장', alt: '환생 체험을 마친 참가자가 밝은 출구로 향하는 장면', paragraphs: [
+                        '지난날을 돌아보고 새로운 인생의 제2막을 향해 나아갑니다.'
+                    ] }
+                ]
+            }
+        };
+        const boothModal = document.getElementById('booth-modal');
+        const boothScroll = document.getElementById('booth-scroll');
+        const boothImage = document.getElementById('booth-image');
+        const boothDescription = document.getElementById('booth-description');
+        const boothPrev = document.getElementById('booth-prev');
+        const boothNext = document.getElementById('booth-next');
+        let boothGuide;
+        let boothIndex = 0;
+        let boothOpener;
+        function showBooth(index) {
+            boothIndex = index;
+            const step = boothGuide.steps[index];
+            boothImage.src = `/assets/portfolio/booth-guides/${boothGuide.asset}-${step.number}.jpg`;
+            boothImage.alt = step.alt;
+            document.getElementById('booth-step').textContent = `부스 순서 ${step.number}`;
+            document.getElementById('booth-title').textContent = step.title;
+            boothDescription.replaceChildren(...step.paragraphs.map(copy => {
+                const paragraph = document.createElement('p');
+                paragraph.textContent = copy;
+                return paragraph;
+            }));
+            document.getElementById('booth-count').textContent = `${index + 1} / ${boothGuide.steps.length}`;
+            boothPrev.disabled = index === 0;
+            boothNext.disabled = index === boothGuide.steps.length - 1;
+            boothScroll.scrollTop = 0;
+        }
+        document.querySelectorAll('[data-booth]').forEach(button => button.addEventListener('click', () => {
+            boothOpener = button;
+            boothGuide = boothGuides[button.dataset.booth];
+            boothModal.setAttribute('aria-label', `${boothGuide.title} 부스 구성 소개`);
+            document.getElementById('booth-project').textContent = `${boothGuide.title} · 부스 구성 소개`;
+            showBooth(0);
+            boothModal.showModal();
+            document.getElementById('booth-close').focus();
+        }));
+        boothPrev.addEventListener('click', () => { if (boothIndex > 0) showBooth(boothIndex - 1); });
+        boothNext.addEventListener('click', () => { if (boothIndex < boothGuide.steps.length - 1) showBooth(boothIndex + 1); });
+        document.getElementById('booth-close').addEventListener('click', () => boothModal.close());
+        boothModal.addEventListener('click', event => {
+            const bounds = boothModal.getBoundingClientRect();
+            if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) boothModal.close();
+        });
+        boothModal.addEventListener('close', () => { boothImage.removeAttribute('src'); boothOpener?.focus(); });
+        document.addEventListener('keydown', event => {
+            if (!boothModal.open) return;
+            if (event.key === 'ArrowLeft' && boothIndex > 0) { event.preventDefault(); showBooth(boothIndex - 1); }
+            if (event.key === 'ArrowRight' && boothIndex < boothGuide.steps.length - 1) { event.preventDefault(); showBooth(boothIndex + 1); }
         });
         const lightbox = document.getElementById('lightbox');
         const lightboxImage = document.getElementById('lightbox-image');
