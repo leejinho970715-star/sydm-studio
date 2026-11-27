@@ -101,7 +101,7 @@
         .upcoming-points li { padding:.75rem 1rem; border-left:3px solid #4caf50; border-radius:0 10px 10px 0; background:#fff; box-shadow:0 5px 18px rgba(0,0,0,.05); }
         .upcoming-points strong { display:block; margin-bottom:.2rem; color:#2e7d32; font-size:.95rem; }
         .upcoming-points span { display:block; color:#4b5550; font-size:.9rem; line-height:1.5; word-break:keep-all; }
-        .upcoming-figure { min-width:0; margin:0; }
+        .upcoming-figure { min-width:0; margin:0; border-radius:10px; overflow:hidden; }
         .upcoming-figure img { display:block; width:100%; height:auto; border-radius:10px; }
         .upcoming-figure figcaption { margin-top:.6rem; color:#69746b; font-size:.75rem; }
         @media (min-width:1100px) {
@@ -195,7 +195,7 @@
             .virtual-stage .harin { right:55%; height:76%; }
             .virtual-stage .minseo { right:32%; height:100%; }
             .virtual-stage .ina { right:4%; height:84%; }
-            .upcoming-slide { display:flex; align-items:center; padding:1.1rem 1.25rem; }
+            .upcoming-slide { display:flex; align-items:center; padding:1.1rem 1rem; }
             .upcoming-layout, .upcoming-layout.reverse { display:flex; flex-direction:column; align-items:stretch; gap:.8rem; height:auto; width:100%; }
             .upcoming-layout.reverse .upcoming-copy { order:0; }
             .upcoming-layout.reverse .upcoming-figure { order:1; }
@@ -207,7 +207,7 @@
             .upcoming-points li { padding:.4rem .55rem; }
             .upcoming-points strong { margin-bottom:0; font-size:.78rem; }
             .upcoming-points span { font-size:.74rem; line-height:1.35; }
-            .upcoming-figure img { width:100%; height:min(22dvh,180px); object-fit:contain; }
+            .upcoming-figure img { width:100%; height:auto; max-height:none; border-radius:10px; }
             .upcoming-figure figcaption { display:none; }
             .project-list { grid-template-columns:1fr; gap:.75rem; }
             .project-list figure { display:grid; grid-template-columns:120px 1fr; align-items:center; gap:.8rem; }
