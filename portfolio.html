@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="SYDM STUDIO 포트폴리오. 청년 껄무새, Unknown, 제 2막 환생과 2030 한국 청년의 삶을 액션·판타지로 풀어낸 온라인 콘텐츠를 만나보세요.">
+    <meta name="description" content="SYDM STUDIO 포트폴리오. 체험형 행사와 청년의 삶을 다룬 온라인 콘텐츠, 준비 중인 2030 청년 트렌드 매거진과 세대 공감 토크쇼를 만나보세요.">
     <link rel="canonical" href="https://sydmstudio.vercel.app/portfolio.html">
     <link rel="icon" href="/favicon.png" type="image/png">
     <title>PORTFOLIO | SYDM STUDIO</title>
@@ -27,6 +27,28 @@
         .tab:hover { transform:scale(1.05); }
         .tab[aria-selected="true"] { color: #1d1d1f; border-color: #4caf50; }
         .tab[aria-selected="false"] { color: #6b7280; border-color: transparent; }
+        .primary-tabs { display:flex; gap:1rem; overflow-x:auto; border-bottom:1px solid #e5e7eb; white-space:nowrap; }
+        .primary-tabs .tab { flex:none; padding:.85rem .9rem 1rem; border-bottom:3px solid transparent; font-size:clamp(1rem,2vw,1.2rem); font-weight:900; }
+        .primary-tabs .tab[aria-selected="true"] { border-color:#4caf50; }
+        .primary-tabs .tab.is-coming { color:#6d5a25; }
+        .primary-tabs .tab.is-coming[aria-selected="true"] { color:#473b1a; border-color:#bd9e51; }
+        .coming-label { display:inline-block; margin-left:.35rem; padding:.15rem .42rem; border-radius:999px; background:#f5eccd; color:#765b20; font-size:.7rem; vertical-align:middle; }
+        .secondary-tabs { display:flex; gap:.55rem; overflow-x:auto; padding:.5rem 0 1rem; white-space:nowrap; }
+        .secondary-tabs .tab { flex:none; padding:.62rem 1rem; border:1px solid #d6ddd7; border-radius:999px; background:#fff; color:#4b5563; font-weight:700; }
+        .secondary-tabs .tab[aria-selected="true"] { border-color:#1d1d1f; background:#1d1d1f; color:#fff; }
+        .online-category[hidden], .event-project[hidden], .primary-panel[hidden] { display:none; }
+        .coming-panel { max-width:60rem; }
+        .coming-panel img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:1rem; }
+        .coming-panel .coming-copy { max-width:48rem; margin:1.5rem 0; color:#4b5563; font-size:1.1rem; line-height:1.85; word-break:keep-all; }
+        .coming-panel .coming-state { display:inline-flex; padding:.55rem .95rem; border-radius:999px; background:#f5eccd; color:#765b20; font-weight:900; }
+        #story-modal { width:min(48rem,calc(100% - 2rem)); max-height:calc(100dvh - 2rem); padding:0; border:0; border-radius:1.25rem; overflow-y:auto; }
+        #story-modal::backdrop { background:rgba(0,0,0,.75); }
+        #story-cover { display:block; width:100%; max-height:28rem; object-fit:contain; background:#111a13; }
+        .story-copy { padding:1.5rem 2rem 2rem; }
+        .story-copy h2 { margin:.35rem 0 1rem; font-size:clamp(1.5rem,4vw,2rem); font-weight:900; }
+        .story-copy p { margin-top:.8rem; color:#4b5563; line-height:1.8; word-break:keep-all; }
+        #story-type { color:#28752d; }
+        #story-close { position:sticky; top:1rem; float:right; z-index:2; width:2.75rem; height:2.75rem; margin:1rem 1rem -3.75rem 0; border-radius:50%; background:#fff; color:#1d1d1f; font-size:1.7rem; font-weight:700; box-shadow:0 2px 12px #0003; }
         .info-actions { display:flex; flex-wrap:wrap; gap:.75rem; margin-bottom:2.25rem; }
         .detail-trigger, .booth-trigger, .character-trigger { display: inline-flex; align-items: center; justify-content: center; width: 170px; height: 51px; padding: .85rem 1.35rem; border-radius: 999px; font-weight: 700; white-space: nowrap; }
         .detail-trigger { background: #4caf50; color: #fff; transition:transform .25s ease, background .25s ease, box-shadow .25s ease; }
@@ -85,7 +107,7 @@
         #modal-prev { left: 1rem; top: 50%; transform: translateY(-50%); }
         #modal-next { right: 1rem; top: 50%; transform: translateY(-50%); }
         @media (max-width: 800px) { .character-grid { grid-template-columns:1fr; } }
-        @media (max-width: 640px) { .portfolio-hero { background-image:linear-gradient(90deg,rgba(2,8,4,.8),rgba(2,8,4,.54)),url('/assets/portfolio/portfolio-hero-bg.jpg'); background-position:62% center; } .gallery { gap: .5rem; } .gallery button { border-radius: .55rem; } .content-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem .75rem; } #lightbox { padding-left: .5rem; padding-right: .5rem; } #modal-prev { left: .5rem; } #modal-next { right: .5rem; } .booth-layout { grid-template-columns:1fr; } .booth-scroll { padding:1rem; } .booth-header, .booth-footer { padding:.75rem 1rem; } .booth-footer button { min-width:5.5rem; } .character-header, .character-scroll { padding:1rem; } .character-card { grid-template-columns:6.5rem minmax(0,1fr); gap:.75rem; padding:.75rem; } .character-card h3 { font-size:1.05rem; } }
+        @media (max-width: 640px) { .portfolio-hero { background-image:linear-gradient(90deg,rgba(2,8,4,.8),rgba(2,8,4,.54)),url('/assets/portfolio/portfolio-hero-bg.jpg'); background-position:62% center; } .gallery { gap: .5rem; } .gallery button { border-radius: .55rem; } .content-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem .75rem; } .story-copy { padding:1.25rem 1.25rem 1.75rem; } .coming-panel .coming-copy { font-size:1rem; } #lightbox { padding-left: .5rem; padding-right: .5rem; } #modal-prev { left: .5rem; } #modal-next { right: .5rem; } .booth-layout { grid-template-columns:1fr; } .booth-scroll { padding:1rem; } .booth-header, .booth-footer { padding:.75rem 1rem; } .booth-footer button { min-width:5.5rem; } .character-header, .character-scroll { padding:1rem; } .character-card { grid-template-columns:6.5rem minmax(0,1fr); gap:.75rem; padding:.75rem; } .character-card h3 { font-size:1.05rem; } }
     </style>
 </head>
 <body class="bg-white">
@@ -106,14 +128,19 @@
         </div>
     </section>
     <main class="max-w-6xl mx-auto px-5 sm:px-8 pb-24">
-        <div class="mt-12 border-b border-gray-200 flex gap-6 sm:gap-8 overflow-x-auto whitespace-nowrap" role="tablist" aria-label="프로젝트 선택">
-            <button id="tab-ggeolmusae" class="tab shrink-0 pb-4 border-b-[3px] text-base sm:text-lg font-bold" role="tab" aria-selected="true" aria-controls="panel-ggeolmusae" tabindex="0">청년 껄무새</button>
-            <button id="tab-unknown" class="tab shrink-0 pb-4 border-b-[3px] text-base sm:text-lg font-bold" role="tab" aria-selected="false" aria-controls="panel-unknown" tabindex="-1">Unknown</button>
-            <button id="tab-rebirth" class="tab shrink-0 pb-4 border-b-[3px] text-base sm:text-lg font-bold" role="tab" aria-selected="false" aria-controls="panel-rebirth" tabindex="-1">제 2막 환생</button>
-            <button id="tab-online" class="tab shrink-0 pb-4 border-b-[3px] text-base sm:text-lg font-bold" role="tab" aria-selected="false" aria-controls="panel-online" tabindex="-1">온라인 콘텐츠</button>
+        <div class="primary-tabs mt-12" role="tablist" aria-label="포트폴리오 분야">
+            <button id="tab-events" class="tab" role="tab" aria-selected="true" aria-controls="panel-events" tabindex="0">행사</button>
+            <button id="tab-online" class="tab" role="tab" aria-selected="false" aria-controls="panel-online" tabindex="-1">온라인 콘텐츠</button>
+            <button id="tab-magazine" class="tab is-coming" role="tab" aria-selected="false" aria-controls="panel-magazine" tabindex="-1">매거진 <span class="coming-label">준비중</span></button>
+            <button id="tab-talkshow" class="tab is-coming" role="tab" aria-selected="false" aria-controls="panel-talkshow" tabindex="-1">토크쇼 <span class="coming-label">준비중</span></button>
         </div>
-
-        <section id="panel-ggeolmusae" role="tabpanel" aria-labelledby="tab-ggeolmusae" tabindex="0" class="pt-10">
+        <section id="panel-events" class="primary-panel pt-7" role="tabpanel" aria-labelledby="tab-events" tabindex="0">
+          <div class="secondary-tabs" role="tablist" aria-label="행사 선택">
+            <button id="tab-ggeolmusae" class="tab" role="tab" aria-selected="true" aria-controls="panel-ggeolmusae" tabindex="0">청년 껄무새</button>
+            <button id="tab-unknown" class="tab" role="tab" aria-selected="false" aria-controls="panel-unknown" tabindex="-1">Unknown</button>
+            <button id="tab-rebirth" class="tab" role="tab" aria-selected="false" aria-controls="panel-rebirth" tabindex="-1">제 2막 환생</button>
+          </div>
+        <section id="panel-ggeolmusae" role="tabpanel" aria-labelledby="tab-ggeolmusae" tabindex="0" class="event-project pt-5">
             <h2 class="text-3xl sm:text-4xl font-black leading-snug">청년 껄무새</h2>
             <p class="mt-4 mb-5 text-gray-600 leading-relaxed text-base sm:text-lg">청년 껄무새는 SYDM STUDIO가 <a href="https://nineteenstudio.kr/" target="_blank" rel="noopener noreferrer" class="text-green-700 underline underline-offset-4">나인틴 스튜디오</a>와 협업하여 진행한 행사입니다.<br>현장의 공간과 참여 경험을 사진으로 소개합니다.</p>
             <div class="info-actions"><button type="button" class="detail-trigger" data-detail="ggeolmusae" aria-haspopup="dialog">행사 자세히 보기</button><button type="button" class="booth-trigger" data-booth="ggeolmusae" aria-haspopup="dialog">부스 구성 소개</button></div>
@@ -129,7 +156,7 @@
                 <button type="button" data-full="/assets/portfolio/young-ggeolmusae/9.jpg" aria-label="청년 껄무새 사진 9 크게 보기"><img src="/assets/portfolio/young-ggeolmusae/9-square.jpg" alt="거래소 화면을 살펴보는 행사 참가자" loading="lazy"></button>
             </div>
         </section>
-        <section id="panel-unknown" role="tabpanel" aria-labelledby="tab-unknown" tabindex="0" class="pt-10" hidden>
+        <section id="panel-unknown" role="tabpanel" aria-labelledby="tab-unknown" tabindex="0" class="event-project pt-5" hidden>
             <h2 class="text-3xl sm:text-4xl font-black">Unknown</h2>
             <p class="mt-4 mb-5 text-gray-600 text-base sm:text-lg">Unknown은 스와디엠 스튜디오(SYDM STUDIO)가 단독으로 기획·진행한 행사입니다.<br>현장의 공간과 참여 경험을 사진으로 소개합니다.</p>
             <div class="info-actions"><button type="button" class="detail-trigger" data-detail="unknown" aria-haspopup="dialog">행사 자세히 보기</button><button type="button" class="booth-trigger" data-booth="unknown" aria-haspopup="dialog">부스 구성 소개</button></div>
@@ -145,7 +172,7 @@
                 <button type="button" data-full="/assets/portfolio/unknown/12.jpg" aria-label="Unknown 전시 자료 사진 크게 보기"><img src="/assets/portfolio/unknown/12-square.jpg" alt="자료와 소품을 붉은 실로 연결한 Unknown 전시 테이블" loading="lazy"></button>
             </div>
         </section>
-        <section id="panel-rebirth" role="tabpanel" aria-labelledby="tab-rebirth" tabindex="0" class="pt-10" hidden>
+        <section id="panel-rebirth" role="tabpanel" aria-labelledby="tab-rebirth" tabindex="0" class="event-project pt-5" hidden>
             <h2 class="text-3xl sm:text-4xl font-black">제 2막 환생</h2>
             <p class="mt-4 mb-5 text-gray-600 text-base sm:text-lg">제 2막 환생은 스와디엠 스튜디오(SYDM STUDIO)가 단독으로 기획·진행한 행사입니다.<br>현장의 공간과 참여 경험을 사진으로 소개합니다.</p>
             <div class="info-actions"><button type="button" class="detail-trigger" data-detail="rebirth" aria-haspopup="dialog">행사 자세히 보기</button><button type="button" class="booth-trigger" data-booth="rebirth" aria-haspopup="dialog">부스 구성 소개</button></div>
@@ -161,21 +188,47 @@
                 <button type="button" data-full="/assets/portfolio/rebirth-act-two/9.png" aria-label="제 2막 환생 사진 9 크게 보기"><img src="/assets/portfolio/rebirth-act-two/9-square.jpg" alt="환생 행사 안내문" loading="lazy"></button>
             </div>
         </section>
-        <section id="panel-online" role="tabpanel" aria-labelledby="tab-online" tabindex="0" class="pt-10" hidden>
+        </section>
+        <section id="panel-online" role="tabpanel" aria-labelledby="tab-online" tabindex="0" class="primary-panel pt-10" hidden>
             <h2 class="text-3xl sm:text-4xl font-black">온라인 콘텐츠</h2>
             <p class="mt-4 mb-5 text-gray-600 leading-relaxed text-base sm:text-lg">온라인 콘텐츠는 2030 한국 청년들의 취업·생계·관계 이야기를 버츄얼 캐릭터와 AI 영화·드라마의 액션·판타지 서사로 풀어낸 작품입니다.<br>각 작품의 콘셉트와 캐릭터를 썸네일로 소개합니다.</p>
             <div class="info-actions"><button type="button" class="detail-trigger" data-detail="online" aria-haspopup="dialog">온라인 콘텐츠 소개</button><button id="character-trigger" type="button" class="character-trigger" aria-haspopup="dialog" aria-controls="character-modal">캐릭터 타입 소개</button></div>
-            <div class="gallery content-gallery" aria-label="온라인 콘텐츠 콘셉트 작품 9편">
-                <article><button type="button" data-full="/assets/portfolio/online-content/01-neon-runner.jpg" aria-label="막차의 추격자 썸네일 크게 보기"><img src="/assets/portfolio/online-content/01-neon-runner.jpg" alt="네온빛 도시 옥상을 달리는 버츄얼 캐릭터" loading="lazy"></button><p class="content-type">버츄얼 캐릭터 · 액션</p><h3>막차의 추격자</h3><p>퇴근 후 막차를 놓치지 않으려는 청년의 밤을 도시 추격전으로 그립니다.</p></article>
-                <article><button type="button" data-full="/assets/portfolio/online-content/02-echo-city-virtual.jpg" aria-label="스물아홉의 갈림길 썸네일 크게 보기"><img src="/assets/portfolio/online-content/02-echo-city-virtual.jpg" alt="진로의 갈림길에 선 버츄얼 캐릭터" loading="lazy"></button><p class="content-type">AI 드라마 · 평행세계</p><h3>스물아홉의 갈림길</h3><p>이직과 안정 사이에서 흔들리는 스물아홉의 선택이 평행세계로 펼쳐집니다.</p></article>
-                <article><button type="button" data-full="/assets/portfolio/online-content/03-pulse-avatar.jpg" aria-label="퇴근 후 히어로 썸네일 크게 보기"><img src="/assets/portfolio/online-content/03-pulse-avatar.jpg" alt="빛나는 무대에서 움직이는 버츄얼 캐릭터" loading="lazy"></button><p class="content-type">버츄얼 캐릭터 · 퍼포먼스</p><h3>퇴근 후 히어로</h3><p>회사에서는 조용했던 청년이 밤마다 자신의 무대에서 새로운 힘을 찾습니다.</p></article>
-                <article><button type="button" data-full="/assets/portfolio/online-content/04-afterimage-virtual.jpg" aria-label="삭제되지 않은 면접 썸네일 크게 보기"><img src="/assets/portfolio/online-content/04-afterimage-virtual.jpg" alt="면접의 기억과 마주한 버츄얼 캐릭터" loading="lazy"></button><p class="content-type">AI 영화 · 미스터리</p><h3>삭제되지 않은 면접</h3><p>반복된 불합격의 기억이 실체가 된 세계에서 주인공은 자신을 다시 만납니다.</p></article>
-                <article><button type="button" data-full="/assets/portfolio/online-content/05-moss-planet.jpg" aria-label="월세 행성 탈출기 썸네일 크게 보기"><img src="/assets/portfolio/online-content/05-moss-planet.jpg" alt="초록빛 판타지 숲을 달리는 두 버츄얼 캐릭터" loading="lazy"></button><p class="content-type">버츄얼 캐릭터 · 판타지</p><h3>월세 행성 탈출기</h3><p>주거비에 쫓기는 두 청년이 자신만의 공간을 찾아 낯선 행성을 탐험합니다.</p></article>
-                <article><button type="button" data-full="/assets/portfolio/online-content/06-zero-hour-virtual.jpg" aria-label="월요일 제로아워 썸네일 크게 보기"><img src="/assets/portfolio/online-content/06-zero-hour-virtual.jpg" alt="지하철역에서 시간의 괴물과 맞서는 버츄얼 캐릭터" loading="lazy"></button><p class="content-type">AI 드라마 · 액션</p><h3>월요일 제로아워</h3><p>번아웃으로 멈춰 버린 월요일, 청년은 사라진 시간을 되찾기 위해 싸웁니다.</p></article>
-                <article><button type="button" data-full="/assets/portfolio/online-content/07-lumen-signal-virtual.jpg" aria-label="서울행 신호 썸네일 크게 보기"><img src="/assets/portfolio/online-content/07-lumen-signal-virtual.jpg" alt="서울행 신호를 마주한 버츄얼 캐릭터" loading="lazy"></button><p class="content-type">AI 영화 · 판타지</p><h3>서울행 신호</h3><p>고향을 떠날지 고민하는 청년에게 미래의 자신이 보내는 신호가 도착합니다.</p></article>
-                <article><button type="button" data-full="/assets/portfolio/online-content/08-dream-shift.jpg" aria-label="두 번째 출근 썸네일 크게 보기"><img src="/assets/portfolio/online-content/08-dream-shift.jpg" alt="뒤집힌 도시 사이를 뛰어넘는 버츄얼 캐릭터" loading="lazy"></button><p class="content-type">버츄얼 캐릭터 · 액션</p><h3>두 번째 출근</h3><p>낮에는 직장인, 밤에는 부업 전사인 청년이 뒤집힌 도시를 누빕니다.</p></article>
-                <article><button type="button" data-full="/assets/portfolio/online-content/09-last-scene-virtual.jpg" aria-label="우리가 남긴 장면 썸네일 크게 보기"><img src="/assets/portfolio/online-content/09-last-scene-virtual.jpg" alt="멀어진 친구와의 기억을 마주한 두 버츄얼 캐릭터" loading="lazy"></button><p class="content-type">AI 드라마 · 판타지</p><h3>우리가 남긴 장면</h3><p>멀어진 친구와의 마지막 기억 속으로 돌아가 관계의 다음 장면을 선택합니다.</p></article>
+            <div class="secondary-tabs" role="tablist" aria-label="온라인 콘텐츠 종류">
+                <button id="tab-virtual" class="tab" role="tab" aria-selected="true" aria-controls="panel-virtual" tabindex="0">버츄얼</button>
+                <button id="tab-film" class="tab" role="tab" aria-selected="false" aria-controls="panel-film" tabindex="-1">AI 영화</button>
+                <button id="tab-drama" class="tab" role="tab" aria-selected="false" aria-controls="panel-drama" tabindex="-1">AI 드라마</button>
+                <button id="tab-animation" class="tab" role="tab" aria-selected="false" aria-controls="panel-animation" tabindex="-1">AI 애니메이션</button>
             </div>
+            <div id="panel-virtual" class="online-category pt-5" role="tabpanel" aria-labelledby="tab-virtual" tabindex="0">
+            <div id="online-source" class="gallery content-gallery" aria-label="버츄얼 콘텐츠 작품">
+                <article data-category="virtual"><button type="button" data-story="01" aria-haspopup="dialog" aria-label="막차의 추격자 스토리 보기"><img src="/assets/portfolio/online-content/01-neon-runner.jpg" alt="네온빛 도시 옥상을 달리는 버츄얼 캐릭터" loading="lazy"></button><p class="content-type">버츄얼 캐릭터 · 액션</p><h3>막차의 추격자</h3><p>퇴근 후 막차를 놓치지 않으려는 청년의 밤을 도시 추격전으로 그립니다.</p></article>
+                <article data-category="drama"><button type="button" data-story="02" aria-haspopup="dialog" aria-label="스물아홉의 갈림길 스토리 보기"><img src="/assets/portfolio/online-content/02-echo-city-virtual.jpg" alt="진로의 갈림길에 선 버츄얼 캐릭터" loading="lazy"></button><p class="content-type">AI 드라마 · 평행세계</p><h3>스물아홉의 갈림길</h3><p>이직과 안정 사이에서 흔들리는 스물아홉의 선택이 평행세계로 펼쳐집니다.</p></article>
+                <article data-category="virtual"><button type="button" data-story="03" aria-haspopup="dialog" aria-label="퇴근 후 히어로 스토리 보기"><img src="/assets/portfolio/online-content/03-pulse-avatar.jpg" alt="빛나는 무대에서 움직이는 버츄얼 캐릭터" loading="lazy"></button><p class="content-type">버츄얼 캐릭터 · 퍼포먼스</p><h3>퇴근 후 히어로</h3><p>회사에서는 조용했던 청년이 밤마다 자신의 무대에서 새로운 힘을 찾습니다.</p></article>
+                <article data-category="film"><button type="button" data-story="04" aria-haspopup="dialog" aria-label="삭제되지 않은 면접 스토리 보기"><img src="/assets/portfolio/online-content/04-afterimage-virtual.jpg" alt="면접의 기억과 마주한 버츄얼 캐릭터" loading="lazy"></button><p class="content-type">AI 영화 · 미스터리</p><h3>삭제되지 않은 면접</h3><p>반복된 불합격의 기억이 실체가 된 세계에서 주인공은 자신을 다시 만납니다.</p></article>
+                <article data-category="animation"><button type="button" data-story="05" aria-haspopup="dialog" aria-label="월세 행성 탈출기 스토리 보기"><img src="/assets/portfolio/online-content/05-moss-planet.jpg" alt="초록빛 판타지 숲을 달리는 두 버츄얼 캐릭터" loading="lazy"></button><p class="content-type">AI 애니메이션 · 판타지</p><h3>월세 행성 탈출기</h3><p>주거비에 쫓기는 두 청년이 자신만의 공간을 찾아 낯선 행성을 탐험합니다.</p></article>
+                <article data-category="drama"><button type="button" data-story="06" aria-haspopup="dialog" aria-label="월요일 제로아워 스토리 보기"><img src="/assets/portfolio/online-content/06-zero-hour-virtual.jpg" alt="지하철역에서 시간의 괴물과 맞서는 버츄얼 캐릭터" loading="lazy"></button><p class="content-type">AI 드라마 · 액션</p><h3>월요일 제로아워</h3><p>번아웃으로 멈춰 버린 월요일, 청년은 사라진 시간을 되찾기 위해 싸웁니다.</p></article>
+                <article data-category="film"><button type="button" data-story="07" aria-haspopup="dialog" aria-label="서울행 신호 스토리 보기"><img src="/assets/portfolio/online-content/07-lumen-signal-virtual.jpg" alt="서울행 신호를 마주한 버츄얼 캐릭터" loading="lazy"></button><p class="content-type">AI 영화 · 판타지</p><h3>서울행 신호</h3><p>고향을 떠날지 고민하는 청년에게 미래의 자신이 보내는 신호가 도착합니다.</p></article>
+                <article data-category="animation"><button type="button" data-story="08" aria-haspopup="dialog" aria-label="두 번째 출근 스토리 보기"><img src="/assets/portfolio/online-content/08-dream-shift.jpg" alt="뒤집힌 도시 사이를 뛰어넘는 버츄얼 캐릭터" loading="lazy"></button><p class="content-type">AI 애니메이션 · 액션</p><h3>두 번째 출근</h3><p>낮에는 직장인, 밤에는 부업 전사인 청년이 뒤집힌 도시를 누빕니다.</p></article>
+                <article data-category="drama"><button type="button" data-story="09" aria-haspopup="dialog" aria-label="우리가 남긴 장면 스토리 보기"><img src="/assets/portfolio/online-content/09-last-scene-virtual.jpg" alt="멀어진 친구와의 기억을 마주한 두 버츄얼 캐릭터" loading="lazy"></button><p class="content-type">AI 드라마 · 판타지</p><h3>우리가 남긴 장면</h3><p>멀어진 친구와의 마지막 기억 속으로 돌아가 관계의 다음 장면을 선택합니다.</p></article>
+            </div>
+            </div>
+            <div id="panel-film" class="online-category pt-5" role="tabpanel" aria-labelledby="tab-film" tabindex="0" hidden><div class="gallery content-gallery" aria-label="AI 영화 작품"></div></div>
+            <div id="panel-drama" class="online-category pt-5" role="tabpanel" aria-labelledby="tab-drama" tabindex="0" hidden><div class="gallery content-gallery" aria-label="AI 드라마 작품"></div></div>
+            <div id="panel-animation" class="online-category pt-5" role="tabpanel" aria-labelledby="tab-animation" tabindex="0" hidden><div class="gallery content-gallery" aria-label="AI 애니메이션 작품"></div></div>
+        </section>
+        <section id="panel-magazine" class="primary-panel coming-panel pt-10" role="tabpanel" aria-labelledby="tab-magazine" tabindex="0" hidden>
+            <span class="coming-state">준비중</span>
+            <h2 class="mt-5 text-3xl sm:text-4xl font-black">SYDM 2030 청년 트랜드 매거진</h2>
+            <p class="coming-copy">2030 청년들의 가치관과 삶의 방식, 각자의 이야기와 사례를 풀어내고 담아내는 매거진을 기획하고 있습니다. 일과 생계, 관계, 취향과 선택처럼 지금 청년들이 실제로 마주하는 장면을 다양한 목소리로 기록할 예정입니다.</p>
+            <img src="/assets/portfolio/magazine-concept.jpg" alt="2030 청년의 일상과 시선을 담은 매거진 콘셉트 이미지" loading="lazy">
+            <p class="mt-3 text-sm text-gray-500">매거진 콘셉트를 보여주기 위해 제작한 이미지입니다.</p>
+        </section>
+        <section id="panel-talkshow" class="primary-panel coming-panel pt-10" role="tabpanel" aria-labelledby="tab-talkshow" tabindex="0" hidden>
+            <span class="coming-state">준비중</span>
+            <h2 class="mt-5 text-3xl sm:text-4xl font-black">SYDM 토크쇼</h2>
+            <p class="coming-copy">2030 MZ세대와 5060 기성세대가 서로의 가치관과 삶의 경험을 나누는 토크쇼 콘텐츠를 기획하고 있습니다. 질문과 대화를 통해 세대 간 차이를 이해하고 교류하며, 그 간극을 좁혀가는 참여형 대화의 장을 준비 중입니다.</p>
+            <img src="/assets/portfolio/talkshow-concept.jpg" alt="2030과 5060 세대가 함께 대화하는 토크쇼 콘셉트 이미지" loading="lazy">
+            <p class="mt-3 text-sm text-gray-500">토크쇼 콘셉트를 보여주기 위해 제작한 이미지입니다.</p>
         </section>
     </main>
     <footer class="border-t border-gray-100 text-sm text-gray-500">
@@ -261,23 +314,102 @@
         </div>
     </dialog>
 
+    <dialog id="story-modal" aria-labelledby="story-title">
+        <button id="story-close" type="button" aria-label="스토리 닫기">&times;</button>
+        <img id="story-cover" src="" alt="">
+        <div class="story-copy">
+            <p id="story-type" class="font-bold text-green-700">콘셉트 스토리</p>
+            <h2 id="story-title"></h2>
+            <div id="story-body"></div>
+        </div>
+    </dialog>
+
     <div id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden>
         <button id="modal-close" class="lightbox-control" type="button" aria-label="사진 닫기">&times;</button>
         <button id="modal-prev" class="lightbox-control" type="button" aria-label="이전 사진">&#8249;</button>
         <img id="lightbox-image" src="" alt="">
         <button id="modal-next" class="lightbox-control" type="button" aria-label="다음 사진">&#8250;</button>
     </div>
+    <script src="/assets/portfolio/online-content/stories.js"></script>
     <script>
-        const tabs = [...document.querySelectorAll('[role="tab"]')];
-        const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
-        function selectTab(index) {
-            tabs.forEach((tab, i) => { tab.setAttribute('aria-selected', String(i === index)); tab.tabIndex = i === index ? 0 : -1; panels[i].hidden = i !== index; });
-            tabs[index].focus();
-        }
-        tabs.forEach((tab, index) => {
-            tab.addEventListener('click', () => selectTab(index));
-            tab.addEventListener('keydown', event => { if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); selectTab((index + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length); } });
+        const onlineContent = window.portfolioOnline;
+        document.querySelectorAll('#online-source article[data-category]').forEach(article => {
+            if (article.dataset.category !== 'virtual') {
+                document.querySelector(`#panel-${article.dataset.category} .gallery`).append(article);
+            }
         });
+        Object.entries(onlineContent.newWorks).forEach(([category, works]) => {
+            const gallery = document.querySelector(`#panel-${category} .gallery`);
+            works.forEach(([title, summary], index) => {
+                const article = document.createElement('article');
+                const button = document.createElement('button');
+                const image = document.createElement('img');
+                const type = document.createElement('p');
+                const heading = document.createElement('h3');
+                const description = document.createElement('p');
+                const source = `/assets/portfolio/online-content/new/${category}-${index + 1}.png`;
+                article.dataset.category = category;
+                button.type = 'button';
+                button.dataset.story = `${category}-${index}`;
+                button.setAttribute('aria-haspopup', 'dialog');
+                button.setAttribute('aria-label', `${title} 스토리 보기`);
+                image.src = source;
+                image.alt = `${title} 콘셉트 장면`;
+                image.loading = 'lazy';
+                button.append(image);
+                type.className = 'content-type';
+                type.textContent = {virtual:'버츄얼',film:'AI 영화',drama:'AI 드라마',animation:'AI 애니메이션'}[category];
+                heading.textContent = title;
+                description.textContent = summary;
+                article.append(button, type, heading, description);
+                gallery.append(article);
+            });
+        });
+        document.querySelectorAll('[role="tablist"]').forEach(tablist => {
+            const tabs = [...tablist.children].filter(child => child.getAttribute('role') === 'tab');
+            const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+            function selectTab(index) {
+                tabs.forEach((tab, i) => {
+                    tab.setAttribute('aria-selected', String(i === index));
+                    tab.tabIndex = i === index ? 0 : -1;
+                    panels[i].hidden = i !== index;
+                });
+                tabs[index].focus();
+            }
+            tabs.forEach((tab, index) => {
+                tab.addEventListener('click', () => selectTab(index));
+                tab.addEventListener('keydown', event => {
+                    const next = {ArrowRight: (index + 1) % tabs.length, ArrowLeft: (index + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1}[event.key];
+                    if (next !== undefined) { event.preventDefault(); selectTab(next); }
+                });
+            });
+        });
+        const storyModal = document.getElementById('story-modal');
+        let storyOpener;
+        document.querySelectorAll('[data-story]').forEach(button => button.addEventListener('click', () => {
+            storyOpener = button;
+            const article = button.closest('article');
+            const key = button.dataset.story;
+            const [category, index] = key.split('-');
+            const narrative = onlineContent.original[key] || onlineContent.newWorks[category]?.[Number(index)]?.[2];
+            document.getElementById('story-title').textContent = article.querySelector('h3').textContent;
+            document.getElementById('story-type').textContent = `${article.querySelector('.content-type').textContent} · 콘셉트 스토리`;
+            const cover = document.getElementById('story-cover');
+            cover.src = article.querySelector('img').src;
+            cover.alt = article.querySelector('img').alt;
+            const paragraph = document.createElement('p');
+            paragraph.textContent = narrative || article.querySelector('p:last-child').textContent;
+            document.getElementById('story-body').replaceChildren(paragraph);
+            storyModal.scrollTop = 0;
+            storyModal.showModal();
+            document.getElementById('story-close').focus();
+        }));
+        document.getElementById('story-close').addEventListener('click', () => storyModal.close());
+        storyModal.addEventListener('click', event => {
+            const bounds = storyModal.getBoundingClientRect();
+            if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) storyModal.close();
+        });
+        storyModal.addEventListener('close', () => { document.getElementById('story-cover').removeAttribute('src'); storyOpener?.focus(); });
         const detailModal = document.getElementById('detail-modal');
         const detailContent = document.getElementById('detail-content');
         let detailOpener;
