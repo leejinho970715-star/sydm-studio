@@ -27,16 +27,18 @@
         .tab:hover { transform:scale(1.03); }
         .tab[aria-selected="true"] { color: #1d1d1f; border-color: #4caf50; }
         .tab[aria-selected="false"] { color: #6b7280; border-color: transparent; }
-        .primary-tabs { display:flex; gap:1rem; overflow-x:auto; padding:.5rem .6rem .65rem; white-space:nowrap; scroll-padding-inline:.6rem; }
-        .primary-tabs .tab { flex:none; padding:.85rem .9rem 1rem; border-bottom:3px solid transparent; font-size:clamp(1rem,2vw,1.2rem); font-weight:900; }
-        .primary-tabs .tab[aria-selected="true"] { border-color:#4caf50; }
+        .primary-tabs { display:flex; width:max-content; max-width:100%; gap:.35rem; overflow-x:auto; padding:.55rem; border:1px solid #e3ebe3; border-radius:12px; background:#fff; box-shadow:0 8px 24px rgba(25,72,32,.08); white-space:nowrap; scroll-padding-inline:.55rem; }
+        .primary-tabs .tab { flex:none; min-height:46px; padding:.7rem 1rem; border:0; border-radius:8px; font-size:clamp(1rem,2vw,1.2rem); font-weight:900; }
+        .primary-tabs .tab[aria-selected="true"] { background:#eaf4e7; color:#245c2b; }
+        .primary-tabs .tab[aria-selected="false"]:hover { background:#f3f8f1; color:#245c2b; }
         .primary-tabs .tab.is-coming { color:#6d5a25; }
-        .primary-tabs .tab.is-coming[aria-selected="true"] { color:#473b1a; border-color:#bd9e51; }
+        .primary-tabs .tab.is-coming[aria-selected="true"] { color:#473b1a; background:#f8f0dc; }
         .coming-label { display:inline-block; margin-left:.35rem; padding:.15rem .42rem; border-radius:999px; background:#f5eccd; color:#765b20; font-size:.7rem; vertical-align:middle; }
-        .secondary-tabs { display:flex; width:max-content; max-width:100%; gap:.6rem; overflow-x:auto; padding:.7rem; margin:.35rem 0 .5rem; border-radius:18px; background:#f1f7ef; white-space:nowrap; scroll-padding-inline:.7rem; }
-        .secondary-tabs .tab { flex:none; min-height:48px; padding:.7rem 1.25rem; border:1px solid #c4dcc6; border-radius:999px; background:#fff; color:#24432a; font-weight:900; box-shadow:0 2px 8px rgba(31,91,40,.08); }
-        .secondary-tabs .tab[aria-selected="true"] { border-color:#245c2b; background:#245c2b; color:#fff; box-shadow:0 5px 14px rgba(36,92,43,.24); }
-        .secondary-tabs .tab[aria-selected="false"]:hover { border-color:#4caf50; background:#e4f2e2; color:#1d4522; }
+        .secondary-tabs { display:flex; width:max-content; max-width:100%; gap:.15rem; overflow-x:auto; padding:.45rem .65rem .3rem; margin:.75rem 0 .5rem; border:1px solid #e3ebe3; border-radius:12px; background:#fff; box-shadow:0 8px 24px rgba(25,72,32,.08); white-space:nowrap; scroll-padding-inline:.65rem; }
+        .secondary-tabs .tab { position:relative; flex:none; min-height:48px; padding:.7rem 1rem .9rem; border:0; border-radius:6px; background:transparent; color:#57675a; font-weight:900; }
+        .secondary-tabs .tab[aria-selected="true"] { background:transparent; color:#245c2b; }
+        .secondary-tabs .tab[aria-selected="true"]::after { content:''; position:absolute; left:1rem; right:1rem; bottom:.2rem; height:3px; border-radius:999px; background:#4caf50; }
+        .secondary-tabs .tab[aria-selected="false"]:hover { background:#f1f7ef; color:#245c2b; }
         .online-category[hidden], .event-project[hidden], .primary-panel[hidden] { display:none; }
         .coming-panel { max-width:100%; }
         .coming-panel img { display:block; width:100%; max-width:60rem; aspect-ratio:16/9; object-fit:cover; border-radius:1rem; }
