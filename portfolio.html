@@ -38,9 +38,12 @@
         .secondary-tabs .tab[aria-selected="true"] { border-color:#245c2b; background:#245c2b; color:#fff; box-shadow:0 5px 14px rgba(36,92,43,.24); }
         .secondary-tabs .tab[aria-selected="false"]:hover { border-color:#4caf50; background:#e4f2e2; color:#1d4522; }
         .online-category[hidden], .event-project[hidden], .primary-panel[hidden] { display:none; }
-        .coming-panel { max-width:60rem; }
-        .coming-panel img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:1rem; }
-        .coming-panel .coming-copy { max-width:48rem; margin:1.5rem 0; color:#4b5563; font-size:1.1rem; line-height:1.85; word-break:keep-all; }
+        .coming-panel { max-width:100%; }
+        .coming-panel img { display:block; width:100%; max-width:60rem; aspect-ratio:16/9; object-fit:cover; border-radius:1rem; }
+        .coming-panel .coming-copy { margin:1.5rem 0; color:#4b5563; font-size:1.05rem; line-height:1.85; word-break:keep-all; }
+        .coming-copy span { display:block; }
+        .coming-copy span + span { margin-top:.3rem; }
+        @media (min-width:1100px) { .coming-copy span { white-space:nowrap; } }
         .coming-panel .coming-state { display:inline-flex; padding:.55rem .95rem; border-radius:999px; background:#f5eccd; color:#765b20; font-weight:900; }
         #story-modal { width:min(34rem,calc(100% - 2rem)); max-height:calc(100dvh - 2rem); padding:0; border:0; border-radius:1.25rem; overflow-y:auto; }
         #story-modal::backdrop { background:rgba(0,0,0,.75); }
@@ -221,14 +224,14 @@
         <section id="panel-magazine" class="primary-panel coming-panel pt-10" role="tabpanel" aria-labelledby="tab-magazine" tabindex="0" hidden>
             <span class="coming-state">준비중</span>
             <h2 class="mt-5 text-3xl sm:text-4xl font-black">SYDM 2030 청년 트랜드 매거진</h2>
-            <p class="coming-copy">2030 청년들의 가치관과 삶의 방식, 각자의 이야기와 사례를 풀어내고 담아내는 매거진을 기획하고 있습니다. 일과 생계, 관계, 취향과 선택처럼 지금 청년들이 실제로 마주하는 장면을 다양한 목소리로 기록할 예정입니다.</p>
+            <p class="coming-copy"><span>2030 청년들의 가치관과 삶의 방식, 각자의 이야기와 사례를 풀어내고 담아내는 매거진을 기획하고 있습니다.</span><span>일과 생계, 관계, 취향과 선택처럼 지금 청년들이 실제로 마주하는 장면을 다양한 목소리로 기록할 예정입니다.</span></p>
             <img src="/assets/portfolio/magazine-concept.jpg" alt="2030 청년의 일상과 시선을 담은 매거진 콘셉트 이미지" loading="lazy">
             <p class="mt-3 text-sm text-gray-500">매거진 콘셉트를 보여주기 위해 제작한 이미지입니다.</p>
         </section>
         <section id="panel-talkshow" class="primary-panel coming-panel pt-10" role="tabpanel" aria-labelledby="tab-talkshow" tabindex="0" hidden>
             <span class="coming-state">준비중</span>
             <h2 class="mt-5 text-3xl sm:text-4xl font-black">SYDM 토크쇼</h2>
-            <p class="coming-copy">2030 MZ세대와 5060 기성세대가 서로의 가치관과 삶의 경험을 나누는 토크쇼 콘텐츠를 기획하고 있습니다. 질문과 대화를 통해 세대 간 차이를 이해하고 교류하며, 그 간극을 좁혀가는 참여형 대화의 장을 준비 중입니다.</p>
+            <p class="coming-copy"><span>2030 MZ세대와 5060 기성세대가 서로의 가치관과 삶의 경험을 나누는 토크쇼 콘텐츠를 기획하고 있습니다.</span><span>질문과 대화를 통해 세대 간 차이를 이해하고 교류하며, 그 간극을 좁혀가는 참여형 대화의 장을 준비 중입니다.</span></p>
             <img src="/assets/portfolio/talkshow-poster.jpg" alt="2030과 5060 세대가 함께 대화하는 SYDM 토크쇼 홍보 포스터" loading="lazy">
             <p class="mt-3 text-sm text-gray-500">토크쇼 콘셉트를 보여주기 위해 제작한 홍보 포스터입니다.</p>
         </section>
