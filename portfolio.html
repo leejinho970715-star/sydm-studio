@@ -24,16 +24,16 @@
         .content-gallery p:last-child { margin-top: .45rem; color: #4b5563; font-size: 1rem; line-height: 1.65; word-break: keep-all; }
         .gallery button:focus-visible, .tab:focus-visible, .lightbox-control:focus-visible { outline: 3px solid #4caf50; outline-offset: 3px; }
         .tab { transition:transform .25s ease, color .25s ease; transform-origin:center bottom; }
-        .tab:hover { transform:scale(1.05); }
+        .tab:hover { transform:scale(1.03); }
         .tab[aria-selected="true"] { color: #1d1d1f; border-color: #4caf50; }
         .tab[aria-selected="false"] { color: #6b7280; border-color: transparent; }
-        .primary-tabs { display:flex; gap:1rem; overflow-x:auto; border-bottom:1px solid #e5e7eb; white-space:nowrap; }
+        .primary-tabs { display:flex; gap:1rem; overflow-x:auto; padding:.5rem .6rem .65rem; border-bottom:1px solid #e5e7eb; white-space:nowrap; scroll-padding-inline:.6rem; }
         .primary-tabs .tab { flex:none; padding:.85rem .9rem 1rem; border-bottom:3px solid transparent; font-size:clamp(1rem,2vw,1.2rem); font-weight:900; }
         .primary-tabs .tab[aria-selected="true"] { border-color:#4caf50; }
         .primary-tabs .tab.is-coming { color:#6d5a25; }
         .primary-tabs .tab.is-coming[aria-selected="true"] { color:#473b1a; border-color:#bd9e51; }
         .coming-label { display:inline-block; margin-left:.35rem; padding:.15rem .42rem; border-radius:999px; background:#f5eccd; color:#765b20; font-size:.7rem; vertical-align:middle; }
-        .secondary-tabs { display:flex; gap:.55rem; overflow-x:auto; padding:.5rem 0 1rem; white-space:nowrap; }
+        .secondary-tabs { display:flex; gap:.55rem; overflow-x:auto; padding:.6rem .6rem 1rem; white-space:nowrap; scroll-padding-inline:.6rem; }
         .secondary-tabs .tab { flex:none; padding:.62rem 1rem; border:1px solid #d6ddd7; border-radius:999px; background:#fff; color:#4b5563; font-weight:700; }
         .secondary-tabs .tab[aria-selected="true"] { border-color:#1d1d1f; background:#1d1d1f; color:#fff; }
         .online-category[hidden], .event-project[hidden], .primary-panel[hidden] { display:none; }
@@ -41,12 +41,13 @@
         .coming-panel img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:1rem; }
         .coming-panel .coming-copy { max-width:48rem; margin:1.5rem 0; color:#4b5563; font-size:1.1rem; line-height:1.85; word-break:keep-all; }
         .coming-panel .coming-state { display:inline-flex; padding:.55rem .95rem; border-radius:999px; background:#f5eccd; color:#765b20; font-weight:900; }
-        #story-modal { width:min(48rem,calc(100% - 2rem)); max-height:calc(100dvh - 2rem); padding:0; border:0; border-radius:1.25rem; overflow-y:auto; }
+        #story-modal { width:min(34rem,calc(100% - 2rem)); max-height:calc(100dvh - 2rem); padding:0; border:0; border-radius:1.25rem; overflow-y:auto; }
         #story-modal::backdrop { background:rgba(0,0,0,.75); }
-        #story-cover { display:block; width:100%; max-height:28rem; object-fit:contain; background:#111a13; }
+        #story-cover { display:block; width:100%; height:auto; aspect-ratio:1; object-fit:cover; background:#111a13; }
         .story-copy { padding:1.5rem 2rem 2rem; }
         .story-copy h2 { margin:.35rem 0 1rem; font-size:clamp(1.5rem,4vw,2rem); font-weight:900; }
         .story-copy p { margin-top:.8rem; color:#4b5563; line-height:1.8; word-break:keep-all; }
+        #story-body p { white-space:pre-line; }
         #story-type { color:#28752d; }
         #story-close { position:sticky; top:1rem; float:right; z-index:2; width:2.75rem; height:2.75rem; margin:1rem 1rem -3.75rem 0; border-radius:50%; background:#fff; color:#1d1d1f; font-size:1.7rem; font-weight:700; box-shadow:0 2px 12px #0003; }
         .info-actions { display:flex; flex-wrap:wrap; gap:.75rem; margin-bottom:2.25rem; }
@@ -129,7 +130,7 @@
     </section>
     <main class="max-w-6xl mx-auto px-5 sm:px-8 pb-24">
         <div class="primary-tabs mt-12" role="tablist" aria-label="포트폴리오 분야">
-            <button id="tab-events" class="tab" role="tab" aria-selected="true" aria-controls="panel-events" tabindex="0">행사</button>
+            <button id="tab-events" class="tab" role="tab" aria-selected="true" aria-controls="panel-events" tabindex="0">체험형 팝업스토어 행사</button>
             <button id="tab-online" class="tab" role="tab" aria-selected="false" aria-controls="panel-online" tabindex="-1">온라인 콘텐츠</button>
             <button id="tab-magazine" class="tab is-coming" role="tab" aria-selected="false" aria-controls="panel-magazine" tabindex="-1">매거진 <span class="coming-label">준비중</span></button>
             <button id="tab-talkshow" class="tab is-coming" role="tab" aria-selected="false" aria-controls="panel-talkshow" tabindex="-1">토크쇼 <span class="coming-label">준비중</span></button>
@@ -227,8 +228,8 @@
             <span class="coming-state">준비중</span>
             <h2 class="mt-5 text-3xl sm:text-4xl font-black">SYDM 토크쇼</h2>
             <p class="coming-copy">2030 MZ세대와 5060 기성세대가 서로의 가치관과 삶의 경험을 나누는 토크쇼 콘텐츠를 기획하고 있습니다. 질문과 대화를 통해 세대 간 차이를 이해하고 교류하며, 그 간극을 좁혀가는 참여형 대화의 장을 준비 중입니다.</p>
-            <img src="/assets/portfolio/talkshow-concept.jpg" alt="2030과 5060 세대가 함께 대화하는 토크쇼 콘셉트 이미지" loading="lazy">
-            <p class="mt-3 text-sm text-gray-500">토크쇼 콘셉트를 보여주기 위해 제작한 이미지입니다.</p>
+            <img src="/assets/portfolio/talkshow-poster.jpg" alt="2030과 5060 세대가 함께 대화하는 SYDM 토크쇼 홍보 포스터" loading="lazy">
+            <p class="mt-3 text-sm text-gray-500">토크쇼 콘셉트를 보여주기 위해 제작한 홍보 포스터입니다.</p>
         </section>
     </main>
     <footer class="border-t border-gray-100 text-sm text-gray-500">
@@ -398,7 +399,7 @@
             cover.src = article.querySelector('img').src;
             cover.alt = article.querySelector('img').alt;
             const paragraph = document.createElement('p');
-            paragraph.textContent = narrative || article.querySelector('p:last-child').textContent;
+            paragraph.textContent = (narrative || article.querySelector('p:last-child').textContent).replace(/다\.\s*(?=\S)/g, '다.\n');
             document.getElementById('story-body').replaceChildren(paragraph);
             storyModal.scrollTop = 0;
             storyModal.showModal();
