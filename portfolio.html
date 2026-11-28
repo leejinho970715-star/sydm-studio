@@ -50,6 +50,30 @@
         .coming-copy span + span { margin-top:.3rem; }
         @media (min-width:1100px) { .coming-copy span { white-space:nowrap; } }
         .coming-panel .coming-state { display:inline-flex; padding:.55rem .95rem; border-radius:999px; background:#f5eccd; color:#765b20; font-weight:900; }
+        .coming-gallery { max-width:60rem; margin-top:1.5rem; }
+        .coming-gallery figure { min-width:0; margin:0; }
+        .coming-gallery button, .coming-panel .coming-gallery img { border-radius:10px; }
+        .coming-panel .coming-gallery img { width:100%; height:100%; max-width:none; aspect-ratio:1; object-fit:cover; }
+        .coming-gallery figcaption { margin-top:.65rem; color:#4b5563; font-size:.92rem; line-height:1.55; word-break:keep-all; }
+        .coming-subtitle { max-width:60rem; margin-top:2.5rem; font-size:1.35rem; font-weight:700; }
+        .magazine-reader { max-width:60rem; margin-top:1.5rem; padding:clamp(.75rem,2vw,1.5rem); border-radius:1rem; background:#e9ede6; }
+        .magazine-page { position:relative; display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); min-height:30rem; overflow:hidden; border-radius:8px; background:#fffdf6; box-shadow:0 10px 30px #14231422; }
+        .magazine-page[hidden] { display:none; }
+        .magazine-page.turning { animation:page-turn .35s ease; }
+        @keyframes page-turn { from { opacity:.35; transform:perspective(1000px) rotateY(-8deg) translateX(10px); } to { opacity:1; transform:perspective(1000px) rotateY(0) translateX(0); } }
+        .magazine-page-photo { min-height:100%; background:#e6e8df; }
+        .coming-panel .magazine-page-photo img { width:100%; height:100%; max-width:none; aspect-ratio:auto; object-fit:cover; border-radius:0; }
+        .magazine-page-copy { display:flex; flex-direction:column; justify-content:center; padding:clamp(1.5rem,3.5vw,3rem); }
+        .magazine-kicker { color:#357d39; font-size:.78rem; font-weight:700; letter-spacing:.2em; }
+        .magazine-page-copy h4 { margin:1.2rem 0 1.5rem; font-size:clamp(1.6rem,3vw,2.75rem); font-weight:900; line-height:1.3; word-break:keep-all; }
+        .magazine-page-copy p { margin-top:1rem; color:#384238; font-size:clamp(.95rem,1.4vw,1.1rem); line-height:1.85; word-break:keep-all; }
+        .magazine-page-number { margin-top:auto !important; padding-top:1.5rem; color:#357d39 !important; font-size:.85rem !important; font-weight:700; }
+        .magazine-controls { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-top:1rem; }
+        .magazine-controls button { min-width:6.25rem; min-height:2.75rem; padding:.6rem 1rem; border-radius:999px; background:#121212; color:#fff; font-weight:500; transition:transform .2s ease; }
+        .magazine-controls button:hover:not(:disabled) { transform:translateY(-2px); }
+        .magazine-controls button:disabled { opacity:.35; cursor:default; }
+        .magazine-controls button:focus-visible { outline:3px solid #4caf50; outline-offset:3px; }
+        #magazine-count { color:#3e5a41; font-weight:700; white-space:nowrap; }
         #story-modal { width:min(34rem,calc(100% - 2rem)); max-height:calc(100dvh - 2rem); padding:0; border:0; border-radius:1.25rem; overflow-y:auto; }
         #story-modal::backdrop { background:rgba(0,0,0,.75); }
         #story-cover { display:block; width:100%; height:auto; aspect-ratio:1; object-fit:cover; background:#111a13; }
@@ -118,6 +142,7 @@
         #modal-next { right: 1rem; top: 50%; transform: translateY(-50%); }
         @media (max-width: 800px) { .character-grid { grid-template-columns:1fr; } }
         @media (max-width: 640px) { .portfolio-hero { background-image:linear-gradient(90deg,rgba(2,8,4,.8),rgba(2,8,4,.54)),url('/assets/portfolio/portfolio-hero-bg.jpg'); background-position:62% center; } .gallery { gap: .5rem; } .gallery button { border-radius: .55rem; } .content-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem .75rem; } .story-copy { padding:1.25rem 1.25rem 1.75rem; } .coming-panel .coming-copy { font-size:1rem; } #lightbox { padding-left: .5rem; padding-right: .5rem; } #modal-prev { left: .5rem; } #modal-next { right: .5rem; } .booth-layout { grid-template-columns:1fr; } .booth-scroll { padding:1rem; } .booth-header, .booth-footer { padding:.75rem 1rem; } .booth-footer button { min-width:5.5rem; } .character-header, .character-scroll { padding:1rem; } .character-card { grid-template-columns:6.5rem minmax(0,1fr); gap:.75rem; padding:.75rem; } .character-card h3 { font-size:1.05rem; } }
+        @media (max-width:640px) { .coming-gallery { grid-template-columns:1fr; gap:1.5rem; } .magazine-page { grid-template-columns:1fr; } .magazine-page-photo { height:12rem; min-height:0; } .magazine-page-copy { min-height:23rem; padding:1.5rem; } .magazine-page-copy h4 { margin:.7rem 0; } .magazine-page-copy p { margin-top:.7rem; } .magazine-controls button { min-width:5rem; } }
     </style>
 </head>
 <body class="bg-white">
@@ -229,16 +254,49 @@
         <section id="panel-magazine" class="primary-panel coming-panel pt-10" role="tabpanel" aria-labelledby="tab-magazine" tabindex="0" hidden>
             <span class="coming-state">준비중</span>
             <h2 class="mt-5 text-3xl sm:text-4xl font-black">SYDM 2030 청년 트랜드 매거진</h2>
-            <p class="coming-copy"><span>2030 청년들의 가치관과 삶의 방식, 각자의 이야기와 사례를 풀어내고 담아내는 매거진을 기획하고 있습니다.</span><span>일과 생계, 관계, 취향과 선택처럼 지금 청년들이 실제로 마주하는 장면을 다양한 목소리로 기록할 예정입니다.</span></p>
+            <p class="coming-copy"><span>2030 청년들의 가치관과 삶의 방식, 각자의 이야기와 사례를 풀어내고 담아내는 매거진을 기획하고 있습니다.</span><span>일과 생계, 관계, 취향과 선택처럼 지금 청년들이 실제로 마주하는 장면을 다양한 목소리로 기록할 예정입니다.</span><span>한 호마다 하나의 질문을 정해 서로 다른 선택과 생활 방식을 나란히 보여주려 합니다.</span><span>인터뷰와 사진, 짧은 에세이를 통해 청년이 겪은 일과 생각의 변화를 담을 계획입니다.</span></p>
             <img src="/assets/portfolio/magazine-concept.jpg" alt="2030 청년의 일상과 시선을 담은 매거진 콘셉트 이미지" loading="lazy">
             <p class="mt-3 text-sm text-gray-500">매거진 콘셉트를 보여주기 위해 제작한 이미지입니다.</p>
+            <h3 class="coming-subtitle">표지와 지면 콘셉트</h3>
+            <div class="gallery coming-gallery" aria-label="매거진 표지와 지면 콘셉트 이미지">
+                <figure><button type="button" data-full="/assets/portfolio/magazine-cover-new.jpg" aria-label="매거진 표지 크게 보기"><img src="/assets/portfolio/magazine-cover-new.jpg" alt="청년의 일상을 주제로 한 SYDM 2030 매거진 표지" loading="lazy"></button><figcaption>지금, 우리가 사는 방식 · 표지 콘셉트</figcaption></figure>
+                <figure><button type="button" data-full="/assets/portfolio/magazine-spread-new.jpg" aria-label="매거진 펼친 지면 크게 보기"><img src="/assets/portfolio/magazine-spread-new.jpg" alt="일과 생활, 관계를 사진과 글로 보여주는 펼친 매거진 지면" loading="lazy"></button><figcaption>일과 생활의 장면을 모은 펼친 지면</figcaption></figure>
+                <figure><button type="button" data-full="/assets/portfolio/magazine-interview-new.jpg" aria-label="매거진 인터뷰 지면 크게 보기"><img src="/assets/portfolio/magazine-interview-new.jpg" alt="청년의 생각을 담은 인터뷰 지면 콘셉트" loading="lazy"></button><figcaption>청년의 목소리를 담는 인터뷰 지면</figcaption></figure>
+            </div>
+            <h3 class="coming-subtitle">페이지 넘겨 읽기</h3>
+            <p class="mt-2 text-gray-600">기획 중인 매거진의 방향을 보여주는 예시 지면입니다.</p>
+            <div class="magazine-reader" aria-label="매거진 예시 지면">
+                <article class="magazine-page" aria-label="매거진 1쪽">
+                    <div class="magazine-page-photo"><img src="/assets/portfolio/magazine-cover-new.jpg" alt="SYDM 2030 매거진 표지 콘셉트" loading="lazy"></div>
+                    <div class="magazine-page-copy"><span class="magazine-kicker">SYDM 2030 · ISSUE 01</span><h4>지금, 우리가<br>사는 방식</h4><p>어떤 하루를 살고 있나요? 청년의 일상을 하나의 답으로 묶기보다 서로 다른 속도와 선택을 함께 들여다봅니다.</p><p>일과 생계, 관계와 휴식 사이에서 각자가 만들어가는 삶의 모양을 기록하는 매거진을 준비하고 있습니다.</p><p class="magazine-page-number">01 / COVER</p></div>
+                </article>
+                <article class="magazine-page" aria-label="매거진 2쪽" hidden>
+                    <div class="magazine-page-photo"><img src="/assets/portfolio/magazine-spread-new.jpg" alt="다양한 청년의 생활을 담은 매거진 지면" loading="lazy"></div>
+                    <div class="magazine-page-copy"><span class="magazine-kicker">EDITOR'S NOTE</span><h4>하나의 세대,<br>서로 다른 하루</h4><p>같은 2030이라도 출근하는 시간과 쉬는 방법, 중요하게 여기는 가치는 모두 다릅니다.</p><p>누군가는 안정적인 일상을 찾고, 누군가는 새로운 일을 시작합니다. 이 지면은 그 차이를 있는 그대로 보여주려 합니다.</p><p class="magazine-page-number">02 / EDITORIAL</p></div>
+                </article>
+                <article class="magazine-page" aria-label="매거진 3쪽" hidden>
+                    <div class="magazine-page-photo"><img src="/assets/portfolio/magazine-interview-new.jpg" alt="인물 사진과 글이 함께 배치된 인터뷰 콘셉트 지면" loading="lazy"></div>
+                    <div class="magazine-page-copy"><span class="magazine-kicker">YOUTH VOICES</span><h4>일을 고르는<br>새로운 기준</h4><p>좋아하는 일과 생활을 지탱하는 일 사이에서 청년은 어떤 질문을 던질까요?</p><p>일의 이름이나 성과보다 하루의 리듬, 배울 기회, 지속할 수 있는 환경을 함께 이야기하는 인터뷰를 구상하고 있습니다.</p><p class="magazine-page-number">03 / INTERVIEW</p></div>
+                </article>
+                <article class="magazine-page" aria-label="매거진 4쪽" hidden>
+                    <div class="magazine-page-photo"><img src="/assets/portfolio/magazine-concept.jpg" alt="청년의 일상을 보여주는 매거진 콘셉트 이미지" loading="lazy"></div>
+                    <div class="magazine-page-copy"><span class="magazine-kicker">LIFE &amp; CHOICE</span><h4>나에게 맞는<br>속도를 찾는 일</h4><p>빠르게 결정해야 한다는 말 앞에서 잠시 멈추는 선택도 필요합니다.</p><p>어떤 길이 정답인지 단정하기보다, 지금의 조건에서 내가 지킬 수 있는 것과 바꾸고 싶은 것을 적어봅니다.</p><p>이 페이지는 각자의 속도를 비교하지 않고 이해하는 짧은 에세이의 예시입니다.</p><p class="magazine-page-number">04 / ESSAY</p></div>
+                </article>
+            </div>
+            <div class="magazine-controls" aria-label="매거진 페이지 이동"><button id="magazine-prev" type="button" aria-label="이전 매거진 페이지" disabled>← 이전</button><span id="magazine-count" aria-live="polite">1 / 4</span><button id="magazine-next" type="button" aria-label="다음 매거진 페이지">다음 →</button></div>
         </section>
         <section id="panel-talkshow" class="primary-panel coming-panel pt-10" role="tabpanel" aria-labelledby="tab-talkshow" tabindex="0" hidden>
             <span class="coming-state">준비중</span>
             <h2 class="mt-5 text-3xl sm:text-4xl font-black">SYDM 토크쇼</h2>
-            <p class="coming-copy"><span>2030 MZ세대와 5060 기성세대가 서로의 가치관과 삶의 경험을 나누는 토크쇼 콘텐츠를 기획하고 있습니다.</span><span>질문과 대화를 통해 세대 간 차이를 이해하고 교류하며, 그 간극을 좁혀가는 참여형 대화의 장을 준비 중입니다.</span></p>
+            <p class="coming-copy"><span>2030 MZ세대와 5060 기성세대가 서로의 가치관과 삶의 경험을 나누는 토크쇼 콘텐츠를 기획하고 있습니다.</span><span>질문과 대화를 통해 세대 간 차이를 이해하고 교류하며, 그 간극을 좁혀가는 참여형 대화의 장을 준비 중입니다.</span><span>일과 돈, 관계, 미래처럼 세대마다 다른 답을 가진 질문을 함께 나눌 예정입니다.</span><span>서로의 답을 평가하기보다 그 답을 만든 경험을 듣는 대화를 준비하고 있습니다.</span></p>
             <img src="/assets/portfolio/talkshow-poster.jpg" alt="2030과 5060 세대가 함께 대화하는 SYDM 토크쇼 홍보 포스터" loading="lazy">
             <p class="mt-3 text-sm text-gray-500">토크쇼 콘셉트를 보여주기 위해 제작한 홍보 포스터입니다.</p>
+            <h3 class="coming-subtitle">서로 다른 장면의 토크쇼 포스터</h3>
+            <div class="gallery coming-gallery" aria-label="토크쇼 포스터 콘셉트 이미지">
+                <figure><button type="button" data-full="/assets/portfolio/talkshow-conversation-new.jpg" aria-label="세대 간 대화 포스터 크게 보기"><img src="/assets/portfolio/talkshow-conversation-new.jpg" alt="청년과 기성세대가 마주 앉아 대화하는 토크쇼 포스터" loading="lazy"></button><figcaption>두 사람이 마주 앉아 서로의 생각을 듣는 장면</figcaption></figure>
+                <figure><button type="button" data-full="/assets/portfolio/talkshow-roundtable-new.jpg" aria-label="원탁 토크쇼 포스터 크게 보기"><img src="/assets/portfolio/talkshow-roundtable-new.jpg" alt="2030과 5060 참가자들이 둥근 테이블에서 함께 이야기하는 장면" loading="lazy"></button><figcaption>여러 세대가 한 테이블에서 질문을 나누는 장면</figcaption></figure>
+                <figure><button type="button" data-full="/assets/portfolio/talkshow-generations-new.jpg" aria-label="세대 공감 토크쇼 포스터 크게 보기"><img src="/assets/portfolio/talkshow-generations-new.jpg" alt="청년과 중장년 참가자가 웃으며 대화하는 토크쇼 포스터" loading="lazy"></button><figcaption>서로의 경험을 듣고 공감하는 장면</figcaption></figure>
+            </div>
         </section>
     </main>
     <footer class="border-t border-gray-100 text-sm text-gray-500">
@@ -567,6 +625,41 @@
             if (event.key === 'Escape') closeLightbox();
             if (event.key === 'ArrowLeft') showImage(currentIndex - 1);
             if (event.key === 'ArrowRight') showImage(currentIndex + 1);
+        });
+        const magazinePages = [...document.querySelectorAll('.magazine-page')];
+        const magazinePrev = document.getElementById('magazine-prev');
+        const magazineNext = document.getElementById('magazine-next');
+        let magazineIndex = 0;
+        function showMagazinePage(index) {
+            magazineIndex = Math.max(0, Math.min(index, magazinePages.length - 1));
+            magazinePages.forEach((page, pageIndex) => {
+                page.hidden = pageIndex !== magazineIndex;
+                page.classList.remove('turning');
+            });
+            const currentPage = magazinePages[magazineIndex];
+            void currentPage.offsetWidth;
+            currentPage.classList.add('turning');
+            document.getElementById('magazine-count').textContent = `${magazineIndex + 1} / ${magazinePages.length}`;
+            magazinePrev.disabled = magazineIndex === 0;
+            magazineNext.disabled = magazineIndex === magazinePages.length - 1;
+        }
+        magazinePrev.addEventListener('click', () => showMagazinePage(magazineIndex - 1));
+        magazineNext.addEventListener('click', () => showMagazinePage(magazineIndex + 1));
+        const magazineReader = document.querySelector('.magazine-reader');
+        let magazineTouchStartX = 0;
+        let magazineTouchStartY = 0;
+        magazineReader.addEventListener('touchstart', event => {
+            magazineTouchStartX = event.changedTouches[0].screenX;
+            magazineTouchStartY = event.changedTouches[0].screenY;
+        }, { passive:true });
+        magazineReader.addEventListener('touchend', event => {
+            const deltaX = event.changedTouches[0].screenX - magazineTouchStartX;
+            const deltaY = event.changedTouches[0].screenY - magazineTouchStartY;
+            if (Math.abs(deltaX) > 55 && Math.abs(deltaX) > Math.abs(deltaY) * 1.3) showMagazinePage(magazineIndex + (deltaX < 0 ? 1 : -1));
+        }, { passive:true });
+        document.getElementById('panel-magazine').addEventListener('keydown', event => {
+            if (event.key === 'ArrowLeft' && magazineIndex > 0) { event.preventDefault(); showMagazinePage(magazineIndex - 1); }
+            if (event.key === 'ArrowRight' && magazineIndex < magazinePages.length - 1) { event.preventDefault(); showMagazinePage(magazineIndex + 1); }
         });
     </script>
 </body>
