@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="SYDM STUDIO 포트폴리오. 체험형 행사와 청년의 삶을 다룬 온라인 콘텐츠, 준비 중인 2030 청년 트렌드 매거진과 세대 공감 토크쇼를 만나보세요.">
+    <meta name="description" content="SYDM STUDIO 포트폴리오. 체험형 행사와 준비 중인 온라인 콘텐츠 콘셉트, 2030 청년 트렌드 매거진과 세대 공감 토크쇼를 만나보세요.">
     <link rel="canonical" href="https://sydmstudio.vercel.app/portfolio.html">
     <link rel="icon" href="/favicon.png" type="image/png">
     <title>PORTFOLIO | SYDM STUDIO</title>
@@ -140,7 +140,7 @@
     <main class="max-w-6xl mx-auto px-5 sm:px-8 pb-24">
         <div class="primary-tabs mt-12" role="tablist" aria-label="포트폴리오 분야">
             <button id="tab-events" class="tab" role="tab" aria-selected="true" aria-controls="panel-events" tabindex="0">체험형 팝업스토어 행사</button>
-            <button id="tab-online" class="tab" role="tab" aria-selected="false" aria-controls="panel-online" tabindex="-1">온라인 콘텐츠</button>
+            <button id="tab-online" class="tab is-coming" role="tab" aria-selected="false" aria-controls="panel-online" tabindex="-1">온라인 콘텐츠 <span class="coming-label">준비중</span></button>
             <button id="tab-magazine" class="tab is-coming" role="tab" aria-selected="false" aria-controls="panel-magazine" tabindex="-1">매거진 <span class="coming-label">준비중</span></button>
             <button id="tab-talkshow" class="tab is-coming" role="tab" aria-selected="false" aria-controls="panel-talkshow" tabindex="-1">토크쇼 <span class="coming-label">준비중</span></button>
         </div>
@@ -201,7 +201,7 @@
         </section>
         <section id="panel-online" role="tabpanel" aria-labelledby="tab-online" tabindex="0" class="primary-panel pt-10" hidden>
             <h2 class="text-3xl sm:text-4xl font-black">온라인 콘텐츠</h2>
-            <p class="mt-4 mb-5 text-gray-600 leading-relaxed text-base sm:text-lg">온라인 콘텐츠는 2030 한국 청년들의 취업·생계·관계 이야기를 버츄얼 캐릭터와 AI 영화·드라마의 액션·판타지 서사로 풀어낸 작품입니다.<br>각 작품의 콘셉트와 캐릭터를 썸네일로 소개합니다.</p>
+            <p class="mt-4 mb-5 text-gray-600 leading-relaxed text-base sm:text-lg">온라인 콘텐츠는 2030 한국 청년들의 취업·생계·관계 이야기를 버츄얼 캐릭터와 AI 영화·드라마의 액션·판타지 서사로 풀어내기 위해 준비 중입니다.<br>아래 썸네일과 스토리는 기획 단계의 콘셉트 예시입니다.</p>
             <div class="info-actions"><button type="button" class="detail-trigger" data-detail="online" aria-haspopup="dialog">온라인 콘텐츠 소개</button><button id="character-trigger" type="button" class="character-trigger" aria-haspopup="dialog" aria-controls="character-modal">캐릭터 타입 소개</button></div>
             <div class="secondary-tabs" role="tablist" aria-label="온라인 콘텐츠 종류">
                 <button id="tab-virtual" class="tab" role="tab" aria-selected="true" aria-controls="panel-virtual" tabindex="0">AI 버츄얼</button>
@@ -289,9 +289,9 @@
     <template id="detail-online">
         <img class="detail-cover" src="/assets/portfolio/online-content/online-intro-cover.jpg" alt="현실과 판타지 세계를 잇는 세 명의 버츄얼 캐릭터">
         <div class="detail-copy">
-            <h2>온라인 콘텐츠</h2>
-            <p>청년의 취업·생계·관계 문제를 추격전, 평행세계, 판타지, 역동적인 전투 같은 서사로 바꾼 행위 예술형 온라인 콘텐츠입니다.</p>
-            <p>버츄얼 캐릭터 콘텐츠와 AI 영화·드라마의 형식으로 2030 한국 청년의 현실적인 삶의 이야기를 풀어냅니다.</p>
+            <h2>온라인 콘텐츠 · 준비중</h2>
+            <p>청년의 취업·생계·관계 문제를 추격전, 평행세계, 판타지, 역동적인 전투 같은 서사로 바꾸는 행위 예술형 온라인 콘텐츠를 기획하고 있습니다.</p>
+            <p>버츄얼 캐릭터와 AI 영화·드라마의 형식으로 2030 한국 청년의 현실적인 삶을 표현할 예정입니다. 현재 소개된 이미지와 스토리는 제작 방향을 보여주는 콘셉트 예시입니다.</p>
         </div>
     </template>
     <dialog id="detail-modal" aria-label="행사 자세히 보기">
