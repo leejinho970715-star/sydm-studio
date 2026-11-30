@@ -12,6 +12,7 @@
         @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Montserrat:wght@700;900&display=swap');
         body { font-family: 'Noto Sans KR', sans-serif; color: #1d1d1f; }
         .brand img { display:block; width:172px; height:auto; }
+        @media (max-width:640px) { .brand img { width:clamp(100px,30vw,130px); } }
         .portfolio-hero { background-color:#06100a; background-image:linear-gradient(90deg,rgba(2,8,4,.4),rgba(2,8,4,.03) 70%),url('/assets/portfolio/portfolio-hero-bg.jpg'); background-position:center; background-size:cover; background-repeat:no-repeat; color:#fff; }
         .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
         .gallery button { display: block; width: 100%; aspect-ratio: 1; overflow: hidden; border-radius: 1rem; background: #f3f4f6; }
@@ -147,13 +148,14 @@
         @media (max-width: 640px) { .portfolio-hero { background-image:linear-gradient(90deg,rgba(2,8,4,.8),rgba(2,8,4,.54)),url('/assets/portfolio/portfolio-hero-bg.jpg'); background-position:62% center; } .gallery { gap: .5rem; } .gallery button { border-radius: .55rem; } .content-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem .75rem; } .story-copy { padding:1.25rem 1.25rem 1.75rem; } .coming-panel .coming-copy { font-size:1rem; } #lightbox { padding-left: .5rem; padding-right: .5rem; } #modal-prev { left: .5rem; } #modal-next { right: .5rem; } .booth-layout { grid-template-columns:1fr; } .booth-scroll { padding:1rem; } .booth-header, .booth-footer { padding:.75rem 1rem; } .booth-footer button { min-width:5.5rem; } .character-header, .character-scroll { padding:1rem; } .character-card { grid-template-columns:6.5rem minmax(0,1fr); gap:.75rem; padding:.75rem; } .character-card h3 { font-size:1.05rem; } }
         @media (max-width:640px) { .coming-gallery { grid-template-columns:1fr; gap:1.5rem; } .magazine-page { grid-template-columns:1fr; } .magazine-page-photo { height:auto; min-height:0; } .coming-panel .magazine-page-photo img { height:auto; object-fit:contain; } .magazine-page-copy { min-height:23rem; padding:1.5rem; } .magazine-page-copy h4 { margin:.7rem 0; } .magazine-page-copy p { margin-top:.7rem; } .magazine-controls button { min-width:5rem; } }
     </style>
+    <link rel="stylesheet" href="/assets/white-paper.css">
 </head>
 <body class="bg-white">
     <header class="sticky top-0 z-30 border-b border-gray-100 bg-white/95 backdrop-blur-md">
         <div class="max-w-6xl mx-auto px-5 sm:px-8 py-5 flex items-center justify-between gap-4">
             <a href="/" class="brand" aria-label="SYDM STUDIO 홈"><img src="/assets/brand/sydm-logo.png" alt="SYDM STUDIO"></a>
-            <nav aria-label="주 메뉴" class="flex items-center gap-5 sm:gap-8 text-sm font-bold">
-                <a href="/">HOME</a><a href="/portfolio.html" class="text-green-700" aria-current="page">PORTFOLIO</a>
+            <nav aria-label="주 메뉴" class="flex items-center gap-3 sm:gap-8 text-xs sm:text-sm font-bold">
+                <a href="/" class="hidden sm:inline">HOME</a><a href="/portfolio.html" class="text-green-700" aria-current="page">PORTFOLIO</a><button type="button" data-white-paper-open aria-haspopup="dialog" aria-controls="white-paper-modal">WHITE PAPER</button>
             </nav>
         </div>
     </header>
@@ -381,6 +383,14 @@
             <p>버츄얼 캐릭터와 AI 영화·드라마의 형식으로 2030 한국 청년의 현실적인 삶을 표현할 예정입니다. 현재 소개된 이미지와 스토리는 제작 방향을 보여주는 콘셉트 예시입니다.</p>
         </div>
     </template>
+    <dialog id="white-paper-modal" aria-labelledby="white-paper-title">
+        <div class="white-paper-frame">
+            <div class="white-paper-head"><div><p class="white-paper-eyebrow">SYDM STUDIO · WHITE PAPER</p><h2 id="white-paper-title">사업 소개 백서</h2></div><small>공간 · 기획 · 전시 · 팝업 · 콘텐츠</small></div>
+            <div class="white-paper-scroll" tabindex="0"><article id="white-paper-content" class="white-paper-content"><p>백서를 불러오는 중입니다.</p></article></div>
+            <p class="white-paper-hint">스크롤하여 읽어보세요 · 아무 곳이나 클릭하거나 Esc를 누르면 닫힙니다.</p>
+        </div>
+    </dialog>
+
     <dialog id="detail-modal" aria-label="행사 자세히 보기">
         <button id="detail-close" type="button" aria-label="소개 닫기">&times;</button>
         <div id="detail-content"></div>
@@ -691,5 +701,7 @@
             if (event.key === 'ArrowRight' && magazineIndex < magazinePages.length - 1) { event.preventDefault(); showMagazinePage(magazineIndex + 1); }
         });
     </script>
+    <script src="/assets/vendor/marked.umd.js"></script>
+    <script src="/assets/white-paper.js"></script>
 </body>
 </html>

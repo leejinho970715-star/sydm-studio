@@ -194,6 +194,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="/assets/white-paper.css">
 </head>
 
 <body class="antialiased">
@@ -202,18 +203,19 @@
     <header class="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b border-gray-100">
         <div class="container mx-auto px-6 py-4 flex justify-between items-center">
             <a href="/" aria-label="SYDM STUDIO 홈"><img class="brand-logo" src="/assets/brand/sydm-logo.png" alt="SYDM STUDIO"></a>
-            <nav class="hidden md:flex space-x-12 font-medium text-sm tracking-tighter">
+            <nav class="hidden lg:flex gap-6 xl:gap-10 font-medium text-sm tracking-tighter">
                 <a href="#about" class="nav-link">ABOUT</a>
                 <a href="#philosophy" class="nav-link">PHILOSOPHY</a>
                 <a href="#identity" class="nav-link">IDENTITY</a>
                 <a href="/portfolio.html" class="nav-link">PORTFOLIO</a>
+                <button type="button" class="nav-link" data-white-paper-open aria-haspopup="dialog" aria-controls="white-paper-modal">WHITE PAPER</button>
                 <a href="#contact" class="nav-link sydm-text-green font-bold">CONTACT</a>
             </nav>
-            <button id="mobile-menu-toggle" type="button" class="md:hidden text-2xl p-2" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+            <button id="mobile-menu-toggle" type="button" class="lg:hidden text-2xl p-2" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
         </div>
-        <nav id="mobile-menu" class="hidden md:hidden border-t border-gray-100 bg-white px-6 py-5" aria-label="모바일 메뉴">
+        <nav id="mobile-menu" class="hidden lg:hidden border-t border-gray-100 bg-white px-6 py-5" aria-label="모바일 메뉴">
             <div class="flex flex-col gap-5 text-sm font-bold">
-                <a href="#about">ABOUT</a><a href="#philosophy">PHILOSOPHY</a><a href="#identity">IDENTITY</a><a href="/portfolio.html">PORTFOLIO</a><a href="#contact">CONTACT</a>
+                <a href="#about">ABOUT</a><a href="#philosophy">PHILOSOPHY</a><a href="#identity">IDENTITY</a><a href="/portfolio.html">PORTFOLIO</a><button type="button" class="text-left" data-white-paper-open aria-haspopup="dialog" aria-controls="white-paper-modal">WHITE PAPER</button><a href="#contact">CONTACT</a>
             </div>
         </nav>
     </header>
@@ -493,6 +495,14 @@
         </div>
     </footer>
 
+    <dialog id="white-paper-modal" aria-labelledby="white-paper-title">
+        <div class="white-paper-frame">
+            <div class="white-paper-head"><div><p class="white-paper-eyebrow">SYDM STUDIO · WHITE PAPER</p><h2 id="white-paper-title">사업 소개 백서</h2></div><small>공간 · 기획 · 전시 · 팝업 · 콘텐츠</small></div>
+            <div class="white-paper-scroll" tabindex="0"><article id="white-paper-content" class="white-paper-content"><p>백서를 불러오는 중입니다.</p></article></div>
+            <p class="white-paper-hint">스크롤하여 읽어보세요 · 아무 곳이나 클릭하거나 Esc를 누르면 닫힙니다.</p>
+        </div>
+    </dialog>
+
     <script>
         // 스크롤 시 요소 나타나기 효과 (Intersection Observer)
         const observerOptions = {
@@ -542,6 +552,8 @@
             });
         });
     </script>
+    <script src="/assets/vendor/marked.umd.js"></script>
+    <script src="/assets/white-paper.js"></script>
 </body>
 
 </html>
