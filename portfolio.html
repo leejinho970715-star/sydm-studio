@@ -56,6 +56,11 @@
         .coming-panel .coming-gallery img { width:100%; height:100%; max-width:none; aspect-ratio:1; object-fit:cover; }
         .coming-gallery figcaption { margin-top:.65rem; color:#4b5563; font-size:.92rem; line-height:1.55; word-break:keep-all; }
         .coming-subtitle { max-width:60rem; margin-top:2.5rem; font-size:1.35rem; font-weight:700; }
+        .solarium-visuals { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; max-width:60rem; margin:1.5rem 0 2.5rem; }
+        .solarium-visuals figure { margin:0; }
+        .coming-panel .solarium-visuals img { width:100%; height:auto; max-width:none; aspect-ratio:auto; object-fit:contain; border-radius:10px; }
+        .solarium-visuals figcaption { margin-top:.65rem; color:#4b5563; font-size:.92rem; line-height:1.55; }
+        @media (max-width:640px) { .solarium-visuals { grid-template-columns:1fr; } }
         .magazine-reader { max-width:60rem; margin-top:1.5rem; padding:clamp(.75rem,2vw,1.5rem); border-radius:1rem; background:#e9ede6; }
         .magazine-page { position:relative; display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); min-height:30rem; overflow:hidden; border-radius:8px; background:#fffdf6; box-shadow:0 10px 30px #14231422; }
         .magazine-page[hidden] { display:none; }
@@ -89,6 +94,7 @@
         #story-close { position:sticky; top:1rem; float:right; z-index:2; width:2.75rem; height:2.75rem; margin:1rem 1rem -3.75rem 0; border-radius:50%; background:#fff; color:#1d1d1f; font-size:1.7rem; font-weight:700; box-shadow:0 2px 12px #0003; }
         .info-actions { display:flex; flex-wrap:wrap; gap:.75rem; margin-bottom:2.25rem; }
         .detail-trigger, .booth-trigger, .character-trigger { display: inline-flex; align-items: center; justify-content: center; width: 170px; height: 51px; padding: .85rem 1.35rem; border-radius: 999px; font-weight: 700; white-space: nowrap; }
+        .solarium-pdf-trigger { padding-left:.45rem; padding-right:.45rem; }
         .detail-trigger { background: #4caf50; color: #fff; transition:transform .25s ease, background .25s ease, box-shadow .25s ease; }
         .detail-trigger:hover { background: #388e3c; transform:scale(1.05); box-shadow:0 16px 30px rgba(0,0,0,.16); }
         .booth-trigger, .character-trigger { color:#fff; background:#121212; box-shadow:0 12px 24px rgba(0,0,0,.16); transition:transform .25s ease, background .25s ease, box-shadow .25s ease; }
@@ -320,6 +326,10 @@
             <span class="coming-state">준비중</span>
             <h2 class="mt-5 text-3xl sm:text-4xl font-black">SYDM 토크쇼</h2>
             <p class="coming-copy"><span>2030 MZ세대와 5060 기성세대가 서로의 가치관과 삶의 경험을 나누는 토크쇼 콘텐츠를 기획하고 있습니다.</span><span>질문과 대화를 통해 세대 간 차이를 이해하고 교류하며, 그 간극을 좁혀가는 참여형 대화의 장을 준비 중입니다.</span><span>일과 돈, 관계, 미래처럼 세대마다 다른 답을 가진 질문을 함께 나눌 예정입니다.</span><span>서로의 답을 평가하기보다 그 답을 만든 경험을 듣는 대화를 준비하고 있습니다.</span></p>
+            <h3 class="coming-subtitle">특별 이벤트 · 솔라리움</h3>
+            <p class="coming-copy"><span>토크쇼의 시작에는 처음 만나는 2030 청년들이 이미지 카드로 서로를 알아가는 아이스브레이킹 시간을 기획하고 있습니다.</span><span>상대의 첫인상에 어울리는 사진을 고르고, 왜 그 사진을 골랐는지 나누며 대화의 문을 엽니다.</span><span>서로 다른 해석을 듣는 과정에서 낯선 사람의 생각과 감정을 조금 더 편안하게 만날 수 있습니다.</span></p>
+            <div class="info-actions"><a class="detail-trigger solarium-pdf-trigger" href="/assets/portfolio/solarium-cards.pdf?v=20261201" target="_blank" rel="noopener noreferrer" type="application/pdf" aria-label="솔라리움 이미지 PDF 새 탭에서 보기">솔라리움 이미지 보기</a></div>
+            <div class="solarium-visuals" aria-label="솔라리움 활동 이미지"><figure><img src="/assets/portfolio/solarium-activity.jpg" alt="처음 만난 청년들이 사진 카드를 고르며 첫인상을 이야기하는 모습" loading="lazy"><figcaption>사진을 고르고 첫인상의 이유를 나누는 아이스브레이킹</figcaption></figure><figure><img src="/assets/portfolio/solarium-banner.jpg" alt="검정과 연두색 빛 아래 펼쳐진 다양한 솔라리움 이미지 카드" loading="lazy"><figcaption>서로 다른 인상을 상징하는 솔라리움 이미지 카드</figcaption></figure></div>
             <img src="/assets/portfolio/talkshow-poster.jpg" alt="2030과 5060 세대가 함께 대화하는 SYDM 토크쇼 홍보 포스터" loading="lazy">
             <p class="mt-3 text-sm text-gray-500">토크쇼 콘셉트를 보여주기 위해 제작한 홍보 포스터입니다.</p>
             <h3 class="coming-subtitle">서로 다른 장면의 토크쇼 포스터</h3>
