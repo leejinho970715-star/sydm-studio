@@ -58,7 +58,7 @@
         .coming-subtitle { max-width:60rem; margin-top:2.5rem; font-size:1.35rem; font-weight:700; }
         .solarium-visuals { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; max-width:60rem; margin:1.5rem 0 2.5rem; }
         .solarium-visuals figure { margin:0; }
-        .coming-panel .solarium-visuals img { width:100%; height:auto; max-width:none; aspect-ratio:auto; object-fit:contain; border-radius:10px; }
+        .coming-panel .solarium-visuals img { width:100%; height:auto; max-width:none; aspect-ratio:4/3; object-fit:cover; border-radius:10px; }
         .solarium-visuals figcaption { margin-top:.65rem; color:#4b5563; font-size:.92rem; line-height:1.55; }
         @media (max-width:640px) { .solarium-visuals { grid-template-columns:1fr; } }
         .magazine-reader { max-width:60rem; margin-top:1.5rem; padding:clamp(.75rem,2vw,1.5rem); border-radius:1rem; background:#e9ede6; }
@@ -94,7 +94,7 @@
         #story-close { position:sticky; top:1rem; float:right; z-index:2; width:2.75rem; height:2.75rem; margin:1rem 1rem -3.75rem 0; border-radius:50%; background:#fff; color:#1d1d1f; font-size:1.7rem; font-weight:700; box-shadow:0 2px 12px #0003; }
         .info-actions { display:flex; flex-wrap:wrap; gap:.75rem; margin-bottom:2.25rem; }
         .detail-trigger, .booth-trigger, .character-trigger { display: inline-flex; align-items: center; justify-content: center; width: 170px; height: 51px; padding: .85rem 1.35rem; border-radius: 999px; font-weight: 700; white-space: nowrap; }
-        .solarium-pdf-trigger { padding-left:.45rem; padding-right:.45rem; }
+        .solarium-pdf-trigger { width:220px; }
         .detail-trigger { background: #4caf50; color: #fff; transition:transform .25s ease, background .25s ease, box-shadow .25s ease; }
         .detail-trigger:hover { background: #388e3c; transform:scale(1.05); box-shadow:0 16px 30px rgba(0,0,0,.16); }
         .booth-trigger, .character-trigger { color:#fff; background:#121212; box-shadow:0 12px 24px rgba(0,0,0,.16); transition:transform .25s ease, background .25s ease, box-shadow .25s ease; }
