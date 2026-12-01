@@ -34,7 +34,7 @@ GREEN = colors.HexColor("#4a8b4b")
 LIME = colors.HexColor("#b6da8d")
 PAPER = colors.HexColor("#f6f6f0")
 MUTED = colors.HexColor("#526459")
-HAIR = colors.HexColor("#cbd6c8")
+HAIR = colors.HexColor("#c9dbae")
 
 styles = {
     "body": ParagraphStyle("body", fontName="Malgun", fontSize=10.8, leading=17.8, textColor=DARK, wordWrap="CJK"),
@@ -135,7 +135,7 @@ def draw_editorial(c, page_number):
         y = paragraph(c, p, 43, y, W - 86, "intro") - 30
     if y < 130:
         raise ValueError(f"Editorial text overflow: {y}")
-    c.setFillColor(colors.HexColor("#e5eee1"))
+    c.setFillColor(colors.HexColor("#e7f2ce"))
     c.roundRect(42, 90, W - 84, 55, 10, fill=1, stroke=0)
     text(c, "좋아하는 것을 묻는 일은, 살아가는 방식을 묻는 일이다.", 60, 111, 13, "MalgunBold", GREEN)
     c.showPage()
@@ -178,7 +178,7 @@ def draw_data(c, page_number):
 def draw_chapter(c, page_number, ci, chapter):
     page_base(c, page_number, f"SYDM STUDIO / CHAPTER {ci:02d}")
     text(c, f"CHAPTER {ci:02d}  /  {chapter['kicker']}", 45, 771, 11, "MalgunBold", GREEN)
-    text(c, f"{ci:02d}", 34, 542, 170, "MalgunBold", colors.HexColor("#dce7d5"))
+    text(c, f"{ci:02d}", 34, 542, 170, "MalgunBold", colors.HexColor("#deedba"))
     text(c, chapter["title"], 45, 485, 31, "MalgunBold", DARK)
     c.setFillColor(GREEN)
     c.rect(45, 454, 74, 4, stroke=0, fill=1)
@@ -225,7 +225,7 @@ def draw_story(c, page_number, ci, si, story, story_number):
     if reality_bottom < 159:
         raise ValueError(f"Story {story_number} lower text overflow: {reality_bottom}")
 
-    c.setFillColor(colors.HexColor("#e4eee0"))
+    c.setFillColor(colors.HexColor("#e7f2ce"))
     c.roundRect(42, 72, W - 84, 67, 9, stroke=0, fill=1)
     text(c, "INTERVIEW QUESTION", 57, 118, 8.5, "MalgunBold", GREEN)
     q_bottom = paragraph(c, story["question"], 57, 109, W - 114, "question")
