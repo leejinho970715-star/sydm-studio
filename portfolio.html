@@ -158,6 +158,34 @@
         @media (max-width:640px) { .coming-gallery { grid-template-columns:1fr; gap:1.5rem; } .magazine-page { grid-template-columns:1fr; } .magazine-page-photo { height:auto; min-height:0; } .coming-panel .magazine-page-photo img { height:auto; object-fit:contain; } .magazine-page-copy { min-height:23rem; padding:1.5rem; } .magazine-page-copy h4 { margin:.7rem 0; } .magazine-page-copy p { margin-top:.7rem; } .magazine-controls button { min-width:5rem; } }
     </style>
     <link rel="stylesheet" href="/assets/white-paper.css">
+    <link rel="stylesheet" href="/assets/portfolio/talk-formats.css">
+    <style>
+      .talk-intro{margin:14px 0 24px;color:#536057;line-height:1.75;word-break:keep-all}
+      .talk-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 18px;margin-bottom:52px}
+      .talk-card{display:flex;flex-direction:column;align-items:stretch;background:white;text-align:left;border:1px solid #dce4de;border-radius:14px;overflow:hidden;transition:border-color .2s;cursor:pointer}
+      .talk-card:hover,.talk-card:focus-visible{border-color:#228043}
+      .talk-frame{position:relative;display:block;aspect-ratio:2.25;isolation:isolate;background:#182b24;overflow:hidden}
+      .talk-frame::before{content:"";position:absolute;inset:-1%;background-size:200% 300%;background-position:var(--pos);transition:transform .35s}
+      .talk-card:hover .talk-frame::before{transform:scale(1.04)}
+      .talk-frame b{position:absolute;left:14px;top:14px;padding:5px 10px;background:#081810;color:#beffcd;font-size:12px;letter-spacing:.03em}
+      .talk-body{display:block;padding:20px}
+      .talk-title{display:flex;gap:6px;align-items:center;justify-content:space-between;font-weight:900;line-height:1.25;font-size:clamp(17px,1.38vw,23px);letter-spacing:-.035em}
+      .talk-title i{flex:none;font-style:normal;color:#24743b}
+      .talk-blurb{display:block;margin-top:12px;font-size:15px;line-height:1.7;word-break:keep-all;color:#505954}
+      .talk-modal{position:fixed;inset:0;margin:auto;width:min(640px,calc(100% - 28px));max-height:88dvh;border:none;border-radius:16px;background:white;color:#172119;padding:0;overflow:auto;overscroll-behavior:contain}
+      .talk-modal::backdrop{background:rgba(3,12,7,.76)}
+      body:has(.talk-modal[open]){overflow:hidden}
+      .talk-modal form{position:sticky;top:12px;z-index:2;height:0;display:flex;justify-content:flex-end;margin-right:12px}
+      .talk-modal button{width:42px;height:42px;background:#0d1b15;color:white;font-size:26px;line-height:1;border-radius:50%}
+      .talk-detail{padding:clamp(20px,4vw,34px);word-break:keep-all}
+      .talk-detail small{color:#206b34;font-weight:700}
+      .talk-detail h3{font-weight:900;font-size:clamp(22px,4vw,32px);letter-spacing:-.04em}
+      .talk-detail h4{font-size:18px;font-weight:800;margin:22px 0 6px}
+      .talk-detail p{line-height:1.8;color:#414c44;margin-top:8px}
+      @media(max-width:1120px){.talk-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+      @media(max-width:680px){.talk-list{grid-template-columns:1fr;gap:16px}}
+      @media(prefers-reduced-motion:reduce){.talk-frame::before{transition:none}}
+    </style>
 </head>
 <body class="bg-white">
     <header class="sticky top-0 z-30 border-b border-gray-100 bg-white/95 backdrop-blur-md">
@@ -328,6 +356,34 @@
         <section id="panel-talkshow" class="primary-panel coming-panel pt-10" role="tabpanel" aria-labelledby="tab-talkshow" tabindex="0" hidden>
             <span class="coming-state">준비중</span>
             <h2 class="mt-5 text-3xl sm:text-4xl font-black">SYDM 토크쇼</h2>
+            <p class="talk-intro">같은 질문에도 세대마다 다른 답이 돌아옵니다. 그 차이를 대화로 풀어갈 여섯 가지 콘텐츠를 기획 중입니다.</p>
+            <div class="talk-list">
+                <button class="talk-card" type="button" aria-haspopup="dialog" aria-controls="talk-0">
+                    <span class="talk-frame" style="--pos:0% 0%"><b>숏 토크쇼</b></span>
+                    <span class="talk-body"><span class="talk-title">AFTER HOURS TALK<i aria-hidden="true">↗</i></span><span class="talk-blurb">퇴근 후 단골집에 모인 두 사람. 마지막 한 입을 두고 나눈 농담에서 서로의 말투와 관계가 드러납니다.</span></span>
+                </button>
+                <button class="talk-card" type="button" aria-haspopup="dialog" aria-controls="talk-1">
+                    <span class="talk-frame" style="--pos:100% 0%"><b>단편영화</b></span>
+                    <span class="talk-body"><span class="talk-title">ONE SCENE FILM<i aria-hidden="true">↗</i></span><span class="talk-blurb">버스를 탈까, 한 대 더 보낼까. 한 사람이 결정을 내리는 짧은 순간을 한 장면에 담습니다.</span></span>
+                </button>
+                <button class="talk-card" type="button" aria-haspopup="dialog" aria-controls="talk-2">
+                    <span class="talk-frame" style="--pos:0% 50%"><b>웹 예능</b></span>
+                    <span class="talk-body"><span class="talk-title">HUMAN INDEX<i aria-hidden="true">↗</i></span><span class="talk-blurb">가방 속 물건부터 자주 쓰는 말까지, 한 사람의 취향과 습관을 모아 인물 도감 한 페이지를 완성합니다.</span></span>
+                </button>
+                <button class="talk-card" type="button" aria-haspopup="dialog" aria-controls="talk-3">
+                    <span class="talk-frame" style="--pos:100% 50%"><b>인터뷰</b></span>
+                    <span class="talk-body"><span class="talk-title">RAW INTERVIEW<i aria-hidden="true">↗</i></span><span class="talk-blurb">답을 고르느라 멈춘 몇 초도 그대로 남깁니다. 표정과 호흡을 따라가며 미리 준비한 소개 너머의 이야기를 듣습니다.</span></span>
+                </button>
+                <button class="talk-card" type="button" aria-haspopup="dialog" aria-controls="talk-4">
+                    <span class="talk-frame" style="--pos:0% 100%"><b>브랜드 협업</b></span>
+                    <span class="talk-body"><span class="talk-title">BRAND CHARACTER<i aria-hidden="true">↗</i></span><span class="talk-blurb">브랜드를 한 사람으로 상상합니다. 어떤 옷을 입고 누구에게 먼저 말을 걸지, 하루의 장면으로 보여 줍니다.</span></span>
+                </button>
+                <button class="talk-card" type="button" aria-haspopup="dialog" aria-controls="talk-5">
+                    <span class="talk-frame" style="--pos:100% 100%"><b>일상 시뮬레이션</b></span>
+                    <span class="talk-body"><span class="talk-title">GAME PRODUCTION<i aria-hidden="true">↗</i></span><span class="talk-blurb">같은 골목, 같은 사건을 서로 다른 사람의 입장에서 플레이합니다. 선택에 따라 달라지는 하루가 토크의 주제가 됩니다.</span></span>
+                </button>
+            </div>
+            <h3 class="coming-subtitle">세대 공감 토크쇼</h3>
             <p class="coming-copy"><span>2030 MZ세대와 5060 기성세대가 서로의 가치관과 삶의 경험을 나누는 토크쇼 콘텐츠를 기획하고 있습니다.</span><span>질문과 대화를 통해 세대 간 차이를 이해하고 교류하며, 그 간극을 좁혀가는 참여형 대화의 장을 준비 중입니다.</span><span>일과 돈, 관계, 미래처럼 세대마다 다른 답을 가진 질문을 함께 나눌 예정입니다.</span><span>서로의 답을 평가하기보다 그 답을 만든 경험을 듣는 대화를 준비하고 있습니다.</span></p>
             <h3 class="coming-subtitle">특별 이벤트 · 솔라리움</h3>
             <p class="coming-copy"><span>토크쇼의 시작에는 처음 만나는 2030 청년들이 이미지 카드로 서로를 알아가는 아이스브레이킹 시간을 기획하고 있습니다.</span><span>상대의 첫인상에 어울리는 사진을 고르고, 왜 그 사진을 골랐는지 나누며 대화의 문을 엽니다.</span><span>서로 다른 해석을 듣는 과정에서 낯선 사람의 생각과 감정을 조금 더 편안하게 만날 수 있습니다.</span></p>
@@ -722,5 +778,110 @@
     </script>
     <script src="/assets/vendor/marked.umd.js"></script>
     <script src="/assets/white-paper.js"></script>
+    <dialog class="talk-modal" id="talk-0" aria-labelledby="talk-title-0" lang="ko">
+        <form method="dialog"><button type="submit" aria-label="닫기" autofocus>×</button></form>
+        <span class="talk-frame" aria-hidden="true" style="--pos:0% 0%"></span>
+        <div class="talk-detail">
+            <small>숏 토크쇼 · 기획안 · 3~5분</small>
+            <h3 id="talk-title-0">AFTER HOURS TALK</h3>
+            <p>퇴근 후 단골집에 모인 두 사람. 마지막 한 입을 두고 나눈 농담에서 서로의 말투와 관계가 드러납니다.</p>
+            <h4>예시 에피소드 · 퇴사 얘기는 왜 꼭 막차 직전에 할까?</h4>
+            <p>이직을 고민하는 29살 디자이너와 첫 직장을 20년 다닌 선배가 한 테이블에 앉습니다. 둘은 지금껏 쓰고도 보내지 못한 메시지를 하나씩 꺼냅니다.</p>
+            <h4>진행 방식</h4>
+            <p>안주 한 접시마다 질문 하나를 뒤집습니다. 마지막에는 상대의 메시지에 답장을 써 주고, 집에 가는 길에 실제로 보낼지는 각자가 정합니다.</p>
+        </div>
+    </dialog>
+    <dialog class="talk-modal" id="talk-1" aria-labelledby="talk-title-1" lang="ko">
+        <form method="dialog"><button type="submit" aria-label="닫기" autofocus>×</button></form>
+        <span class="talk-frame" aria-hidden="true" style="--pos:100% 0%"></span>
+        <div class="talk-detail">
+            <small>단편영화 · 기획안 · 5~8분</small>
+            <h3 id="talk-title-1">ONE SCENE FILM</h3>
+            <p>버스를 탈까, 한 대 더 보낼까. 한 사람이 결정을 내리는 짧은 순간을 한 장면에 담습니다.</p>
+            <h4>예시 에피소드 · 다음 버스는 40분 뒤에 옵니다</h4>
+            <p>서울로 돌아가는 마지막 날, 바닷가 정류장에서 아버지의 음성 메시지가 도착합니다. “밥은 먹고 가냐?” 멀리서 버스가 보입니다.</p>
+            <h4>진행 방식</h4>
+            <p>카메라는 정류장을 떠나지 않습니다. 손에 쥔 표와 통화 버튼 사이를 오가는 시선, 가까워지는 엔진 소리로 망설임을 보여 줍니다. 상영 후에는 관객이 고른 결말로 대화를 엽니다.</p>
+        </div>
+    </dialog>
+    <dialog class="talk-modal" id="talk-2" aria-labelledby="talk-title-2" lang="ko">
+        <form method="dialog"><button type="submit" aria-label="닫기" autofocus>×</button></form>
+        <span class="talk-frame" aria-hidden="true" style="--pos:0% 50%"></span>
+        <div class="talk-detail">
+            <small>웹 예능 · 기획안 · 12~15분</small>
+            <h3 id="talk-title-2">HUMAN INDEX</h3>
+            <p>가방 속 물건부터 자주 쓰는 말까지, 한 사람의 취향과 습관을 모아 인물 도감 한 페이지를 완성합니다.</p>
+            <h4>예시 에피소드 · 아버지의 가방엔 왜 숟가락이 두 개일까?</h4>
+            <p>딸이 아버지의 가방에서 찾은 물건 세 가지로 하루를 추리합니다. 늘 두 개씩 챙기는 숟가락에는 딸도 처음 듣는 동료 이야기가 숨어 있습니다.</p>
+            <h4>진행 방식</h4>
+            <p>진행자가 물건을 하나씩 공개하면 가족과 관객이 먼저 용도를 맞힙니다. 당사자가 정답과 사연을 들려준 뒤, 가족이 새로 알게 된 한 문장으로 인물 소개를 다시 씁니다.</p>
+        </div>
+    </dialog>
+    <dialog class="talk-modal" id="talk-3" aria-labelledby="talk-title-3" lang="ko">
+        <form method="dialog"><button type="submit" aria-label="닫기" autofocus>×</button></form>
+        <span class="talk-frame" aria-hidden="true" style="--pos:100% 50%"></span>
+        <div class="talk-detail">
+            <small>인터뷰 · 기획안 · 7~10분</small>
+            <h3 id="talk-title-3">RAW INTERVIEW</h3>
+            <p>답을 고르느라 멈춘 몇 초도 그대로 남깁니다. 표정과 호흡을 따라가며 미리 준비한 소개 너머의 이야기를 듣습니다.</p>
+            <h4>예시 에피소드 · 처음으로 내 이름을 걸었을 때</h4>
+            <p>10년 만에 자기 이름으로 작업실을 연 제작자에게 첫 명함을 건넵니다. 직함을 정할 때 가장 먼저 지웠던 단어가 무엇인지 묻습니다.</p>
+            <h4>진행 방식</h4>
+            <p>질문지를 따라가기보다 방금 들은 답에서 다음 질문을 찾습니다. 마지막에는 첫 명함 뒷면에 지금의 자신을 소개하는 한 줄을 직접 적습니다.</p>
+        </div>
+    </dialog>
+    <dialog class="talk-modal" id="talk-4" aria-labelledby="talk-title-4" lang="ko">
+        <form method="dialog"><button type="submit" aria-label="닫기" autofocus>×</button></form>
+        <span class="talk-frame" aria-hidden="true" style="--pos:0% 100%"></span>
+        <div class="talk-detail">
+            <small>브랜드 협업 · 기획안 · 2~4분</small>
+            <h3 id="talk-title-4">BRAND CHARACTER</h3>
+            <p>브랜드를 한 사람으로 상상합니다. 어떤 옷을 입고 누구에게 먼저 말을 걸지, 하루의 장면으로 보여 줍니다.</p>
+            <h4>예시 에피소드 · 이 브랜드가 옆집에 산다면</h4>
+            <p>독립 의류 브랜드를 이웃으로 설정합니다. 아침에는 풀린 단추를 달아 주고 저녁에는 오래 입은 셔츠를 수선하는 사람입니다.</p>
+            <h4>진행 방식</h4>
+            <p>디자이너에게 들은 제작 원칙을 인물의 말버릇과 행동으로 옮깁니다. 영상이 끝나면 관객이 기억하는 성격과 디자이너가 의도한 성격을 나란히 비교합니다.</p>
+        </div>
+    </dialog>
+    <dialog class="talk-modal" id="talk-5" aria-labelledby="talk-title-5" lang="ko">
+        <form method="dialog"><button type="submit" aria-label="닫기" autofocus>×</button></form>
+        <span class="talk-frame" aria-hidden="true" style="--pos:100% 100%"></span>
+        <div class="talk-detail">
+            <small>일상 시뮬레이션 · 기획안 · 선택형 체험 · 10분</small>
+            <h3 id="talk-title-5">GAME PRODUCTION</h3>
+            <p>같은 골목, 같은 사건을 서로 다른 사람의 입장에서 플레이합니다. 선택에 따라 달라지는 하루가 토크의 주제가 됩니다.</p>
+            <h4>예시 에피소드 · 교대까지 5분, 친구가 찾아왔다</h4>
+            <p>편의점 아르바이트가 끝나기 직전, 친구가 급한 부탁을 합니다. 다음 근무자는 아직 도착하지 않았고 계산대 앞에는 손님이 기다립니다.</p>
+            <h4>진행 방식</h4>
+            <p>먼저 근무자 입장에서 답을 고르고, 같은 장면을 친구의 시점으로 다시 플레이합니다. 두 번째에 바뀐 선택과 그 이유를 출연자와 관객이 함께 이야기합니다.</p>
+        </div>
+    </dialog>
+    <script>
+    (() => {
+        const tab = document.getElementById('tab-talkshow');
+        function openTalkTab() {
+            if (location.hash !== '#talkshow') return;
+            tab.click();
+            const menu = tab.closest('[role="tablist"]');
+            menu.style.scrollMarginTop = (document.querySelector('header').offsetHeight + 12) + 'px';
+            menu.scrollIntoView({block:'start'});
+        }
+        window.addEventListener('hashchange', openTalkTab);
+        window.addEventListener('load', openTalkTab);
+        document.querySelectorAll('.talk-card').forEach(card => {
+            const dialog = document.getElementById(card.getAttribute('aria-controls'));
+            card.addEventListener('click', () => {
+                dialog.showModal();
+                dialog.scrollTop = 0;
+            });
+            dialog.addEventListener('click', event => {
+                if (event.target !== dialog) return;
+                const box = dialog.getBoundingClientRect();
+                if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+            });
+            dialog.addEventListener('close', () => card.focus({preventScroll:true}));
+        });
+    })();
+    </script>
 </body>
 </html>
