@@ -864,7 +864,7 @@
             tab.click();
             const menu = tab.closest('[role="tablist"]');
             menu.style.scrollMarginTop = (document.querySelector('header').offsetHeight + 12) + 'px';
-            menu.scrollIntoView({block:'start'});
+            menu.scrollIntoView({block:'start', behavior:'instant'});
         }
         window.addEventListener('hashchange', openTalkTab);
         window.addEventListener('load', openTalkTab);
