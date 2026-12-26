@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="SYDM STUDIO 회사소개와 주요 사업을 소개하는 웹 슬라이드">
     <link rel="canonical" href="https://sydmstudio.vercel.app/about-slides.html">
-    <link rel="icon" href="/favicon.png" type="image/png">
+    <link rel="icon" href="favicon.png" type="image/png">
     <title>회사소개 | SYDM STUDIO</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Montserrat:wght@700;900&display=swap');
@@ -44,14 +44,14 @@
         .cover .eyebrow, .closing .eyebrow { color:#73c678; }
         .cover .photo-frame { position:relative; }
         .cover .photo-frame::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg,var(--dark),transparent 45%); }
-        .mission { background:linear-gradient(90deg,rgba(250,250,247,.91),rgba(250,250,247,.82) 58%,rgba(250,250,247,.16)),url('/assets/about/company-intro-bg.png') center/cover; }
+        .mission { background:linear-gradient(90deg,rgba(250,250,247,.91),rgba(250,250,247,.82) 58%,rgba(250,250,247,.16)),url('assets/about/company-intro-bg.png') center/cover; }
         .mission .statement { max-width:70%; font-size:clamp(1.9rem,3.2vw,3.6rem); line-height:1.3; font-weight:900; letter-spacing:-.05em; }
         .mission .identity { max-width:70%; margin-bottom:1.1rem; font-size:clamp(.9rem,1.3vw,1.1rem); font-weight:700; line-height:1.5; letter-spacing:.01em; }
         .mission .support { max-width:70%; padding-top:1.5rem; border-top:2px solid var(--green); word-break:keep-all; }
         .mobile-break { display:none; }
         .green { color:#2e7d32; }
         .cover .green, .closing .green { color:#60bd68; }
-        .business { background:linear-gradient(90deg,rgba(255,255,255,.82),rgba(255,255,255,.74) 72%,rgba(255,255,255,.22)),url('/assets/about/business-bg.png') center/cover; }
+        .business { background:linear-gradient(90deg,rgba(255,255,255,.82),rgba(255,255,255,.74) 72%,rgba(255,255,255,.22)),url('assets/about/business-bg.png') center/cover; }
         .business-list { display:grid; grid-template-columns:1fr 1fr; column-gap:2.5rem; row-gap:1.2rem; margin-top:1.5rem; }
         .business-item { display:grid; grid-template-columns:78px minmax(0,1fr); gap:.8rem; align-items:center; min-width:0; padding:.75rem 1rem; border:1px solid rgba(46,125,50,.16); border-radius:10px; background:rgba(255,255,255,.9); box-shadow:0 8px 24px rgba(0,0,0,.06); }
         .business-item img { display:block; width:78px; height:92px; object-fit:contain; }
@@ -67,7 +67,7 @@
         .experience-triptych img { display:block; width:100%; height:auto; border-radius:10px; }
         .experience-triptych figcaption { padding-top:.55rem; font-size:.85rem; font-weight:700; }
         .experience-controls { display:none; }
-        .digital { color:#fff; background:linear-gradient(90deg,rgba(5,12,8,.94),rgba(5,12,8,.78) 50%,rgba(5,12,8,.45)),url('/assets/about/content-space-bg.png') center/cover; }
+        .digital { color:#fff; background:linear-gradient(90deg,rgba(5,12,8,.94),rgba(5,12,8,.78) 50%,rgba(5,12,8,.45)),url('assets/about/content-space-bg.png') center/cover; }
         .digital .eyebrow { color:#73c678; }
         .digital .digital-copy { position:relative; z-index:2; width:52%; }
         .digital h2 { font-size:clamp(1.7rem,2.6vw,2.8rem); }
@@ -129,7 +129,7 @@
         .project-list img { display:block; width:100%; height:auto; border-radius:10px; }
         .project-list figcaption { padding-top:.7rem; font-size:clamp(1rem,1.5vw,1.25rem); font-weight:900; }
         .project-list small { display:block; margin-top:.25rem; font-size:.85rem; font-weight:400; color:#59615c; }
-        .closing { background:linear-gradient(90deg,rgba(5,12,8,.92),rgba(5,12,8,.75) 57%,rgba(5,12,8,.35)),url('/assets/about/content-space-bg.png') center/cover; color:#fff; }
+        .closing { background:linear-gradient(90deg,rgba(5,12,8,.92),rgba(5,12,8,.75) 57%,rgba(5,12,8,.35)),url('assets/about/content-space-bg.png') center/cover; color:#fff; }
         .closing .contact { margin-top:3rem; padding-top:1rem; border-top:2px solid var(--green); }
         .closing .contact a { display:inline-block; margin:0 2rem 1rem 0; color:#fff; font-size:clamp(1rem,1.8vw,1.35rem); font-weight:700; text-underline-offset:5px; }
         .deck-footer { min-height:80px; gap:1rem; margin-bottom:auto; }
@@ -154,7 +154,7 @@
             .cover .photo-frame { min-height:0; height:42%; }
             .cover .photo-frame::after { background:linear-gradient(180deg,var(--dark),transparent 40%); }
             .photo-frame { min-height:0; height:220px; }
-            .mission { background:linear-gradient(rgba(250,250,247,.9),rgba(250,250,247,.84)),url('/assets/about/company-intro-bg.png') 60% center/cover; }
+            .mission { background:linear-gradient(rgba(250,250,247,.9),rgba(250,250,247,.84)),url('assets/about/company-intro-bg.png') 60% center/cover; }
             .mission .statement { max-width:100%; font-size:clamp(1.6rem,6.5vw,2.6rem); }
             .mission .identity { max-width:100%; font-size:.85rem; }
             .mission .support { max-width:100%; }
@@ -226,8 +226,8 @@
 </head>
 <body>
     <header class="deck-header">
-        <a class="brand" href="/" aria-label="SYDM STUDIO 홈"><img src="/assets/brand/sydm-logo-light.png" alt="SYDM STUDIO"></a>
-        <a class="exit" href="/#about">사이트로 돌아가기</a>
+        <a class="brand" href="./" aria-label="SYDM STUDIO 홈"><img src="assets/brand/sydm-logo-light.png" alt="SYDM STUDIO"></a>
+        <a class="exit" href="#about">사이트로 돌아가기</a>
     </header>
 
     <main id="stage" class="stage" aria-label="SYDM STUDIO 회사소개 슬라이드">
@@ -238,7 +238,7 @@
                     <h1>청년의 움직임이<br><span class="green">문화가 되는</span> 장면</h1>
                     <p>공간과 콘텐츠로 경험을 기획하는<br class="mobile-break"> 스튜디오</p>
                 </div>
-                <div class="photo-frame"><img class="full-photo" src="/assets/about/company-cover.png" alt="연두색 빛과 검은색이 어우러진 전시 공간 이미지" loading="eager"></div>
+                <div class="photo-frame"><img class="full-photo" src="assets/about/company-cover.png" alt="연두색 빛과 검은색이 어우러진 전시 공간 이미지" loading="eager"></div>
             </div>
         </section>
 
@@ -253,10 +253,10 @@
             <p class="eyebrow">OUR BUSINESS</p>
             <h2>주요 사업</h2>
             <div class="business-list">
-                <div class="business-item"><img src="/assets/about/business-popup.png" alt="" loading="lazy"><div><h3>체험형 팝업스토어</h3><p>2030 세대가 참여하는 팝업스토어 행사를 기획하고 운영합니다.</p></div></div>
-                <div class="business-item"><img src="/assets/about/business-escape.png" alt="" loading="lazy"><div><h3>체험형 방탈출</h3><p>스토리와 현장 체험을 결합한 방탈출을 기획하고 운영합니다.</p></div></div>
-                <div class="business-item"><img src="/assets/about/business-virtual.png" alt="" loading="lazy"><div><h3>버추얼 캐릭터와 온라인 콘텐츠 <span class="planning-tag">준비중</span></h3><p>2030 청년의 취업·생계·관계 이야기를 버추얼 캐릭터와 AI 영화·드라마로 풀어낼 콘셉트를 준비하고 있습니다.</p></div></div>
-                <div class="business-item"><img src="/assets/about/business-space.png" alt="" loading="lazy"><div><h3>공간·전시 기획</h3><p>행사의 목적에 맞는 공간과 전시 경험을 기획합니다.</p></div></div>
+                <div class="business-item"><img src="assets/about/business-popup.png" alt="" loading="lazy"><div><h3>체험형 팝업스토어</h3><p>2030 세대가 참여하는 팝업스토어 행사를 기획하고 운영합니다.</p></div></div>
+                <div class="business-item"><img src="assets/about/business-escape.png" alt="" loading="lazy"><div><h3>체험형 방탈출</h3><p>스토리와 현장 체험을 결합한 방탈출을 기획하고 운영합니다.</p></div></div>
+                <div class="business-item"><img src="assets/about/business-virtual.png" alt="" loading="lazy"><div><h3>버추얼 캐릭터와 온라인 콘텐츠 <span class="planning-tag">준비중</span></h3><p>2030 청년의 취업·생계·관계 이야기를 버추얼 캐릭터와 AI 영화·드라마로 풀어낼 콘셉트를 준비하고 있습니다.</p></div></div>
+                <div class="business-item"><img src="assets/about/business-space.png" alt="" loading="lazy"><div><h3>공간·전시 기획</h3><p>행사의 목적에 맞는 공간과 전시 경험을 기획합니다.</p></div></div>
             </div>
         </section>
 
@@ -264,9 +264,9 @@
             <p class="eyebrow">OFFLINE EXPERIENCE</p>
             <div class="offline-heading"><h2>직접 참여하는 현장 경험</h2><p class="project-name">01 — 청년 껄무새</p></div>
             <div class="experience-triptych" aria-label="청년 껄무새 행사 현장 사진 3장">
-                <figure style="--ratio:1.333"><img src="/assets/portfolio/young-ggeolmusae/8.jpg" alt="청년 껄무새 행사 참여 현장" loading="lazy"><figcaption>참여 현장</figcaption></figure>
-                <figure style="--ratio:1.333"><img src="/assets/portfolio/young-ggeolmusae/4.jpg" alt="청년 껄무새 전시 공간" loading="lazy"><figcaption>전시 공간</figcaption></figure>
-                <figure style="--ratio:1.333"><img src="/assets/portfolio/young-ggeolmusae/3.jpg" alt="청년 껄무새 체험 부스" loading="lazy"><figcaption>체험 부스</figcaption></figure>
+                <figure style="--ratio:1.333"><img src="assets/portfolio/young-ggeolmusae/8.jpg" alt="청년 껄무새 행사 참여 현장" loading="lazy"><figcaption>참여 현장</figcaption></figure>
+                <figure style="--ratio:1.333"><img src="assets/portfolio/young-ggeolmusae/4.jpg" alt="청년 껄무새 전시 공간" loading="lazy"><figcaption>전시 공간</figcaption></figure>
+                <figure style="--ratio:1.333"><img src="assets/portfolio/young-ggeolmusae/3.jpg" alt="청년 껄무새 체험 부스" loading="lazy"><figcaption>체험 부스</figcaption></figure>
             </div>
             <div class="experience-controls" aria-label="청년 껄무새 사진 이동"><button type="button" data-photo-prev aria-label="이전 사진">&lsaquo;</button><span data-photo-count aria-live="polite">1 / 3</span><button type="button" data-photo-next aria-label="다음 사진">&rsaquo;</button></div>
         </section>
@@ -275,9 +275,9 @@
             <p class="eyebrow">OFFLINE EXPERIENCE</p>
             <div class="offline-heading"><h2>직접 참여하는 현장 경험</h2><p class="project-name">02 — Unknown</p></div>
             <div class="experience-triptych" aria-label="Unknown 행사 현장 사진 3장">
-                <figure style="--ratio:1.778"><img src="/assets/portfolio/unknown/14.jpg" alt="Unknown 방탈출 행사 공간" loading="lazy"><figcaption>방탈출 공간</figcaption></figure>
-                <figure style="--ratio:.75"><img src="/assets/portfolio/unknown/9.jpg" alt="Unknown 사건 단서 테이블" loading="lazy"><figcaption>사건 단서</figcaption></figure>
-                <figure style="--ratio:1.333"><img src="/assets/portfolio/unknown/2.jpg" alt="Unknown 가면 전시와 체험 부스" loading="lazy"><figcaption>체험 부스</figcaption></figure>
+                <figure style="--ratio:1.778"><img src="assets/portfolio/unknown/14.jpg" alt="Unknown 방탈출 행사 공간" loading="lazy"><figcaption>방탈출 공간</figcaption></figure>
+                <figure style="--ratio:.75"><img src="assets/portfolio/unknown/9.jpg" alt="Unknown 사건 단서 테이블" loading="lazy"><figcaption>사건 단서</figcaption></figure>
+                <figure style="--ratio:1.333"><img src="assets/portfolio/unknown/2.jpg" alt="Unknown 가면 전시와 체험 부스" loading="lazy"><figcaption>체험 부스</figcaption></figure>
             </div>
             <div class="experience-controls" aria-label="Unknown 사진 이동"><button type="button" data-photo-prev aria-label="이전 사진">&lsaquo;</button><span data-photo-count aria-live="polite">1 / 3</span><button type="button" data-photo-next aria-label="다음 사진">&rsaquo;</button></div>
         </section>
@@ -286,9 +286,9 @@
             <p class="eyebrow">OFFLINE EXPERIENCE</p>
             <div class="offline-heading"><h2>직접 참여하는 현장 경험</h2><p class="project-name">03 — 제 2막 환생</p></div>
             <div class="experience-triptych" aria-label="제 2막 환생 행사 현장 사진 3장">
-                <figure style="--ratio:.75"><img src="/assets/portfolio/rebirth-act-two/8.png" alt="제 2막 환생 행사 배너" loading="lazy"><figcaption>행사 배너</figcaption></figure>
-                <figure style="--ratio:1.333"><img src="/assets/portfolio/rebirth-act-two/6.jpg" alt="제 2막 환생 행사 참여 현장" loading="lazy"><figcaption>참여 현장</figcaption></figure>
-                <figure style="--ratio:1.333"><img src="/assets/portfolio/rebirth-act-two/4-upright.jpg" alt="제 2막 환생 체험 공간의 꽃차와 활동지" loading="lazy"><figcaption>체험 공간</figcaption></figure>
+                <figure style="--ratio:.75"><img src="assets/portfolio/rebirth-act-two/8.png" alt="제 2막 환생 행사 배너" loading="lazy"><figcaption>행사 배너</figcaption></figure>
+                <figure style="--ratio:1.333"><img src="assets/portfolio/rebirth-act-two/6.jpg" alt="제 2막 환생 행사 참여 현장" loading="lazy"><figcaption>참여 현장</figcaption></figure>
+                <figure style="--ratio:1.333"><img src="assets/portfolio/rebirth-act-two/4-upright.jpg" alt="제 2막 환생 체험 공간의 꽃차와 활동지" loading="lazy"><figcaption>체험 공간</figcaption></figure>
             </div>
             <div class="experience-controls" aria-label="제 2막 환생 사진 이동"><button type="button" data-photo-prev aria-label="이전 사진">&lsaquo;</button><span data-photo-count aria-live="polite">1 / 3</span><button type="button" data-photo-next aria-label="다음 사진">&rsaquo;</button></div>
         </section>
@@ -304,9 +304,9 @@
                 <a class="collection-link" href="https://3-d-virtual-character.vercel.app/" target="_blank" rel="noopener noreferrer">버추얼 캐릭터 컬렉션 보기 ↗</a>
             </div>
             <div class="virtual-stage" aria-hidden="true">
-                <img class="harin" src="/assets/about/characters/harin.png" alt="" loading="lazy">
-                <img class="minseo" src="/assets/about/characters/minseo.png" alt="" loading="lazy">
-                <img class="ina" src="/assets/about/characters/ina.png" alt="" loading="lazy">
+                <img class="harin" src="assets/about/characters/harin.png" alt="" loading="lazy">
+                <img class="minseo" src="assets/about/characters/minseo.png" alt="" loading="lazy">
+                <img class="ina" src="assets/about/characters/ina.png" alt="" loading="lazy">
             </div>
         </section>
 
@@ -315,18 +315,18 @@
             <h2>청년의 현실을 새로운 이야기로</h2>
             <p class="intro">2030 청년의 취업·생계·관계 이야기를 액션·판타지로 풀어낼 버추얼·AI 영상 콘텐츠를 기획 중입니다. 아래 작품은 콘셉트 예시입니다.</p>
             <div class="online-examples" aria-label="준비 중인 온라인 콘텐츠 콘셉트 작품 예시">
-                <article><img src="/assets/portfolio/online-content/01-neon-runner-wide.jpg" alt="막차의 추격자 작품 이미지" loading="lazy"><div><h3>막차의 추격자</h3><p>퇴근길을 도시 추격전으로 그립니다.</p></div></article>
-                <article><img src="/assets/portfolio/online-content/02-echo-city-wide.jpg" alt="스물아홉의 갈림길 작품 이미지" loading="lazy"><div><h3>스물아홉의 갈림길</h3><p>진로의 선택을 평행세계로 펼칩니다.</p></div></article>
-                <article><img src="/assets/portfolio/online-content/09-last-scene-wide.jpg" alt="우리가 남긴 장면 작품 이미지" loading="lazy"><div><h3>우리가 남긴 장면</h3><p>멀어진 친구와의 기억을 다시 마주합니다.</p></div></article>
+                <article><img src="assets/portfolio/online-content/01-neon-runner-wide.jpg" alt="막차의 추격자 작품 이미지" loading="lazy"><div><h3>막차의 추격자</h3><p>퇴근길을 도시 추격전으로 그립니다.</p></div></article>
+                <article><img src="assets/portfolio/online-content/02-echo-city-wide.jpg" alt="스물아홉의 갈림길 작품 이미지" loading="lazy"><div><h3>스물아홉의 갈림길</h3><p>진로의 선택을 평행세계로 펼칩니다.</p></div></article>
+                <article><img src="assets/portfolio/online-content/09-last-scene-wide.jpg" alt="우리가 남긴 장면 작품 이미지" loading="lazy"><div><h3>우리가 남긴 장면</h3><p>멀어진 친구와의 기억을 다시 마주합니다.</p></div></article>
             </div>
             <h3 class="type-heading">이야기에 맞춰 선택하는 캐릭터 표현</h3>
             <ul class="virtual-types">
-                <li><img src="/assets/portfolio/online-content/character-types/character-type-2d.jpg" alt="" loading="lazy"><div><strong>2D 버츄얼</strong><span>평면 드로잉</span></div></li>
-                <li><img src="/assets/portfolio/online-content/character-types/character-type-3d-cute.jpg" alt="" loading="lazy"><div><strong>3D 버츄얼</strong><span>귀여운 3D 인물</span></div></li>
-                <li><img src="/assets/portfolio/online-content/character-types/character-type-realistic.jpg" alt="" loading="lazy"><div><strong>실사화 버츄얼</strong><span>디지털 휴먼</span></div></li>
-                <li><img src="/assets/portfolio/online-content/character-types/character-type-cartoon.jpg" alt="" loading="lazy"><div><strong>애니형 버츄얼</strong><span>애니메이션풍</span></div></li>
-                <li><img src="/assets/portfolio/online-content/character-types/character-type-anthro.jpg" alt="" loading="lazy"><div><strong>의인화 버츄얼</strong><span>동물·식물·사물</span></div></li>
-                <li><img src="/assets/portfolio/online-content/character-types/character-type-dots-lines.jpg" alt="" loading="lazy"><div><strong>점선형 버츄얼</strong><span>점과 선의 움직임</span></div></li>
+                <li><img src="assets/portfolio/online-content/character-types/character-type-2d.jpg" alt="" loading="lazy"><div><strong>2D 버츄얼</strong><span>평면 드로잉</span></div></li>
+                <li><img src="assets/portfolio/online-content/character-types/character-type-3d-cute.jpg" alt="" loading="lazy"><div><strong>3D 버츄얼</strong><span>귀여운 3D 인물</span></div></li>
+                <li><img src="assets/portfolio/online-content/character-types/character-type-realistic.jpg" alt="" loading="lazy"><div><strong>실사화 버츄얼</strong><span>디지털 휴먼</span></div></li>
+                <li><img src="assets/portfolio/online-content/character-types/character-type-cartoon.jpg" alt="" loading="lazy"><div><strong>애니형 버츄얼</strong><span>애니메이션풍</span></div></li>
+                <li><img src="assets/portfolio/online-content/character-types/character-type-anthro.jpg" alt="" loading="lazy"><div><strong>의인화 버츄얼</strong><span>동물·식물·사물</span></div></li>
+                <li><img src="assets/portfolio/online-content/character-types/character-type-dots-lines.jpg" alt="" loading="lazy"><div><strong>점선형 버츄얼</strong><span>점과 선의 움직임</span></div></li>
             </ul>
         </section>
 
@@ -342,13 +342,13 @@
                         <li><strong>취재와 지면</strong><span>다양한 삶의 사례를 인터뷰와 사진으로 기록할 형식을 준비하고 있습니다.</span></li>
                     </ul>
                 </div>
-                <figure class="upcoming-figure"><img src="/assets/portfolio/magazine-concept.jpg" alt="청년의 일상과 이야기를 담은 매거진 콘셉트 이미지" loading="lazy"><figcaption>매거진 기획 방향을 표현한 콘셉트 이미지</figcaption></figure>
+                <figure class="upcoming-figure"><img src="assets/portfolio/magazine-concept.jpg" alt="청년의 일상과 이야기를 담은 매거진 콘셉트 이미지" loading="lazy"><figcaption>매거진 기획 방향을 표현한 콘셉트 이미지</figcaption></figure>
             </div>
         </section>
 
         <section class="slide upcoming-slide" data-slide aria-label="10 / 12: SYDM 토크쇼" hidden>
             <div class="upcoming-layout reverse">
-                <figure class="upcoming-figure"><img src="/assets/portfolio/talkshow-poster.jpg" alt="2030과 5060이 함께 이야기하는 SYDM 토크쇼 홍보 포스터" loading="lazy"><figcaption>토크쇼 기획 방향을 표현한 홍보 포스터</figcaption></figure>
+                <figure class="upcoming-figure"><img src="assets/portfolio/talkshow-poster.jpg" alt="2030과 5060이 함께 이야기하는 SYDM 토크쇼 홍보 포스터" loading="lazy"><figcaption>토크쇼 기획 방향을 표현한 홍보 포스터</figcaption></figure>
                 <div class="upcoming-copy">
                     <p class="eyebrow">SYDM TALK SHOW</p>
                     <span class="upcoming-badge">준비중</span>
@@ -366,9 +366,9 @@
             <p class="eyebrow">SELECTED PROJECTS</p>
             <h2>프로젝트</h2>
             <div class="project-list">
-                <figure><img src="/assets/portfolio/young-ggeolmusae/4.jpg" alt="청년 껄무새 행사 전시 공간" loading="lazy"><figcaption>청년 껄무새<small>나인틴 스튜디오와 협업한 체험형 팝업스토어</small></figcaption></figure>
-                <figure><img src="/assets/portfolio/unknown/14.jpg" alt="Unknown 행사 공간" loading="lazy"><figcaption>Unknown<small>SYDM STUDIO 단독 추리형 방탈출 팝업스토어</small></figcaption></figure>
-                <figure><img src="/assets/portfolio/rebirth-act-two/7.png" alt="제 2막 환생 행사 대표 배너" loading="lazy"><figcaption>제 2막 환생<small>삶을 돌아보는 체험형 팝업스토어</small></figcaption></figure>
+                <figure><img src="assets/portfolio/young-ggeolmusae/4.jpg" alt="청년 껄무새 행사 전시 공간" loading="lazy"><figcaption>청년 껄무새<small>나인틴 스튜디오와 협업한 체험형 팝업스토어</small></figcaption></figure>
+                <figure><img src="assets/portfolio/unknown/14.jpg" alt="Unknown 행사 공간" loading="lazy"><figcaption>Unknown<small>SYDM STUDIO 단독 추리형 방탈출 팝업스토어</small></figcaption></figure>
+                <figure><img src="assets/portfolio/rebirth-act-two/7.png" alt="제 2막 환생 행사 대표 배너" loading="lazy"><figcaption>제 2막 환생<small>삶을 돌아보는 체험형 팝업스토어</small></figcaption></figure>
             </div>
         </section>
 
@@ -377,7 +377,7 @@
             <h2>다음 장면을<br><span class="green">함께 기획합니다</span></h2>
             <p>체험형 행사, 공간과 전시, 온라인 콘텐츠에 관한 이야기를 나눠보세요.</p>
             <div class="contact">
-                <a href="/portfolio.html">포트폴리오 보기</a>
+                <a href="portfolio.html">포트폴리오 보기</a>
             </div>
         </section>
     </main>
