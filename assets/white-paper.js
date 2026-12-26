@@ -12,7 +12,7 @@
 
     const loadWhitePaper = () => {
         if (loadPromise) return loadPromise;
-        loadPromise = fetch('/SYDM_STUDIO_사업_소개.md')
+        loadPromise = fetch('SYDM_STUDIO_사업_소개.md')
             .then(response => {
                 if (!response.ok) throw new Error(`HTTP ${response.status}`);
                 return response.text();
