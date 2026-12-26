@@ -536,7 +536,7 @@
                 const type = document.createElement('p');
                 const heading = document.createElement('h3');
                 const description = document.createElement('p');
-                const source = `/assets/portfolio/online-content/new/${category}-${index + 1}.png`;
+                const source = `assets/portfolio/online-content/new/${category}-${index + 1}.png`;
                 article.dataset.category = category;
                 button.type = 'button';
                 button.dataset.story = `${category}-${index}`;
@@ -662,7 +662,7 @@
         function showBooth(index) {
             boothIndex = index;
             const step = boothGuide.steps[index];
-            boothImage.src = `/assets/portfolio/booth-guides/${boothGuide.asset}-${step.number}.jpg`;
+            boothImage.src = `assets/portfolio/booth-guides/${boothGuide.asset}-${step.number}.jpg`;
             boothImage.alt = step.alt;
             document.getElementById('booth-title').textContent = `${step.number}. ${step.title}`;
             boothDescription.textContent = step.copy.replace(/다\.[ \t]*(?=\S)/g, '다.\n');
